@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone static site (plain HTML/CSS/JS)
+    "four-of-us/**",
   ]),
 ]);
 

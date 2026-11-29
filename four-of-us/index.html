@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Four of Us — Arjun · Anisha · Shubh · Soham · Est. 2025</title>
+  <meta name="description" content="Four freshers. One campus. A family nobody planned. The story of Arjun, Anisha, Shubh and Soham — since 2025." />
+  <meta name="theme-color" content="#0b0a14" />
+  <meta property="og:title" content="The Four of Us — Est. 2025" />
+  <meta property="og:description" content="Four strangers. One campus. A family nobody planned." />
+  <meta property="og:image" content="assets/the-four.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/the-four.webp" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ░░ Film leader countdown ░░ -->
+  <div class="leader" id="leader" aria-hidden="true">
+    <div class="leader__ring">
+      <div class="leader__sweep"></div>
+      <div class="leader__cross"></div>
+      <span class="leader__num" id="leaderNum">3</span>
+    </div>
+    <p class="leader__skip">click to skip</p>
+  </div>
+
+  <!-- Cinematic overlays -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="reel" aria-hidden="true"><span id="reelBar"></span></div>
+
+  <nav class="topbar" aria-label="Chapters">
+    <a href="#top" class="topbar__logo" aria-label="Back to the start">4<sup>ever</sup></a>
+    <ul>
+      <li><a href="#prologue">Prologue</a></li>
+      <li><a href="#first-day">I</a></li>
+      <li><a href="#cast">II</a></li>
+      <li><a href="#moments">III</a></li>
+      <li><a href="#picture">IV</a></li>
+      <li><a href="#family">V</a></li>
+      <li><a href="#credits">Credits</a></li>
+    </ul>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <header class="hero" id="top">
+    <canvas id="heroDots" class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="letterbox letterbox--top" aria-hidden="true"></div>
+    <div class="letterbox letterbox--bottom" aria-hidden="true"></div>
+
+    <div class="hero__copy">
+      <p class="eyebrow">Freshers' Batch Pictures presents</p>
+      <h1 class="hero__title">The Four <em>of</em> Us</h1>
+      <p class="hero__tagline">Four strangers. One campus. A family nobody planned.</p>
+    </div>
+
+    <a class="scroll-cue" href="#prologue">
+      <span>Scroll to roll the film</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ░░ PROLOGUE ░░ -->
+    <section class="prologue" id="prologue">
+      <div class="storybook reveal">
+        <p class="chapter-tag">Prologue</p>
+        <p class="storybook__text">
+          <span class="dropcap">O</span>nce upon a time — in the year <strong>2025</strong> — the gates of a college swung open
+          for a brand-new batch of freshers. Hundreds of nervous faces. New ID cards still warm from the printer.
+          Timetables nobody understood.
+        </p>
+        <p class="storybook__text reveal" style="--d:.15s">
+          Somewhere in that crowd were four people who had never met. They didn't know it yet,
+          but the universe had already written them into the same story.
+        </p>
+        <p class="storybook__sign reveal" style="--d:.3s">This is that story.</p>
+      </div>
+    </section>
+
+    <!-- ░░ CHAPTER I — converging paths ░░ -->
+    <section class="paths" id="first-day">
+      <div class="paths__sticky">
+        <header class="chapter-head">
+          <p class="chapter-tag">Chapter I</p>
+          <h2>The First Day</h2>
+          <p class="chapter-sub">Four different roads. Four different hometowns' worth of dreams. One campus.</p>
+        </header>
+
+        <svg class="paths__svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe2a8" stop-opacity="1" />
+              <stop offset="60%" stop-color="#f3c677" stop-opacity=".35" />
+              <stop offset="100%" stop-color="#f3c677" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g class="paths__group" fill="none">
+            <!-- each path: a visible dotted line + a mask that "draws" it on scroll -->
+            <mask id="m0"><path class="pmask" d="M40 60 C 260 40, 300 260, 500 280" /></mask>
+            <mask id="m1"><path class="pmask" d="M960 70 C 760 30, 720 270, 500 280" /></mask>
+            <mask id="m2"><path class="pmask" d="M50 510 C 240 540, 330 300, 500 280" /></mask>
+            <mask id="m3"><path class="pmask" d="M950 500 C 760 540, 680 300, 500 280" /></mask>
+
+            <path class="pdots" mask="url(#m0)" d="M40 60 C 260 40, 300 260, 500 280" />
+            <path class="pdots" mask="url(#m1)" d="M960 70 C 760 30, 720 270, 500 280" />
+            <path class="pdots" mask="url(#m2)" d="M50 510 C 240 540, 330 300, 500 280" />
+            <path class="pdots" mask="url(#m3)" d="M950 500 C 760 540, 680 300, 500 280" />
+          </g>
+          <g class="paths__heads">
+            <circle r="7" /><circle r="7" /><circle r="7" /><circle r="7" />
+          </g>
+          <circle class="paths__meet" cx="500" cy="280" r="90" fill="url(#glow)" />
+          <text class="paths__label" x="40" y="38">Arjun</text>
+          <text class="paths__label" x="960" y="48" text-anchor="end">Anisha</text>
+          <text class="paths__label" x="50" y="548">Shubh</text>
+          <text class="paths__label" x="950" y="538" text-anchor="end">Soham</text>
+          <text class="paths__center" x="500" y="372" text-anchor="middle">Freshers, 2025</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ░░ CHAPTER II — the cast ░░ -->
+    <section class="cast" id="cast">
+      <header class="chapter-head reveal">
+        <p class="chapter-tag">Chapter II</p>
+        <h2>Meet the Cast</h2>
+        <p class="chapter-sub">Every great film needs its characters. Ours came with sunglasses.</p>
+      </header>
+
+      <div class="cast__grid">
+        <!-- ✏️ Edit the roles & lines below to match each of you -->
+        <article class="card reveal" style="--d:0s">
+          <canvas class="card__dots" data-word="ARJUN" aria-hidden="true"></canvas>
+          <p class="card__role">as <em>The Storyteller</em></p>
+          <h3>Arjun</h3>
+          <p class="card__line">“Okay but hear me out—” — the opening line of every plan we ever made.</p>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <canvas class="card__dots" data-word="ANISHA" aria-hidden="true"></canvas>
+          <p class="card__role">as <em>The Heart</em></p>
+          <h3>Anisha</h3>
+          <p class="card__line">Remembers every birthday, every inside joke, and exactly who owes whom a chai.</p>
+        </article>
+        <article class="card reveal" style="--d:.2s">
+          <canvas class="card__dots" data-word="SHUBH" aria-hidden="true"></canvas>
+          <p class="card__role">as <em>The Wildcard</em></p>
+          <h3>Shubh</h3>
+          <p class="card__line">Turns a boring Tuesday into a story we'll still be telling in ten years.</p>
+        </article>
+        <article class="card reveal" style="--d:.3s">
+          <canvas class="card__dots" data-word="SOHAM" aria-hidden="true"></canvas>
+          <p class="card__role">as <em>The Cool Head</em></p>
+          <h3>Soham</h3>
+          <p class="card__line">Says the least, means the most. Shows up every single time.</p>
+        </article>
+      </div>
+      <p class="hint reveal">psst — hover the names (or tap them)</p>
+    </section>
+
+    <!-- ░░ CHAPTER III — film strip of moments ░░ -->
+    <section class="strip" id="moments">
+      <div class="strip__sticky">
+        <header class="chapter-head chapter-head--left">
+          <p class="chapter-tag">Chapter III</p>
+          <h2>Somewhere Between Lectures</h2>
+        </header>
+        <div class="strip__track" id="stripTrack">
+          <!-- ✏️ Add / edit your real memories here -->
+          <figure class="frame"><span class="frame__no">SC. 01</span><div class="frame__art">👋</div><figcaption><b>The Awkward Hello</b>Name, branch, hometown. Repeat 400 times. Except this time, it stuck.</figcaption></figure>
+          <figure class="frame"><span class="frame__no">SC. 02</span><div class="frame__art">☕</div><figcaption><b>The First Canteen Chai</b>Ten minutes turned into two hours. Nobody went back to class.</figcaption></figure>
+          <figure class="frame"><span class="frame__no">SC. 03</span><div class="frame__art">💬</div><figcaption><b>The Group Chat is Born</b>Name changed 37 times since. Muted by no one. Ever.</figcaption></figure>
+          <figure class="frame"><span class="frame__no">SC. 04</span><div class="frame__art">🌙</div><figcaption><b>The 2 AM Assignment</b>Deadline at 9. Started at 1. Submitted at 8:59. Legends.</figcaption></figure>
+          <figure class="frame"><span class="frame__no">SC. 05</span><div class="frame__art">😂</div><figcaption><b>The Inside Joke</b>You had to be there. (We were. All four of us.)</figcaption></figure>
+          <figure class="frame"><span class="frame__no">SC. 06</span><div class="frame__art">🕶️</div><figcaption><b>The Rooftop Photo</b>Sun out, shades on, arms around each other. The frame that said it all.</figcaption></figure>
+          <figure class="frame frame--end"><span class="frame__no">SC. 07</span><div class="frame__art">➜</div><figcaption><b>Keep scrolling…</b>something is coming together.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ CHAPTER IV — dot-fragment photo (scroll driven) ░░ -->
+    <section class="picture" id="picture">
+      <div class="picture__sticky">
+        <canvas id="photoDots" class="picture__canvas" aria-hidden="true"></canvas>
+        <div class="picture__captions">
+          <p class="chapter-tag cap" data-from="0" data-to="0.2">Chapter IV</p>
+          <p class="cap cap--big" data-from="0" data-to="0.2">Scattered across a brand-new city…</p>
+          <p class="cap cap--big" data-from="0.2" data-to="0.38">…a thousand tiny moments started pulling them together.</p>
+          <p class="cap cap--big" data-from="0.38" data-to="0.52">Until one day, the picture became clear.</p>
+          <div class="cap cap--names" data-from="0.52" data-to="0.82">
+            <p class="chapter-tag">Starring</p>
+            <p class="names">Arjun<span>·</span>Anisha<span>·</span>Shubh<span>·</span>Soham</p>
+            <p class="cap__est">Est. 2025</p>
+          </div>
+          <p class="cap cap--big" data-from="0.82" data-to="1.01">Four dots. One picture. <em>Forever.</em></p>
+        </div>
+        <img id="photoSrc" src="assets/the-four.webp" alt="Arjun, Anisha, Shubh and Soham together on a sunny rooftop, arms around each other, all wearing sunglasses." class="sr-img" />
+      </div>
+    </section>
+
+    <!-- ░░ CHAPTER V — family ░░ -->
+    <section class="family" id="family">
+      <header class="chapter-head reveal">
+        <p class="chapter-tag">Chapter V</p>
+        <h2>Not Friends. <em>Family.</em></h2>
+        <p class="chapter-sub">Somewhere along the way, it stopped being “my friends from college”. It just became <em>us</em>.</p>
+      </header>
+
+      <ol class="rules">
+        <li class="reveal"><span>I</span><p><b>Nobody eats alone.</b> If one of us is in the canteen, all of us are in the canteen.</p></li>
+        <li class="reveal" style="--d:.08s"><span>II</span><p><b>Exams are a team sport.</b> Notes are shared. Panic is shared. So is the victory dance.</p></li>
+        <li class="reveal" style="--d:.16s"><span>III</span><p><b>Birthdays are national holidays.</b> Surprises are mandatory. Cake on the face is optional (it isn't).</p></li>
+        <li class="reveal" style="--d:.24s"><span>IV</span><p><b>Bad days are never solo.</b> One message in the group and three people show up.</p></li>
+        <li class="reveal" style="--d:.32s"><span>V</span><p><b>Four, always.</b> Different branches, different cities later — doesn't matter. Same family.</p></li>
+      </ol>
+
+      <figure class="polaroid reveal">
+        <img src="assets/the-four.webp" alt="The four friends on a rooftop" loading="lazy" />
+        <figcaption>us. 2025. the beginning.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ░░ CREDITS ░░ -->
+    <section class="credits" id="credits">
+      <div class="credits__window">
+        <div class="credits__roll" id="creditsRoll">
+          <p class="credits__the">The Four of Us</p>
+          <dl>
+            <dt>Starring</dt><dd>Arjun</dd><dd>Anisha</dd><dd>Shubh</dd><dd>Soham</dd>
+            <dt>Directed by</dt><dd>Destiny (and a seating chart)</dd>
+            <dt>Written by</dt><dd>Every late-night conversation</dd>
+            <dt>Music by</dt><dd>The group chat notification sound</dd>
+            <dt>Catering</dt><dd>The college canteen</dd>
+            <dt>Special Effects</dt><dd>Four pairs of sunglasses</dd>
+            <dt>Filmed on location</dt><dd>Classrooms, corridors, canteens &amp; one sunny rooftop</dd>
+            <dt>Release Year</dt><dd>2025</dd>
+          </dl>
+          <p class="credits__end">The End</p>
+          <p class="credits__tbc">…just kidding. <span>To be continued — 2026, 2027, 2028 &amp; forever.</span></p>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">↺ Replay the film</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love by <b>Arjun, Anisha, Shubh &amp; Soham</b> · Est. 2025</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
