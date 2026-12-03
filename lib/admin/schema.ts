@@ -662,6 +662,19 @@ export const sections: Section[] = [
         { type: 'list', key: 'timings', label: 'School timings', summary: 'label', addLabel: 'Add a row', wide: true, fields: [t('label', 'Days'), t('value', 'Time')] },
         {
           type: 'object',
+          key: 'ai',
+          label: 'Gyanis AI assistant',
+          wide: true,
+          fields: [
+            { type: 'boolean', key: 'enabled', label: 'Use AI answers (turn off to show the simple question list only)' },
+            ta('extraInfo', 'Extra things Gyanis should know', {
+              wide: true,
+              help: 'Anything not on the website yet, e.g. “Uniform shop: Rana Garments, Gola Road” or “Holiday homework is on the ERP”. Gyanis also reads every page, notice, fee and calendar entry automatically.',
+            }),
+          ],
+        },
+        {
+          type: 'object',
           key: 'forms',
           label: 'Form delivery',
           wide: true,

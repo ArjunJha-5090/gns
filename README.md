@@ -41,11 +41,13 @@ The dashboard's **Website health** card lists what is still missing (real photos
 ### Give someone access
 
 1. They need a GitHub account with write access to this repository (**Settings → Collaborators** on GitHub).
-2. They create a **fine-grained personal access token** at <https://github.com/settings/personal-access-tokens/new>:
-   - *Repository access*: **Only select repositories** → this repository
-   - *Permissions → Repository permissions*: **Contents: Read and write** (optionally **Commit statuses: Read-only**, so the panel can show when a change is live)
+2. They create a token:
+   - **The repository owner's own account:** a **fine-grained token** at <https://github.com/settings/personal-access-tokens/new>. *Repository access*: **Only select repositories** → this repository. *Repository permissions*: **Contents: Read and write** (optionally **Commit statuses: Read-only**, so the panel can show when a change is live and give preview links).
+   - **Any other account (a collaborator):** GitHub's fine-grained tokens cannot write to a repository owned by another person's account. Use a **classic token** at <https://github.com/settings/tokens/new> with the **repo** box ticked. A classic token reaches every repository that account can access, so a dedicated account for the school office (e.g. `gns-office`) that only has this repository is the safest choice. Alternatively, move the repository into a free GitHub organization; fine-grained tokens limited to this repository then work for everyone.
    - Choose an expiry date, then click **Generate token**.
 3. They open `/admin`, paste the token and sign in. The token is kept only in their browser and sent only to GitHub. Revoke it on GitHub at any time.
+
+If publishing says the token can read but not save changes, the token is missing **Contents: Read and write**, doesn't include this repository, or is a fine-grained token from a collaborator's account (see above).
 
 By default the panel edits the repository's default branch (the one Vercel deploys to production). Another repository or branch can be chosen under **Repository settings** on the sign-in screen, or set `NEXT_PUBLIC_ADMIN_REPO` (e.g. `owner/name`) in Vercel.
 

@@ -1,19 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export — pure HTML/CSS/JS, no server required
-  output: "export",
-
-  // Optimize images for static export
+  // Pages are still pre-rendered as static HTML at build time. Running as a normal Next.js app
+  // (instead of a pure static export) lets the site have one live endpoint: /api/chat for Gyanis AI.
   images: {
-    unoptimized: true, // Required for static export (no server for on-demand optimization)
+    unoptimized: true, // photos are already resized to WebP when uploaded through /admin
   },
-
-  // Performance: compress output
   compress: true,
-
-  // Security headers (applied at hosting layer for static, but useful for dev)
-  // Trailing slash for clean static file structure
   trailingSlash: true,
 };
 

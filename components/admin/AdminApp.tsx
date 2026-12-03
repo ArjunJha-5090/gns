@@ -202,7 +202,9 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
       setMsg(
         e instanceof GitHubError && e.status === 409
           ? 'Someone else changed this page since you opened it. Click “Discard” to load the latest version, then make your change again.'
-          : `Could not publish: ${(e as Error).message}`,
+          : e instanceof GitHubError && e.status === 403
+            ? 'Could not publish: your GitHub token can read the website but not save changes. On GitHub, edit the token and set Repository permissions → Contents to “Read and write”, with this repository selected. If the token was made on a different GitHub account than the repository owner’s, use a classic token with the “repo” box ticked instead (see README → Give someone access).'
+            : `Could not publish: ${(e as Error).message}`,
       );
     }
   }

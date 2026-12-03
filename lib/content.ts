@@ -38,6 +38,8 @@ export type Settings = {
   admissions: { open: boolean; session: string; deadline: string; applyUrl: string };
   whatsapp: string;
   forms: { web3formsKey: string };
+  /** Gyanis AI chat assistant. */
+  ai?: { enabled: boolean; extraInfo: string };
 };
 type Hi = { [k: `${string}Hi`]: string | undefined };
 export type HomeSections = 'pillars' | 'journey' | 'stories' | 'anniversary' | 'facts' | 'discover' | 'reviews' | 'blog' | 'notices' | 'news' | 'cta';
