@@ -19,7 +19,6 @@ function Card({ s }: { s: (typeof stages)[number] }) {
   return (
     <Link
       href={s.href}
-      data-cursor="Explore"
       className="group relative flex h-full w-[82vw] shrink-0 snap-start flex-col overflow-hidden bg-white sm:w-[420px] lg:w-[34vw] lg:max-w-[520px]"
     >
       <div className={`relative flex items-start justify-between overflow-hidden p-7 lg:p-9 ${s.bg} ${s.fg}`}>

@@ -2226,7 +2226,6 @@ main section [style*="border-radius:20px"], main section [style*="border-radius:
 /* ===================================================
    THEME v3 — motion layer
    =================================================== */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -2250,3 +2249,13 @@ html.lenis, html.lenis body { height: auto; }
 
 @keyframes dash { to { stroke-dashoffset: -10; } }
 @media (prefers-reduced-motion: reduce) { .animate-\[dash_3s_linear_infinite\] { animation: none; } }
+
+/* Page-to-page transition (app/template.tsx) */
+@keyframes route-wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes route-enter { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.route-wipe > span { transform-origin: top; animation: route-wipe 0.75s cubic-bezier(.76,0,.24,1) both; }
+.route-enter { animation: route-enter 0.9s 0.25s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .route-wipe { display: none; }
+  .route-enter { animation: none; }
+}

@@ -173,7 +173,6 @@ export default function Home() {
                   <TiltCard className="group h-full">
                     <Link
                       href="/news-events"
-                      data-cursor="Read"
                       className="flex h-full flex-col border border-navy/10 bg-white transition-shadow duration-300 hover:shadow-[0_50px_70px_-35px_rgba(0,39,99,0.55)]"
                     >
                       <div className={`relative flex h-48 items-end justify-between overflow-hidden p-6 ${st.bg} ${st.fg}`}>

@@ -10,7 +10,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SideTabs from "@/components/SideTabs";
 import SmoothScroll from "@/components/fx/SmoothScroll";
-import Cursor from "@/components/fx/Cursor";
 import ScrollProgress from "@/components/fx/ScrollProgress";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import Preloader from "@/components/Preloader";
@@ -123,7 +122,6 @@ export default function RootLayout({
                 <Preloader />
                 <SmoothScroll />
                 <ScrollProgress />
-                <Cursor />
                 <Navbar />
               </>
             }

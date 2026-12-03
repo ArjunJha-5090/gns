@@ -105,7 +105,6 @@ export default function HeroSlider({ slides: input }: { slides: Slide[] }) {
         {/* Slider */}
         <div
           className="relative h-[88svh] min-h-[560px] overflow-hidden bg-navy md:h-auto"
-          data-cursor="Drag"
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
