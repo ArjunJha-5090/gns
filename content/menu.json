@@ -1,0 +1,169 @@
+{
+  "groups": [
+    {
+      "label": "About Us",
+      "labelHi": "हमारे बारे में",
+      "href": "/about",
+      "children": [
+        {
+          "label": "Our Story",
+          "labelHi": "हमारी कहानी",
+          "href": "/about"
+        },
+        {
+          "label": "Vision & Mission",
+          "labelHi": "दृष्टि और लक्ष्य",
+          "href": "/vision"
+        },
+        {
+          "label": "Desk Messages",
+          "labelHi": "संदेश",
+          "href": "/desk-messages"
+        },
+        {
+          "label": "Student Council",
+          "labelHi": "छात्र परिषद",
+          "href": "/council"
+        },
+        {
+          "label": "Our Faculty",
+          "labelHi": "हमारे शिक्षक",
+          "href": "/faculty"
+        },
+        {
+          "label": "40 Years of GNS",
+          "labelHi": "ज्ञान निकेतन के 40 वर्ष",
+          "href": "/40-years"
+        }
+      ]
+    },
+    {
+      "label": "Academics",
+      "labelHi": "शिक्षा",
+      "href": "/academics",
+      "children": [
+        {
+          "label": "Academic Programmes",
+          "labelHi": "शैक्षणिक कार्यक्रम",
+          "href": "/academics"
+        },
+        {
+          "label": "Results & Achievers",
+          "labelHi": "परिणाम और उपलब्धियाँ",
+          "href": "/results"
+        },
+        {
+          "label": "Academic Calendar",
+          "labelHi": "शैक्षणिक कैलेंडर",
+          "href": "/calendar"
+        },
+        {
+          "label": "Mandatory Disclosure",
+          "labelHi": "अनिवार्य प्रकटीकरण",
+          "href": "/mandatory-disclosure"
+        }
+      ]
+    },
+    {
+      "label": "Admissions",
+      "labelHi": "प्रवेश",
+      "href": "/admissions",
+      "children": [
+        {
+          "label": "Admissions 2026–27",
+          "labelHi": "प्रवेश 2026–27",
+          "href": "/admissions"
+        },
+        {
+          "label": "Book a Campus Visit",
+          "labelHi": "परिसर भ्रमण बुक करें",
+          "href": "/visit"
+        },
+        {
+          "label": "Fees & Transport",
+          "labelHi": "फ़ीस और परिवहन",
+          "href": "/fees"
+        },
+        {
+          "label": "FAQs",
+          "labelHi": "सामान्य प्रश्न",
+          "href": "/faq"
+        },
+        {
+          "label": "Careers at GNS",
+          "labelHi": "जीएनएस में करियर",
+          "href": "/careers"
+        }
+      ]
+    },
+    {
+      "label": "Campus Life",
+      "labelHi": "कैंपस जीवन",
+      "href": "/campus-tour",
+      "children": [
+        {
+          "label": "Campus Tour",
+          "labelHi": "कैंपस भ्रमण",
+          "href": "/campus-tour"
+        },
+        {
+          "label": "A Day at Gyan Niketan",
+          "labelHi": "ज्ञान निकेतन में एक दिन",
+          "href": "/a-day-at-gyan-niketan"
+        },
+        {
+          "label": "Facilities",
+          "labelHi": "सुविधाएँ",
+          "href": "/facilities"
+        },
+        {
+          "label": "Activities",
+          "labelHi": "गतिविधियाँ",
+          "href": "/activities"
+        },
+        {
+          "label": "Hostel Life",
+          "labelHi": "छात्रावास जीवन",
+          "href": "/hostel-life"
+        },
+        {
+          "label": "Gallery",
+          "labelHi": "गैलरी",
+          "href": "/gallery"
+        }
+      ]
+    },
+    {
+      "label": "Community",
+      "labelHi": "समुदाय",
+      "href": "/notices",
+      "children": [
+        {
+          "label": "Notice Board",
+          "labelHi": "सूचना पट्ट",
+          "href": "/notices"
+        },
+        {
+          "label": "News & Events",
+          "labelHi": "समाचार और कार्यक्रम",
+          "href": "/news-events"
+        },
+        {
+          "label": "GNS Stories",
+          "labelHi": "GNS कहानियाँ",
+          "href": "/stories"
+        },
+        {
+          "label": "Alumni (GYANOBA)",
+          "labelHi": "पूर्व छात्र (ज्ञानोबा)",
+          "href": "/alumni"
+        },
+        {
+          "label": "Contact Us",
+          "labelHi": "संपर्क करें",
+          "href": "/contact"
+        }
+      ]
+    }
+  ]
+}

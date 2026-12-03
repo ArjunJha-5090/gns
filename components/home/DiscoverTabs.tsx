@@ -5,87 +5,31 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import Shape, { type ShapeName } from '@/components/Shape';
+import { usePick } from '@/components/i18n/LangProvider';
+import { paletteBg, paletteText } from '@/lib/palette';
+import type { Home } from '@/lib/content';
 
 type Item = { key: string; shape: ShapeName; color: string; bg: string; title: string; sub: string; text: string; img: string; href: string; cta: string };
 
-const items: Item[] = [
-  {
-    key: 'Academics',
-    shape: 'drop',
-    color: 'text-coral',
-    bg: 'bg-coral',
-    title: 'Academics',
-    sub: 'CBSE · Nursery to Class XII',
-    text: 'A rigorous CBSE curriculum from play-based learning in Kindergarten to stream-specific depth in Classes XI–XII, with integrated JEE and NEET preparation, career guidance and competent, caring faculty.',
-    img: '/books.webp',
-    href: '/academics',
-    cta: 'Explore academics',
-  },
-  {
-    key: 'Smart Learning',
-    shape: 'clover',
-    color: 'text-green',
-    bg: 'bg-green',
-    title: 'Smart Learning',
-    sub: 'Smart classrooms · STEM lab',
-    text: 'Interactive digital boards and multimedia projectors in classrooms, separate Physics, Chemistry and Biology labs, and a Robotics & STEM lab with coding workstations and AI tools.',
-    img: '/smart.webp',
-    href: '/facilities',
-    cta: 'See our facilities',
-  },
-  {
-    key: 'Sports',
-    shape: 'bars',
-    color: 'text-purple',
-    bg: 'bg-purple',
-    title: 'Sports',
-    sub: 'Play · Fitness · Teamwork',
-    text: 'A spacious multi-discipline playground for cricket, football, basketball, volleyball and athletics, with an inter-house sports meet that brings the whole school together every year.',
-    img: '/gy.webp',
-    href: '/activities',
-    cta: 'Discover activities',
-  },
-  {
-    key: 'Arts',
-    shape: 'wedge',
-    color: 'text-pink',
-    bg: 'bg-pink',
-    title: 'Arts & Culture',
-    sub: 'Music · Dance · Visual arts',
-    text: 'Dedicated art and music studios, cultural celebrations and our grand Annual Day give every child a stage to discover and express their creative talents.',
-    img: '/art.webp',
-    href: '/activities',
-    cta: 'Discover activities',
-  },
-  {
-    key: 'Hostel Life',
-    shape: 'arch',
-    color: 'text-blue',
-    bg: 'bg-blue',
-    title: 'Hostel Life',
-    sub: 'A home away from home · Std. I–XII',
-    text: 'Comfortable, well-ventilated dormitories, nutritious vegetarian meals, supervised study hours with resident teachers, 24/7 medical care and round-the-clock CCTV security.',
-    img: '/aryan-class.webp',
-    href: '/hostel-life',
-    cta: 'Visit hostel life',
-  },
-  {
-    key: 'Library',
-    shape: 'pyramid',
-    color: 'text-yellow',
-    bg: 'bg-yellow',
-    title: 'Library',
-    sub: '10,000+ books · Digital resources',
-    text: 'More than ten thousand books, digital resources and quiet study zones that foster a lifelong love of reading, research and independent enquiry.',
-    img: '/3.webp',
-    href: '/facilities',
-    cta: 'See our facilities',
-  },
-];
+const discShapes: ShapeName[] = ['drop', 'clover', 'bars', 'wedge', 'arch', 'pyramid', 'circle', 'steps'];
 
-export default function DiscoverTabs() {
+export default function DiscoverTabs({ data }: { data: Home['discover'] }) {
   const [i, setI] = useState(0);
-  const it = items[i];
+  const pick = usePick();
+  const items: Item[] = data.map((d, k) => ({
+    key: pick(d.title, d.titleHi),
+    shape: discShapes[k % discShapes.length],
+    color: paletteText[d.color] ?? 'text-blue',
+    bg: paletteBg[d.color] ?? 'bg-blue',
+    title: pick(d.title, d.titleHi),
+    sub: d.sub,
+    text: pick(d.text, d.textHi),
+    img: d.image || '/3.webp',
+    href: d.link || '/',
+    cta: d.cta || 'Learn more',
+  }));
+  const it = items[Math.min(i, items.length - 1)];
+  if (!it) return null;
 
   return (
     <div>

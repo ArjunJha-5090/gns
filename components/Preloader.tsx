@@ -37,10 +37,10 @@ export default function Preloader() {
     }
     document.documentElement.style.overflow = 'hidden';
     const c = animate(0, 100, {
-      duration: 1.6,
+      duration: 1.1,
       ease: [0.65, 0, 0.35, 1],
       onUpdate: (v) => setCount(Math.round(v)),
-      onComplete: () => setTimeout(() => setShow(false), 180),
+      onComplete: () => setTimeout(() => setShow(false), 120),
     });
     return () => {
       c.stop();
@@ -55,7 +55,7 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div key="intro" className="fixed inset-0 z-[9999]" aria-hidden exit={{ transition: { duration: 1.3 } }}>
+        <motion.div key="intro" className="fixed inset-0 z-[9999]" aria-hidden exit={{ transition: { duration: 1 } }}>
           {/* colour panels that sweep away on exit */}
           <div className="absolute inset-0 flex">
             {panels.map((bg, i) => (
@@ -63,7 +63,7 @@ export default function Preloader() {
                 key={bg}
                 className={`h-full flex-1 ${bg}`}
                 initial={{ y: 0 }}
-                exit={{ y: '-100%', transition: { duration: 0.85, delay: i * 0.07, ease: [0.76, 0, 0.24, 1] } }}
+                exit={{ y: '-100%', transition: { duration: 0.7, delay: i * 0.06, ease: [0.76, 0, 0.24, 1] } }}
               />
             ))}
           </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: alumni.intro,
 };
 
-const bgs = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-white', 'bg-yellow text-navy', 'bg-purple text-white'];
+const bgs = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-navy', 'bg-yellow text-navy', 'bg-purple text-white'];
 
 export default function AlumniPage() {
   return (

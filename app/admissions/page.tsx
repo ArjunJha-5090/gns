@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const stepStyle: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-blue', fg: 'text-white', shape: 'chevrons', sc: 'text-yellow' },
   { bg: 'bg-pink', fg: 'text-navy', shape: 'circle', sc: 'text-purple' },
-  { bg: 'bg-green', fg: 'text-white', shape: 'steps', sc: 'text-yellow' },
+  { bg: 'bg-green', fg: 'text-navy', shape: 'steps', sc: 'text-yellow' },
   { bg: 'bg-yellow', fg: 'text-navy', shape: 'bowtie', sc: 'text-coral' },
   { bg: 'bg-purple', fg: 'text-white', shape: 'ring', sc: 'text-pink' },
 ];
@@ -88,7 +88,7 @@ export default function AdmissionsPage() {
                     <span className="text-[4rem] font-light leading-none tracking-[-0.05em]">{String(i + 1).padStart(2, '0')}</span>
                     <div>
                       <h3 className="text-[1.35rem] font-semibold leading-snug">{step.title}</h3>
-                      <p className="mt-2 text-[14px] leading-relaxed opacity-85">{step.desc}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed opacity-95">{step.desc}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -114,10 +114,8 @@ export default function AdmissionsPage() {
             <h2 className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Documents required</h2>
             <ul className="mt-10 space-y-4">
               {admissions.documents.map((d, i) => (
-                <Reveal key={d} delay={i * 0.05} x={-20} y={0}>
-                  <li className="flex items-center gap-4 border-b border-navy/10 pb-4 text-[17px] text-navy">
-                    <CheckCircle2 className="shrink-0 text-green" size={22} /> {d}
-                  </li>
+                <Reveal as="li" key={d} delay={i * 0.05} x={-20} y={0} className="flex items-center gap-4 border-b border-navy/10 pb-4 text-[17px] text-navy">
+                  <CheckCircle2 className="shrink-0 text-green" size={22} /> {d}
                 </Reveal>
               ))}
             </ul>

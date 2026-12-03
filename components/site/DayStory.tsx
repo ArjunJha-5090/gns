@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from 'framer-motion';
-import { paletteBg, type DayInLife } from '@/lib/content';
+import { paletteBg } from '@/lib/palette';
+import type { DayInLife } from '@/lib/content';
 
 /** Scroll story: a sticky picture that changes as each moment of the day scrolls past. */
 export default function DayStory({ day }: { day: DayInLife }) {

@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useLang } from '@/components/i18n/LangProvider';
-import { settings } from '@/lib/content';
+import settings from '@/content/settings.json';
+import { sendForm } from '@/lib/forms';
+import { track } from '@/lib/track';
 
 type Variant = 'admission' | 'contact' | 'careers';
 
@@ -23,34 +25,14 @@ export default function EnquiryForm({ variant = 'contact', classes = [] }: { var
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    if (data.botcheck) return;
     const subject = variant === 'admission' ? 'Admission enquiry' : variant === 'careers' ? `Job application – ${data.position || 'General'}` : 'Website enquiry';
 
-    if (!key) {
-      const body = Object.entries(data)
-        .filter(([k, v]) => v && k !== 'botcheck')
-        .map(([k, v]) => `${k}: ${v}`)
-        .join('\n');
-      window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setState('sent');
-      return;
-    }
-
     setState('sending');
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, subject: `${subject} — ${settings.name}`, from_name: settings.name, ...data }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.success !== false) {
-        setState('sent');
-        form.reset();
-      } else setState('error');
-    } catch {
-      setState('error');
-    }
+    const r = await sendForm(subject, data);
+    if (r === 'error') return setState('error');
+    track('enquiry', { form: variant });
+    setState('sent');
+    if (r === 'sent') form.reset();
   }
 
   if (state === 'sent') {

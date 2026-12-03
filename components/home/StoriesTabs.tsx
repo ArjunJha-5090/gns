@@ -6,51 +6,24 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import Shape from '@/components/Shape';
-
-const stories = [
-  {
-    tab: 'Principal',
-    name: 'From the Principal',
-    role: "Principal's desk",
-    quote:
-      'Education is a shared commitment between dedicated teachers, motivated students and enthusiastic parents with high expectations. We provide an atmosphere where children are encouraged to channelise their potential in the pursuit of excellence.',
-    img: '/aryan-class.webp',
-    href: '/desk-messages',
-  },
-  {
-    tab: 'Administration',
-    name: 'From the Management',
-    role: "Administrator's desk",
-    quote:
-      'A school is a place where students begin to learn lessons of life. Our constant endeavour is to create a climate of continuous improvement and excellence, in a safe and nurturing environment.',
-    img: '/gy.webp',
-    href: '/desk-messages',
-  },
-  {
-    tab: 'Alumni',
-    name: 'GYANOBA',
-    role: 'Alumni network',
-    quote:
-      'Since 1990 our alumni have gone on to excel in engineering, medicine, civil services, business and the arts — and they stay connected, mentoring the students who walk the same corridors today.',
-    img: '/toppers.jpeg',
-    href: '/alumni',
-  },
-];
+import { usePick, T } from '@/components/i18n/LangProvider';
+import type { Home } from '@/lib/content';
 
 const RING_TEXT = 'READ STORY · READ STORY · READ STORY · ';
 
-export default function StoriesTabs() {
+export default function StoriesTabs({ items }: { items: Home['stories'] }) {
   const [i, setI] = useState(0);
-  const s = stories[i];
+  const pick = usePick();
+  const stories = items.map((x) => ({ tab: pick(x.tab, x.tabHi), name: pick(x.name, x.nameHi), role: pick(x.role, x.roleHi), quote: pick(x.quote, x.quoteHi), img: x.image || '/gy.webp', href: x.link || '/desk-messages' }));
+  const s = stories[Math.min(i, stories.length - 1)];
+  if (!s) return null;
 
   return (
     <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
       <div>
-        <p className="eyebrow eyebrow--light mb-6">Community Voices</p>
+        <p className="eyebrow eyebrow--light mb-6"><T k="home.storiesEyebrow" /></p>
         <h2 className="text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.2rem]">
-          Stories That
-          <br />
-          Connect Us
+          <T k="home.storiesTitle" />
         </h2>
         <div role="tablist" aria-label="Story categories" className="mt-10 flex flex-wrap gap-2">
           {stories.map((st, k) => (

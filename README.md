@@ -34,7 +34,9 @@ Every push to the production branch redeploys automatically; other branches get 
 
 School staff can edit the site at **https://your-domain/admin** without touching code. Every save is a commit to this GitHub repository, and Vercel redeploys the site, so changes go live in about a minute.
 
-What can be edited: notice board, news & events, academic calendar, admissions (steps, documents, age rules), fees, transport routes, FAQs, results & toppers, gallery albums and YouTube videos, alumni stories, campus-tour map spots, "A day at Gyan Niketan", homepage slides and facts, and site settings (contact details, timings, announcement pop-up, admissions status, form delivery).
+What can be edited: notice board, news & events, academic calendar, admissions (steps, documents, age rules), fees, transport routes, FAQs, results & toppers, gallery albums and YouTube videos, alumni stories, campus-tour map spots, "A day at Gyan Niketan", the whole homepage, the main menu, GNS Stories (blog), the 40-years timeline and memory wall, reviews, visit booking times, and site settings (contact details, timings, announcement pop-up, admissions status, form delivery).
+
+The dashboard's **Website health** card lists what is still missing (real photos, form key, Google review link, fees for the calculator and so on) and links straight to each fix.
 
 ### Give someone access
 
@@ -51,9 +53,27 @@ By default the panel edits the repository's default branch (the one Vercel deplo
 
 Uploaded photos are resized in the browser to at most 1600 px WebP and saved to `public/uploads/`; documents such as PDFs (up to 15 MB) are saved there as-is.
 
+**Homepage and menu.** **Admin → Homepage** edits every homepage section (slides, intro, pillars, journey, community stories, “Discover” tabs, facts, call to action) and has a switch to hide or show each section. **Admin → Menu** edits the top menu groups and their links.
+
+**Preview before publishing.** In any editor, **Preview** saves the change to a separate `admin-preview` branch instead of the live site. Vercel builds it as a preview deployment and the panel shows an **Open preview** link when it is ready (usually 1–2 minutes). If the link asks you to log in to Vercel, either sign in or turn off *Vercel Authentication* under **Project → Settings → Deployment Protection**. When happy, click **Publish** to put the change live. The preview branch is reset from the live site each time, so it never needs cleaning up.
+
+**GNS Stories.** **Admin → GNS Stories** (under Updates) is a simple blog: title, cover photo, summary, author, date and body text. Body text accepts the usual formatting, plus a photo on its own line as `![caption](/uploads/photo.webp)` and a YouTube link on its own line to embed the video. Tick *Draft* to keep a story hidden. Stories appear at `/stories`, on the homepage and in an RSS feed at `/stories/rss.xml`.
+
+**Notices with dates.** A notice can have a *Show from* date and a *Hide after* date. It appears and disappears on those days automatically, without anyone editing it again.
+
+**Hindi.** Most text fields have a Hindi twin (marked “Hindi”). If a Hindi field is empty, Hindi visitors see the English text. On block-based pages, **Copy English into Hindi** duplicates the sections so they can be translated in place.
+
+### Notice alerts
+
+Visitors can tap **Get notice alerts** on the homepage or `/notices`. Their browser then checks `/notices.json` for new notices and shows a notification. This works best when the site is installed as an app: Chrome and Android check in the background about once a day, while iPhones (iOS 16.4+, installed to the home screen) check each time the app is opened. No server or push service is needed.
+
+### Visitor statistics
+
+Vercel Web Analytics and Speed Insights are built in. Turn them on in the Vercel project under **Analytics** and **Speed Insights**. Besides page views, the site records a few events: enquiry sent, visit booked, memory shared, notice alerts turned on.
+
 ### Contact forms
 
-Forms (admissions enquiry, contact, FAQ, alumni, newsletter) send through [Web3Forms](https://web3forms.com). Create a free access key with the school email and paste it in **Admin → Settings → Form delivery**. Without a key, forms fall back to opening the visitor's email app.
+Forms (admissions enquiry, contact, FAQ, alumni, newsletter, visit booking, memory wall) send through [Web3Forms](https://web3forms.com). Create a free access key with the school email and paste it in **Admin → Settings → Form delivery**. Without a key, forms fall back to opening the visitor's email app.
 
 ## Where things live
 
@@ -62,7 +82,8 @@ Forms (admissions enquiry, contact, FAQ, alumni, newsletter) send through [Web3F
 - `lib/i18n.ts` — English and Hindi interface text
 - `lib/admin/schema.ts` — which fields the admin panel shows for each content file
 - `public/sw.js`, `app/manifest.ts` — installable app and offline support
-- `app/page.tsx` and `components/home/` — homepage sections
-- `components/Navbar.tsx`, `components/Footer.tsx` — header, menu and footer
+- `content/stories/*.json` — GNS Stories posts (`lib/stories.ts`)
+- `app/page.tsx` and `components/home/` — homepage sections (data in `content/home.json`)
+- `components/Navbar.tsx`, `components/Footer.tsx` — header, menu (data in `content/menu.json`) and footer
 - `app/globals.css` — theme colours, fonts and shared styles
 - `public/` — images

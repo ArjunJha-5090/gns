@@ -35,8 +35,7 @@ export default function ContactPage() {
         <div>
           <ul className="space-y-8">
             {items.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.06} x={-20} y={0}>
-                <li className="flex gap-5">
+              <Reveal as="li" key={c.title} delay={i * 0.06} x={-20} y={0} className="flex gap-5">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mist text-blue">
                     <c.icon size={22} />
                   </span>
@@ -50,7 +49,6 @@ export default function ContactPage() {
                       {c.lines.join(' · ')}
                     </a>
                   </div>
-                </li>
               </Reveal>
             ))}
             <li className="flex gap-5">

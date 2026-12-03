@@ -111,7 +111,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
           <figure className="relative flex max-h-full w-full max-w-5xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
             <div className="relative h-[70vh] w-full">
-              <Image src={current.src} alt={current.title} fill sizes="100vw" className="object-contain" priority />
+              <Image src={current.src} alt={current.title} fill sizes="100vw" className="object-contain" preload />
             </div>
             <figcaption className="mt-4 text-center text-white">
               <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{current.category}</span>

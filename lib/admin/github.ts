@@ -132,3 +132,29 @@ export async function deleteFile(cfg: Repo, path: string, sha: string, message: 
     body: JSON.stringify({ message, sha, branch: cfg.branch }),
   });
 }
+
+/** Status of a commit plus the deployment link Vercel attaches to it. */
+export async function commitDeploy(cfg: Repo, sha: string): Promise<{ state: 'pending' | 'success' | 'failure' | 'error'; url: string } | null> {
+  try {
+    const r = await gh<{ state: string; total_count: number; statuses: { state: string; target_url: string | null; context: string }[] }>(cfg, `/repos/${cfg.owner}/${cfg.repo}/commits/${sha}/status`);
+    if (!r.total_count) return { state: 'pending', url: '' };
+    const v = r.statuses.find((s) => /vercel/i.test(s.context)) ?? r.statuses[0];
+    return { state: (v?.state ?? r.state) as 'pending' | 'success' | 'failure' | 'error', url: v?.target_url ?? '' };
+  } catch {
+    return null;
+  }
+}
+
+export const PREVIEW_BRANCH = 'admin-preview';
+
+/** Resets the preview branch to the live branch, so a preview shows exactly one pending change. */
+export async function resetPreviewBranch(cfg: Repo) {
+  const base = `/repos/${cfg.owner}/${cfg.repo}/git`;
+  const head = await gh<{ object: { sha: string } }>(cfg, `${base}/ref/heads/${encodeURIComponent(cfg.branch)}`);
+  try {
+    await gh(cfg, `${base}/refs/heads/${PREVIEW_BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: head.object.sha, force: true }) });
+  } catch (e) {
+    if (!(e instanceof GitHubError) || (e.status !== 404 && e.status !== 422)) throw e;
+    await gh(cfg, `${base}/refs`, { method: 'POST', body: JSON.stringify({ ref: `refs/heads/${PREVIEW_BRANCH}`, sha: head.object.sha }) });
+  }
+}

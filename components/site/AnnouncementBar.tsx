@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Megaphone, X } from 'lucide-react';
-import { settings } from '@/lib/content';
+import settings from '@/content/settings.json';
 
 /** Floating announcement (edited in /admin → Settings). Dismissal is remembered per message. */
 export default function AnnouncementBar() {

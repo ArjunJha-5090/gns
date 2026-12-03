@@ -30,6 +30,9 @@ export type Section = {
 const colors = ['blue', 'green', 'purple', 'pink', 'yellow', 'coral', 'navy'];
 const t = (key: string, label: string, extra: Partial<Field> = {}) => ({ type: 'text', key, label, ...extra }) as Field;
 const ta = (key: string, label: string, extra: Partial<Field> = {}) => ({ type: 'textarea', key, label, wide: true, ...extra }) as Field;
+/** Optional Hindi twin of a text field, shown when visitors switch to हिन्दी. */
+const hi = (key: string, label: string, long = false) =>
+  ({ type: long ? 'textarea' : 'text', key: `${key}Hi`, label: `${label} (हिन्दी)`, wide: long, help: long ? 'Optional. Shown when visitors switch the site to Hindi; leave empty to show the English text.' : undefined }) as Field;
 
 export const sections: Section[] = [
   {
@@ -52,6 +55,10 @@ export const sections: Section[] = [
         ta('body', 'Details'),
         { type: 'boolean', key: 'pinned', label: 'Pin to top' },
         { type: 'url', key: 'link', label: 'Link (optional)', help: 'A page like /admissions or a full https:// link' },
+        { type: 'date', key: 'publishOn', label: 'Show from (optional)', help: 'Schedule a notice: it stays hidden until this day.' },
+        { type: 'date', key: 'expiresOn', label: 'Hide after (optional)', help: 'The notice disappears automatically after this day.' },
+        hi('title', 'Title'),
+        hi('body', 'Details', true),
       ],
     },
   },
@@ -156,6 +163,9 @@ export const sections: Section[] = [
           wide: true,
           fields: [t('level', 'Level', { required: true }), t('classes', 'Classes'), { type: 'number', key: 'annual', label: 'Annual fee (₹)', min: 0 }],
         },
+        { type: 'number', key: 'admissionFee', label: 'One-time admission fee (₹)', min: 0, help: 'Used by the fee calculator. 0 = not shown.' },
+        { type: 'number', key: 'hostelAnnual', label: 'Hostel fee per year (₹)', min: 0, help: 'Used by the fee calculator. 0 = “ask the office”.' },
+        { type: 'select', key: 'installments', label: 'Paid in how many instalments', options: ['4', '1', '2', '3', '12'] },
       ],
     },
   },
@@ -179,7 +189,7 @@ export const sections: Section[] = [
           summary: 'name',
           addLabel: 'Add a route',
           wide: true,
-          fields: [t('name', 'Route name', { required: true }), { type: 'strings', key: 'stops', label: 'Stops', itemLabel: 'Stop', wide: true }, t('note', 'Note', { wide: true })],
+          fields: [t('name', 'Route name', { required: true }), { type: 'number', key: 'fee', label: 'Bus fee per year (₹)', min: 0, help: 'For the fee calculator. 0 = “ask the office”.' }, { type: 'strings', key: 'stops', label: 'Stops', itemLabel: 'Stop', wide: true }, t('note', 'Note', { wide: true })],
         },
         ta('contactNote', 'Contact note'),
       ],
@@ -362,12 +372,31 @@ export const sections: Section[] = [
     id: 'home',
     file: 'content/home.json',
     title: 'Homepage',
-    description: 'Hero slides and the “By the numbers” facts.',
+    description: 'Every section of the homepage: slides, intro, pillars, journey, stories, discover tabs and more. Fields marked (हिन्दी) are shown in Hindi mode.',
     preview: '/',
     group: 'Site',
     root: {
       type: 'object',
       fields: [
+        {
+          type: 'object',
+          key: 'show',
+          label: 'Show or hide sections',
+          wide: true,
+          fields: [
+            { type: 'boolean', key: 'pillars', label: 'Four pillars' },
+            { type: 'boolean', key: 'journey', label: 'Learning journey' },
+            { type: 'boolean', key: 'stories', label: 'Community voices' },
+            { type: 'boolean', key: 'anniversary', label: '40 years band' },
+            { type: 'boolean', key: 'facts', label: 'Facts & figures' },
+            { type: 'boolean', key: 'discover', label: 'Discover & experience' },
+            { type: 'boolean', key: 'reviews', label: 'Reviews' },
+            { type: 'boolean', key: 'blog', label: 'GNS Stories' },
+            { type: 'boolean', key: 'notices', label: 'Latest notices' },
+            { type: 'boolean', key: 'news', label: 'News & events' },
+            { type: 'boolean', key: 'cta', label: 'Admissions band' },
+          ],
+        },
         {
           type: 'list',
           key: 'slides',
@@ -375,7 +404,66 @@ export const sections: Section[] = [
           summary: 'line1',
           addLabel: 'Add a slide',
           wide: true,
-          fields: [{ type: 'image', key: 'image', label: 'Photo', required: true }, t('alt', 'Photo description (for screen readers)', { wide: true }), t('line1', 'Headline line 1'), t('line2', 'Headline line 2')],
+          fields: [{ type: 'image', key: 'image', label: 'Photo', required: true }, t('alt', 'Photo description (for screen readers)', { wide: true }), t('line1', 'Headline line 1'), t('line2', 'Headline line 2'), hi('line1', 'Line 1'), hi('line2', 'Line 2')],
+        },
+        { type: 'object', key: 'intro', label: 'Intro statement', wide: true, fields: [ta('text', 'Statement', { help: 'Words light up one by one as visitors scroll.' }), hi('text', 'Statement', true)] },
+        { type: 'object', key: 'marquee', label: 'Moving words', wide: true, fields: [{ type: 'strings', key: 'top', label: 'Big words (top)', itemLabel: 'Word', wide: true }, { type: 'strings', key: 'bottom', label: 'Outline words (lower)', itemLabel: 'Word', wide: true }] },
+        {
+          type: 'object',
+          key: 'values',
+          label: 'Values introduction',
+          wide: true,
+          fields: [t('eyebrow', 'Small label'), hi('eyebrow', 'Small label'), t('heading', 'Heading'), hi('heading', 'Heading'), ta('text', 'Text'), hi('text', 'Text', true), { type: 'image', key: 'image', label: 'Photo' }, t('pillarsHeading', 'Pillars heading'), hi('pillarsHeading', 'Pillars heading')],
+        },
+        {
+          type: 'list',
+          key: 'pillars',
+          label: 'Pillars',
+          summary: 'title',
+          addLabel: 'Add a pillar',
+          wide: true,
+          fields: [t('title', 'Title', { required: true }), hi('title', 'Title'), ta('text', 'Text'), hi('text', 'Text', true), { type: 'image', key: 'image', label: 'Photo' }, { type: 'color', key: 'color', label: 'Colour' }],
+        },
+        {
+          type: 'object',
+          key: 'journey',
+          label: 'Learning journey',
+          wide: true,
+          fields: [
+            t('eyebrow', 'Small label'),
+            hi('eyebrow', 'Small label'),
+            t('heading', 'Heading'),
+            hi('heading', 'Heading'),
+            ta('text', 'Text'),
+            hi('text', 'Text', true),
+            {
+              type: 'list',
+              key: 'stages',
+              label: 'Stages',
+              summary: 'title',
+              addLabel: 'Add a stage',
+              wide: true,
+              fields: [t('title', 'Title', { required: true }), hi('title', 'Title'), t('grades', 'Classes (e.g. Class I – V)'), ta('text', 'Text'), hi('text', 'Text', true), { type: 'image', key: 'image', label: 'Photo' }, { type: 'url', key: 'link', label: 'Link' }, { type: 'color', key: 'color', label: 'Colour' }],
+            },
+          ],
+        },
+        {
+          type: 'list',
+          key: 'stories',
+          label: 'Community voices',
+          summary: 'tab',
+          addLabel: 'Add a voice',
+          wide: true,
+          fields: [t('tab', 'Tab label', { required: true }), hi('tab', 'Tab label'), t('name', 'Title'), hi('name', 'Title'), t('role', 'Role'), hi('role', 'Role'), ta('quote', 'Quote', { required: true }), hi('quote', 'Quote', true), { type: 'image', key: 'image', label: 'Photo' }, { type: 'url', key: 'link', label: 'Link' }],
+        },
+        {
+          type: 'list',
+          key: 'discover',
+          label: 'Discover & experience tabs',
+          summary: 'title',
+          addLabel: 'Add a tab',
+          wide: true,
+          fields: [t('title', 'Title', { required: true }), hi('title', 'Title'), t('sub', 'Subtitle'), ta('text', 'Text'), hi('text', 'Text', true), { type: 'image', key: 'image', label: 'Photo' }, { type: 'url', key: 'link', label: 'Link' }, t('cta', 'Link text'), { type: 'color', key: 'color', label: 'Colour' }],
         },
         {
           type: 'list',
@@ -388,9 +476,135 @@ export const sections: Section[] = [
             { type: 'number', key: 'value', label: 'Number' },
             t('suffix', 'Suffix (e.g. +, %)'),
             t('label', 'Label', { required: true }),
+            hi('label', 'Label'),
             { type: 'boolean', key: 'plain', label: 'Show as-is (no count-up, e.g. a year)' },
           ],
         },
+        { type: 'object', key: 'cta', label: 'Admissions band', wide: true, fields: [t('heading', 'Heading'), hi('heading', 'Heading'), ta('text', 'Text'), hi('text', 'Text', true)] },
+      ],
+    },
+  },
+  {
+    id: 'menu',
+    file: 'content/menu.json',
+    title: 'Main menu',
+    description: 'The groups and links in the full-screen menu. Drag to reorder; new pages need a link here to appear in the menu.',
+    preview: '/',
+    group: 'Site',
+    root: {
+      type: 'object',
+      fields: [
+        {
+          type: 'list',
+          key: 'groups',
+          label: 'Menu groups',
+          summary: 'label',
+          addLabel: 'Add a group',
+          wide: true,
+          fields: [
+            t('label', 'Group name', { required: true }),
+            hi('label', 'Group name'),
+            { type: 'url', key: 'href', label: 'Group link', required: true },
+            { type: 'list', key: 'children', label: 'Links', summary: 'label', addLabel: 'Add a link', wide: true, fields: [t('label', 'Link text', { required: true }), hi('label', 'Link text'), { type: 'url', key: 'href', label: 'Link', required: true, help: 'A page like /about or a full https:// link' }] },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'timeline',
+    file: 'content/timeline.json',
+    title: '40 years & memories',
+    description: 'The anniversary timeline and the memory wall. Memories sent through the website arrive by email — copy the best ones here.',
+    preview: '/40-years/',
+    group: 'School life',
+    root: {
+      type: 'object',
+      fields: [
+        t('heading', 'Page title'),
+        hi('heading', 'Page title'),
+        ta('intro', 'Introduction'),
+        hi('intro', 'Introduction', true),
+        {
+          type: 'list',
+          key: 'milestones',
+          label: 'Milestones',
+          summary: 'year',
+          addLabel: 'Add a milestone',
+          wide: true,
+          fields: [t('year', 'Year or label', { required: true }), t('title', 'Title', { required: true }), hi('title', 'Title'), ta('text', 'Text'), hi('text', 'Text', true), { type: 'image', key: 'image', label: 'Photo' }, { type: 'color', key: 'color', label: 'Colour' }],
+        },
+        ta('memoriesIntro', 'Memory wall introduction'),
+        hi('memoriesIntro', 'Memory wall introduction', true),
+        {
+          type: 'list',
+          key: 'memories',
+          label: 'Memories on the wall',
+          summary: 'name',
+          addLabel: 'Add a memory',
+          addToTop: true,
+          wide: true,
+          fields: [t('name', 'Name', { required: true }), t('batch', 'Batch or connection (e.g. Class of 1998)'), ta('text', 'Memory', { required: true })],
+        },
+      ],
+    },
+  },
+  {
+    id: 'reviews',
+    file: 'content/reviews.json',
+    title: 'Reviews & testimonials',
+    description: 'Parent and student testimonials on the homepage, and links to your Google reviews.',
+    preview: '/#reviews-heading',
+    group: 'School life',
+    root: {
+      type: 'object',
+      fields: [
+        t('heading', 'Heading'),
+        hi('heading', 'Heading'),
+        { type: 'url', key: 'googleUrl', label: 'Google reviews link', help: 'Your Google Business Profile or Maps page.' },
+        { type: 'url', key: 'writeReviewUrl', label: '“Write a review” link', help: 'From Google Business Profile → “Ask for reviews”.' },
+        t('rating', 'Google rating (e.g. 4.7)', { help: 'Copy it from Google. Leave empty to hide.' }),
+        t('count', 'Number of Google reviews'),
+        {
+          type: 'list',
+          key: 'items',
+          label: 'Testimonials',
+          summary: 'name',
+          addLabel: 'Add a testimonial',
+          wide: true,
+          help: 'Only publish real words from real people, with their permission.',
+          fields: [
+            t('name', 'Name', { required: true }),
+            t('relation', 'Who (e.g. Parent of a Class V student)'),
+            ta('text', 'What they said', { required: true }),
+            { type: 'number', key: 'stars', label: 'Stars (0 to hide)', min: 0, max: 5 },
+            { type: 'select', key: 'source', label: 'Source', options: ['Google', 'Parent', 'Student', 'Alumni'] },
+            { type: 'image', key: 'photo', label: 'Photo (optional)' },
+            { type: 'youtube', key: 'youtubeId', label: 'Video testimonial (YouTube, optional)' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'visit',
+    file: 'content/visit.json',
+    title: 'Campus visits',
+    description: 'Times parents can pick on the “Book a campus visit” page. School holidays from the calendar are closed automatically.',
+    preview: '/visit/',
+    group: 'Admissions',
+    root: {
+      type: 'object',
+      fields: [
+        t('heading', 'Page title'),
+        ta('intro', 'Introduction'),
+        hi('intro', 'Introduction', true),
+        { type: 'strings', key: 'slots', label: 'Times on weekdays', itemLabel: 'Time (e.g. 11:00 AM)', wide: true },
+        { type: 'strings', key: 'saturdaySlots', label: 'Times on Saturdays', itemLabel: 'Time', wide: true },
+        { type: 'number', key: 'minDaysAhead', label: 'Earliest booking (days from today)', min: 0, max: 30 },
+        { type: 'number', key: 'maxDaysAhead', label: 'Latest booking (days from today)', min: 7, max: 180 },
+        { type: 'strings', key: 'blockedDates', label: 'Extra closed days (YYYY-MM-DD)', itemLabel: 'Date', wide: true, help: 'For fully booked days or events.' },
+        ta('note', 'Note at the bottom'),
       ],
     },
   },
@@ -635,10 +849,41 @@ export const pageFields: Field[] = [
   { type: 'text', key: 'seoTitle', label: 'Title in Google results', wide: true },
   { type: 'textarea', key: 'seoDescription', label: 'Description in Google results', wide: true },
   { type: 'boolean', key: 'showInFooter', label: 'Link this page in the footer' },
+  {
+    type: 'object',
+    key: 'hi',
+    label: 'Hindi version (हिन्दी)',
+    wide: true,
+    help: 'Optional. When visitors switch to हिन्दी they see this version. Use “Copy English into Hindi” above to start, then translate the text.',
+    fields: [t('title', 'Page title'), t('eyebrow', 'Small label'), ta('intro', 'Introduction'), { type: 'blocks', key: 'blocks', label: 'Page sections', variants: blockVariants, wide: true }],
+  },
 ];
 
+/* ------------------------------------------------------------ stories */
+
+export const storyFields: Field[] = [
+  t('title', 'Title', { required: true, wide: true }),
+  { type: 'date', key: 'date', label: 'Date', required: true },
+  t('author', 'Author'),
+  { type: 'select', key: 'category', label: 'Category', options: ['News', 'Achievements', 'Learning', 'Events', 'Sports', 'For parents', 'Alumni', 'Our school'] },
+  { type: 'image', key: 'cover', label: 'Cover photo' },
+  ta('excerpt', 'Short summary', { required: true, help: 'One or two sentences shown on story cards and in Google.' }),
+  ta('body', 'Story', {
+    required: true,
+    help: md + ' Put a photo on its own line as ![caption](/uploads/photo.webp), or paste a YouTube link on its own line to embed the video.',
+  }),
+  { type: 'boolean', key: 'draft', label: 'Draft (hide from the website)' },
+  hi('title', 'Title'),
+  hi('excerpt', 'Short summary', true),
+  hi('body', 'Story', true),
+];
+
+export function newStory(title: string) {
+  return { title, date: new Date().toISOString().slice(0, 10), author: 'Gyan Niketan School', category: 'News', cover: '', excerpt: '', body: '', draft: true };
+}
+
 /** Routes the site already uses; a new page can't take these addresses. */
-export const reservedSlugs = ['admin', 'admissions', 'alumni', 'calendar', 'campus-tour', 'contact', 'faq', 'fees', 'gallery', 'news-events', 'notices', 'results', 'a-day-at-gyan-niketan', 'uploads', 'images', 'sitemap', 'robots', 'manifest', 'sw'];
+export const reservedSlugs = ['admin', '40-years', 'visit', 'stories', 'notices.json', 'admissions', 'alumni', 'calendar', 'campus-tour', 'contact', 'faq', 'fees', 'gallery', 'news-events', 'notices', 'results', 'a-day-at-gyan-niketan', 'uploads', 'images', 'sitemap', 'robots', 'manifest', 'sw'];
 
 export function newPage(slug: string, title: string) {
   return {

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { settings } from '@/lib/content';
+import settings from '@/content/settings.json';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');

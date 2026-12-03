@@ -13,12 +13,15 @@ const useful: { k: Key; href: string }[] = [
   { k: 'nav.notices', href: '/notices' },
   { k: 'nav.calendar', href: '/calendar' },
   { k: 'nav.fees', href: '/fees' },
+  { k: 'nav.visit', href: '/visit' },
   { k: 'nav.disclosure', href: '/mandatory-disclosure' },
   { k: 'nav.careers', href: '/careers' },
 ];
 
 const explore: { k: Key; href: string }[] = [
   { k: 'nav.story', href: '/about' },
+  { k: 'nav.forty', href: '/40-years' },
+  { k: 'nav.stories', href: '/stories' },
   { k: 'nav.tour', href: '/campus-tour' },
   { k: 'nav.results', href: '/results' },
   { k: 'nav.gallery', href: '/gallery' },

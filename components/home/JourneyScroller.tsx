@@ -6,16 +6,14 @@ import Link from 'next/link';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
+import { usePick } from '@/components/i18n/LangProvider';
+import { accentFor, onPalette, paletteBg } from '@/lib/palette';
+import type { Home } from '@/lib/content';
 
-const stages: { n: string; title: string; grades: string; text: string; img: string; href: string; bg: string; fg: string; shape: ShapeName; shapeColor: string }[] = [
-  { n: '01', title: 'Kindergarten', grades: 'Nursery – UKG', text: 'Play-based learning, language development, motor skills and social interaction.', img: '/art.webp', href: '/academics#preschool', bg: 'bg-yellow', fg: 'text-navy', shape: 'circle', shapeColor: 'text-pink' },
-  { n: '02', title: 'Primary School', grades: 'Class I – V', text: 'Core literacy, numeracy, EVS and the arts through activity-based, experiential learning.', img: '/smart.webp', href: '/academics#primary', bg: 'bg-pink', fg: 'text-navy', shape: 'steps', shapeColor: 'text-purple' },
-  { n: '03', title: 'Middle School', grades: 'Class VI – VIII', text: 'Subject specialisation, STEM lab work, critical thinking and leadership activities.', img: '/3.webp', href: '/academics#middle', bg: 'bg-green', fg: 'text-white', shape: 'chevronUp', shapeColor: 'text-yellow' },
-  { n: '04', title: 'Secondary', grades: 'Class IX – X', text: 'CBSE board preparation, comprehensive coverage and exam-readiness training.', img: '/books.webp', href: '/academics#secondary', bg: 'bg-coral', fg: 'text-white', shape: 'ring', shapeColor: 'text-yellow' },
-  { n: '05', title: 'Senior Secondary', grades: 'Class XI – XII', text: 'Science, Commerce, Humanities and Vocational streams, competitive exam coaching and career guidance.', img: '/aryan-class.webp', href: '/academics#senior', bg: 'bg-purple', fg: 'text-white', shape: 'quarters', shapeColor: 'text-pink' },
-];
+type Stage = { n: string; title: string; grades: string; text: string; img: string; href: string; bg: string; fg: string; shape: ShapeName; shapeColor: string };
+const stageShapes: ShapeName[] = ['circle', 'steps', 'chevronUp', 'ring', 'quarters', 'clover', 'pyramid'];
 
-function Card({ s }: { s: (typeof stages)[number] }) {
+function Card({ s }: { s: Stage }) {
   return (
     <Link
       href={s.href}
@@ -50,7 +48,20 @@ function Card({ s }: { s: (typeof stages)[number] }) {
   );
 }
 
-export default function JourneyScroller() {
+export default function JourneyScroller({ data }: { data: Home['journey'] }) {
+  const pick = usePick();
+  const stages: Stage[] = data.stages.map((st, k) => ({
+    n: String(k + 1).padStart(2, '0'),
+    title: pick(st.title, st.titleHi),
+    grades: st.grades,
+    text: pick(st.text, st.textHi),
+    img: st.image || '/3.webp',
+    href: st.link || '/academics',
+    bg: paletteBg[st.color] ?? 'bg-yellow',
+    fg: onPalette(st.color),
+    shape: stageShapes[k % stageShapes.length],
+    shapeColor: accentFor(st.color),
+  }));
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -101,13 +112,12 @@ export default function JourneyScroller() {
           >
             {/* intro panel */}
             <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center text-white sm:w-[420px] lg:w-[36vw] lg:pr-[4vw]">
-              <p className="eyebrow eyebrow--light mb-6">From Nursery to Class XII</p>
+              <p className="eyebrow eyebrow--light mb-6">{pick(data.eyebrow, data.eyebrowHi)}</p>
               <h2 id="journey-heading" className="text-[3rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-7xl lg:text-[4.8vw]">
-                Our Learning Journey
+                {pick(data.heading, data.headingHi)}
               </h2>
               <p className="mt-8 max-w-md text-[17px] leading-[1.8] text-white/85">
-                Five stages, one continuous story — a CBSE education that grows with every child, from their first day in
-                Nursery to the day they graduate.
+                {pick(data.text, data.textHi)}
               </p>
               {pin && (
                 <p className="mt-10 flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.24em] text-yellow">

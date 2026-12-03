@@ -59,3 +59,21 @@ export function LangToggle({ className = '' }: { className?: string }) {
     </button>
   );
 }
+
+/** Picks the Hindi text when Hindi is on and a translation exists. */
+export function usePick() {
+  const { lang } = useLang();
+  return useCallback((en: string, hi?: string) => (lang === 'hi' && hi?.trim() ? hi : en), [lang]);
+}
+
+/** Inline bilingual text from content: <L en="…" hi="…" />. */
+export function L({ en, hi }: { en: string; hi?: string }) {
+  const pick = usePick();
+  return <>{pick(en, hi)}</>;
+}
+
+/** Swaps whole rendered trees by language (e.g. a page with a Hindi version). */
+export function LangSwitch({ en, hi }: { en: ReactNode; hi?: ReactNode }) {
+  const { lang } = useLang();
+  return <>{lang === 'hi' && hi ? hi : en}</>;
+}

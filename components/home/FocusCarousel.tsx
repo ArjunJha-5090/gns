@@ -5,55 +5,35 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
+import { usePick } from '@/components/i18n/LangProvider';
+import { accentFor, paletteBg, paletteHex, shapeCycle } from '@/lib/palette';
+import type { Home } from '@/lib/content';
 
-type Pillar = { title: string; text: string; hex: string; bg: string; accent: string; shape: ShapeName; img: string };
+type Pillar = { title: string; titleHi?: string; text: string; textHi?: string; hex: string; bg: string; accent: string; shape: ShapeName; img: string };
+type Values = Home['values'];
 
-const pillars: Pillar[] = [
-  {
-    title: 'Holistic Growth',
-    text: 'We nurture every dimension of a child — academic, physical, emotional and social — so that each student discovers and explores their full potential.',
-    hex: '#00b273',
-    bg: 'bg-green',
-    accent: 'text-yellow',
-    shape: 'leaf',
-    img: '/aryan-class.webp',
-  },
-  {
-    title: 'Rooted in Values',
-    text: 'Our education is grounded in Indian culture and moral values. We shape responsible, compassionate citizens who carry their heritage with pride.',
-    hex: '#0064ec',
-    bg: 'bg-blue',
-    accent: 'text-yellow',
-    shape: 'chevronUp',
-    img: '/gy.webp',
-  },
-  {
-    title: 'Academic Excellence',
-    text: 'A result-oriented CBSE curriculum taught by competent faculty, with Science, Commerce, Humanities and Vocational streams at Senior Secondary.',
-    hex: '#861fce',
-    bg: 'bg-purple',
-    accent: 'text-pink',
-    shape: 'quarters',
-    img: '/books.webp',
-  },
-  {
-    title: 'Future-Ready Skills',
-    text: 'Smart classrooms and a dedicated STEM lab with robotics, coding and AI build the confidence and creativity the 21st century demands.',
-    hex: '#ff3d37',
-    bg: 'bg-coral',
-    accent: 'text-yellow',
-    shape: 'ring',
-    img: '/smart.webp',
-  },
-];
+function toPillars(input: Home['pillars']): Pillar[] {
+  return input.map((p, k) => ({
+    title: p.title,
+    titleHi: p.titleHi,
+    text: p.text,
+    textHi: p.textHi,
+    hex: paletteHex[p.color] ?? paletteHex.blue,
+    bg: paletteBg[p.color] ?? 'bg-blue',
+    accent: accentFor(p.color),
+    shape: shapeCycle[k % shapeCycle.length] as ShapeName,
+    img: p.image || '/3.webp',
+  }));
+}
 
-const N = pillars.length;
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Title that rises word by word out of a mask. */
 function MaskedTitle({ text, className }: { text: string; className?: string }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {text.split(' ').map((w, k) => (
         <span key={k} aria-hidden className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span
@@ -72,14 +52,14 @@ function MaskedTitle({ text, className }: { text: string; className?: string }) 
 }
 
 /** One progress segment that fills as you scroll through its pillar. */
-function Segment({ progress, k, active, onClick, label }: { progress: MotionValue<number>; k: number; active: boolean; onClick: () => void; label: string }) {
+function Segment({ progress, k, n: N, active, onClick, label }: { progress: MotionValue<number>; k: number; n: number; active: boolean; onClick: () => void; label: string }) {
   const fill = useTransform(progress, [k / N, (k + 1) / N], ['0%', '100%'], { clamp: true });
   return (
     <button onClick={onClick} aria-label={label} aria-current={active ? 'step' : undefined} className="group flex flex-1 flex-col gap-3 text-left">
       <span className="relative block h-[3px] w-full overflow-hidden bg-navy/15">
         <motion.span style={{ width: fill }} className="absolute inset-y-0 left-0 bg-navy" />
       </span>
-      <span className={`text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors ${active ? 'text-navy' : 'text-navy/40 group-hover:text-navy/70'}`}>
+      <span className={`text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors ${active ? 'text-navy' : 'text-navy/70 group-hover:text-navy'}`}>
         {String(k + 1).padStart(2, '0')}
         <span className="hidden xl:inline"> · {label}</span>
       </span>
@@ -88,7 +68,9 @@ function Segment({ progress, k, active, onClick, label }: { progress: MotionValu
 }
 
 /** Desktop: the section pins and scrolling walks through the four pillars. */
-function PinnedPillars() {
+function PinnedPillars({ pillars, heading, eyebrow }: { pillars: Pillar[]; heading: string; eyebrow: string }) {
+  const N = pillars.length;
+  const pick = usePick();
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
@@ -181,9 +163,9 @@ function PinnedPillars() {
 
           {/* Copy */}
           <div className="relative flex flex-col justify-center bg-mist px-[8%] xl:px-[10%]">
-            <p className="eyebrow mb-4 !text-ink">What guides us</p>
+            <p className="eyebrow mb-4 !text-ink">{eyebrow}</p>
             <h3 className="text-[3rem] font-semibold leading-[1.02] tracking-[-0.035em] text-navy xl:text-[3.6rem]">
-              Four Pillars of Learning
+              {heading}
             </h3>
 
             <div className="mt-[6vh] min-h-[38vh]" aria-live="polite">
@@ -200,7 +182,7 @@ function PinnedPillars() {
                       <span className="text-2xl font-semibold">{i + 1}</span>
                     </motion.span>
                     <h4 className="text-[2.4rem] font-semibold leading-tight tracking-[-0.02em] text-navy xl:text-[2.8rem]">
-                      <MaskedTitle text={p.title} />
+                      <MaskedTitle text={pick(p.title, p.titleHi)} />
                     </h4>
                   </div>
                   <motion.p
@@ -210,7 +192,7 @@ function PinnedPillars() {
                     exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }}
                     transition={{ duration: 0.6, delay: 0.18, ease }}
                   >
-                    {p.text}
+                    {pick(p.text, p.textHi)}
                   </motion.p>
                 </motion.div>
               </AnimatePresence>
@@ -218,7 +200,7 @@ function PinnedPillars() {
 
             <nav aria-label="Pillars" className="mt-[4vh] flex gap-4">
               {pillars.map((pl, k) => (
-                <Segment key={pl.title} k={k} progress={progress} active={k === i} label={pl.title} onClick={() => jump(k)} />
+                <Segment key={pl.title} k={k} n={N} progress={progress} active={k === i} label={pick(pl.title, pl.titleHi)} onClick={() => jump(k)} />
               ))}
             </nav>
 
@@ -239,7 +221,8 @@ function PinnedPillars() {
 }
 
 /** Mobile / tablet: stacked pillars that reveal as they scroll into view. */
-function StackedPillars() {
+function StackedPillars({ pillars }: { pillars: Pillar[] }) {
+  const pick = usePick();
   return (
     <ol className="space-y-4 px-[15px] lg:hidden">
       {pillars.map((p, k) => (
@@ -266,8 +249,8 @@ function StackedPillars() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.7, delay: 0.15, ease }}
           >
-            <h4 className="text-[1.8rem] font-semibold tracking-tight text-navy">{p.title}</h4>
-            <p className="mt-3 text-[16px] leading-[1.8] text-navy/85">{p.text}</p>
+            <h4 className="text-[1.8rem] font-semibold tracking-tight text-navy">{pick(p.title, p.titleHi)}</h4>
+            <p className="mt-3 text-[16px] leading-[1.8] text-navy/85">{pick(p.text, p.textHi)}</p>
           </motion.div>
         </li>
       ))}
@@ -275,7 +258,11 @@ function StackedPillars() {
   );
 }
 
-export default function FocusCarousel() {
+export default function FocusCarousel({ values, pillars: input, showPillars = true }: { values: Values; pillars: Home['pillars']; showPillars?: boolean }) {
+  const pick = usePick();
+  const pillars = toPillars(input);
+  const heading = pick(values.pillarsHeading, values.pillarsHeadingHi);
+  const hasPillars = showPillars && pillars.length > 0;
   return (
     <section aria-labelledby="values-heading" className="pt-24 md:pt-32">
       {/* Intro */}
@@ -288,35 +275,37 @@ export default function FocusCarousel() {
               transition={{ duration: 1.1, ease: [0.77, 0, 0.175, 1] }}
             >
               <motion.div className="absolute inset-0" variants={{ hidden: { scale: 1.25 }, show: { scale: 1 } }} transition={{ duration: 1.6, ease }}>
-                <Image src="/images/campus.webp" alt="Students at Gyan Niketan" fill sizes="(min-width:1024px) 48vw, 100vw" className="object-cover opacity-90" />
+                <Image src={values.image || '/images/campus.webp'} alt="" fill sizes="(min-width:1024px) 48vw, 100vw" className="object-cover opacity-90" />
               </motion.div>
               <Shape name="quarters" className="absolute -bottom-10 -right-10 h-40 w-40 text-yellow" />
             </motion.div>
           </motion.div>
           <div className="px-6 py-16 sm:px-12 md:py-24 lg:px-[12%]">
-            <p className="eyebrow mb-6 !text-ink">Learning at Gyan Niketan</p>
+            <p className="eyebrow mb-6 !text-ink">{pick(values.eyebrow, values.eyebrowHi)}</p>
             <h2 id="values-heading" className="text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4.2rem]">
-              An Education Rooted in Values
+              {pick(values.heading, values.headingHi)}
             </h2>
             <p className="mt-10 max-w-xl text-[16px] leading-[1.85] text-ink lg:ml-14">
-              Gyan Niketan — the &lsquo;Abode of Knowledge&rsquo; — was founded in 1986 by Padma Shree Acharya Kishore Kunal and
-              Mrs. Anita Kunal under the M.V.V. Nyas. Modern infrastructure, smart classrooms and dedicated teachers prepare our
-              students for global challenges while keeping them grounded in their heritage.
+              {pick(values.text, values.textHi)}
             </p>
+            {hasPillars && (
             <a href="#pillars" className="group mt-10 inline-flex items-center gap-4 text-[15px] font-semibold uppercase tracking-[0.18em] text-ink lg:ml-14">
-              Our four pillars
+              {heading}
               <ArrowDown size={26} strokeWidth={1.5} className="transition-transform group-hover:translate-y-1" />
             </a>
+            )}
           </div>
         </div>
       </div>
 
       {/* Four pillars */}
-      <div id="pillars" className="scroll-mt-0 pt-4 lg:pt-0">
-        <h3 className="sr-only lg:hidden">Four Pillars of Learning</h3>
-        <PinnedPillars />
-        <StackedPillars />
-      </div>
+      {hasPillars && (
+        <div id="pillars" className="scroll-mt-0 pt-4 lg:pt-0">
+          <h3 className="sr-only lg:hidden">{heading}</h3>
+          <PinnedPillars pillars={pillars} heading={heading} eyebrow={pick(values.eyebrow, values.eyebrowHi)} />
+          <StackedPillars pillars={pillars} />
+        </div>
+      )}
     </section>
   );
 }

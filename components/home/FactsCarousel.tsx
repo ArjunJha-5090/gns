@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { animate, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
+import { L } from '@/components/i18n/LangProvider';
 
 type Style = { bg: string; fg: string; shape: ShapeName; shapeColor: string };
 
@@ -14,12 +15,12 @@ const styles: Style[] = [
   { bg: 'bg-pink', fg: 'text-navy', shape: 'steps', shapeColor: 'text-purple' },
   { bg: 'bg-blue', fg: 'text-white', shape: 'quarters', shapeColor: 'text-yellow' },
   { bg: 'bg-yellow', fg: 'text-navy', shape: 'book', shapeColor: 'text-coral' },
-  { bg: 'bg-coral', fg: 'text-white', shape: 'clover', shapeColor: 'text-yellow' },
+  { bg: 'bg-coral', fg: 'text-navy-deep', shape: 'clover', shapeColor: 'text-yellow' },
   { bg: 'bg-navy', fg: 'text-white', shape: 'chevrons', shapeColor: 'text-green' },
-  { bg: 'bg-green', fg: 'text-white', shape: 'bowtie', shapeColor: 'text-blue' },
+  { bg: 'bg-green', fg: 'text-navy', shape: 'bowtie', shapeColor: 'text-blue' },
 ];
 
-export type FactInput = { value: number; suffix: string; label: string; plain: boolean };
+export type FactInput = { value: number; suffix: string; label: string; plain: boolean; labelHi?: string };
 
 function Counter({ value, raw, suffix }: { value: number; raw?: boolean; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -70,6 +71,7 @@ export default function FactsCarousel({ facts: input }: { facts: FactInput[] }) 
         <div className="min-w-0">
           <ul
             ref={track}
+            tabIndex={0}
             className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 sm:px-12 lg:px-0"
             aria-label="School facts"
           >
@@ -85,7 +87,7 @@ export default function FactsCarousel({ facts: input }: { facts: FactInput[] }) 
                 <p className="text-[4.6rem] font-light leading-none tracking-[-0.04em] md:text-[5.6rem]">
                   <Counter value={f.value} raw={f.raw} suffix={f.suffix} />
                 </p>
-                <p className="mt-5 text-[1.35rem] leading-snug">{f.label}</p>
+                <p className="mt-5 text-[1.35rem] leading-snug"><L en={f.label} hi={f.labelHi} /></p>
               </li>
             ))}
             <li aria-hidden className="w-6 shrink-0 sm:w-12" />

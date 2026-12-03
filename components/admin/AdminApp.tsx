@@ -4,9 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, Bell, Braces, CalendarDays, CheckCircle2, ExternalLink, GraduationCap, HelpCircle, Home, Image as ImageIcon,
   FilePlus2, FileText, KeyRound, LayoutDashboard, Loader2, LogOut, Map, Menu, Megaphone, Newspaper, RotateCcw, Save, Settings, Sun, Trophy, Users, Wallet, Bus, X,
+  Eye, Languages, PenSquare, Cake, Star, CalendarCheck2, ListTree, HeartPulse, Circle,
 } from 'lucide-react';
-import { newPage, pageFields, reservedSlugs, sections, validate, type Section } from '@/lib/admin/schema';
-import { checkAccess, commitState, compressImage, deleteFile, GitHubError, listDir, listImages, readJson, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
+import { newPage, newStory, pageFields, reservedSlugs, sections, storyFields, validate, type Field, type Section } from '@/lib/admin/schema';
+import { checkAccess, commitDeploy, commitState, compressImage, deleteFile, GitHubError, listDir, listImages, PREVIEW_BRANCH, readJson, resetPreviewBranch, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
 import { FieldsEditor, ListEditor, MediaContext, inputCls, type Media } from './Fields';
 
 type Obj = Record<string, unknown>;
@@ -16,6 +17,7 @@ const DEFAULT_REPO = process.env.NEXT_PUBLIC_ADMIN_REPO || 'ArjunJha-5090/gns';
 const icons: Record<string, typeof Home> = {
   notices: Bell, events: Newspaper, calendar: CalendarDays, admissions: GraduationCap, fees: Wallet, transport: Bus, faqs: HelpCircle,
   results: Trophy, gallery: ImageIcon, alumni: Users, campus: Map, dayinlife: Sun, home: Home, settings: Settings,
+  menu: ListTree, timeline: Cake, reviews: Star, visit: CalendarCheck2,
 };
 
 type Deploy = { sha: string; url: string; section: string; at: number; state: 'pending' | 'success' | 'failure' | 'error' | 'unknown' };
@@ -100,6 +102,7 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
   const [state, setState] = useState<'loading' | 'ready' | 'saving' | 'error'>('loading');
   const [msg, setMsg] = useState('');
   const [raw, setRaw] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ state: 'building' | 'ready' | 'failed'; url: string } | null>(null);
 
   const [nonce, setNonce] = useState(0);
   const load = useCallback(() => {
@@ -137,6 +140,38 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
     if (section.root.type === 'list') return (Array.isArray(data) ? data : []).flatMap((it, i) => validate(section.root.fields, it, `#${i + 1}`));
     return validate(section.root.fields, data);
   }, [data, section]);
+
+  /** Commits the change to a separate preview branch; Vercel builds a private preview of the whole site. */
+  async function previewChanges() {
+    if (errors.length) return setMsg('Please fill in the required fields first.');
+    let payload = data;
+    if (raw !== null) {
+      try {
+        payload = JSON.parse(raw);
+      } catch (e) {
+        return setMsg(`The JSON has a mistake: ${(e as Error).message}`);
+      }
+    }
+    setMsg('');
+    setPreview({ state: 'building', url: '' });
+    try {
+      await resetPreviewBranch(cfg);
+      const pcfg = { ...cfg, branch: PREVIEW_BRANCH };
+      const r = await writeJson(pcfg, section.file, payload, `Preview ${section.title.toLowerCase()} via admin panel`, sha || undefined);
+      const started = Date.now();
+      const poll = async () => {
+        const d = await commitDeploy(cfg, r.commit.sha);
+        if (d && d.state === 'success' && d.url) return setPreview({ state: 'ready', url: d.url });
+        if (d && (d.state === 'failure' || d.state === 'error')) return setPreview({ state: 'failed', url: d.url });
+        if (Date.now() - started > 8 * 60_000) return setPreview({ state: 'failed', url: '' });
+        setTimeout(poll, 6000);
+      };
+      setTimeout(poll, 6000);
+    } catch (e) {
+      setPreview(null);
+      setMsg(`Could not create a preview: ${(e as Error).message}`);
+    }
+  }
 
   async function publish() {
     let payload = data;
@@ -186,7 +221,23 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
             <p className="mt-1 text-[14px] text-slate-500">{section.description}</p>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {section.root.type === 'object' && section.root.fields.some((f) => f.key === 'hi' && f.type === 'object') && state === 'ready' && (
+            <button
+              type="button"
+              onClick={() => {
+                const d = data as Obj;
+                const has = Array.isArray((d.hi as Obj | undefined)?.blocks) && ((d.hi as Obj).blocks as unknown[]).length > 0;
+                if (has && !confirm('Replace the current Hindi version with a copy of the English page?')) return;
+                const hero = (d.hero ?? {}) as Obj;
+                setData({ ...d, hi: { title: d.title, eyebrow: hero.eyebrow ?? '', intro: hero.intro ?? '', blocks: JSON.parse(JSON.stringify(d.blocks ?? [])) } });
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold text-slate-700 hover:bg-white"
+              title="Start the Hindi version from a copy of the English page, then translate it"
+            >
+              <Languages size={14} /> Copy English into Hindi
+            </button>
+          )}
           <a href={section.preview} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold text-slate-700 hover:bg-white">
             <ExternalLink size={14} /> View page
           </a>
@@ -226,6 +277,27 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
         </div>
       )}
 
+      {preview && (
+        <div role="status" className={`fixed inset-x-4 bottom-[84px] z-30 mx-auto flex max-w-5xl flex-wrap items-center gap-3 rounded-xl p-4 text-[14px] shadow-lg lg:left-[calc(18rem+1rem)] ${preview.state === 'failed' ? 'bg-red-50 text-red-700' : 'bg-[#e6f0fd] text-navy'}`}>
+          {preview.state === 'building' ? <Loader2 size={16} className="animate-spin" /> : preview.state === 'ready' ? <Eye size={16} /> : <AlertTriangle size={16} />}
+          <span className="flex-1">
+            {preview.state === 'building'
+              ? 'Building a private preview of the whole site with your changes… (about a minute). Nothing is live yet.'
+              : preview.state === 'ready'
+                ? 'Your preview is ready. Check it, then come back and press Publish.'
+                : 'The preview could not be built. You can still publish, or check the Vercel dashboard.'}
+          </span>
+          {preview.url && preview.state === 'ready' && (
+            <a href={`${preview.url.replace(/\/$/, '')}${section.preview}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-navy px-4 py-2 font-semibold text-white hover:bg-blue">
+              Open preview
+            </a>
+          )}
+          <button type="button" onClick={() => setPreview(null)} aria-label="Dismiss" className="rounded p-1 hover:bg-black/5">
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
       {/* publish bar */}
       {(state === 'ready' || state === 'saving') && (dirty || raw !== null || msg) && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.2)] backdrop-blur lg:left-72">
@@ -248,7 +320,16 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
             >
               <RotateCcw size={15} /> Discard
             </button>
-            <button type="button" onClick={publish} disabled={state === 'saving'} className="inline-flex items-center gap-2 rounded-lg bg-green px-5 py-2.5 text-[14px] font-semibold text-white hover:brightness-95 disabled:opacity-60">
+            <button
+              type="button"
+              onClick={previewChanges}
+              disabled={state === 'saving' || preview?.state === 'building'}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2.5 text-[14px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+              title="See your changes on a private copy of the site before publishing"
+            >
+              <Eye size={15} /> Preview
+            </button>
+            <button type="button" onClick={publish} disabled={state === 'saving'} className="inline-flex items-center gap-2 rounded-lg bg-[#008a59] px-5 py-2.5 text-[14px] font-semibold text-white hover:brightness-95 disabled:opacity-60">
               {state === 'saving' ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} {state === 'saving' ? 'Publishing…' : 'Publish'}
             </button>
           </div>
@@ -260,17 +341,66 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
 
 /* ---------------------------------------------------------------- pages */
 
-const pageSection = (slug: string): Section => ({
-  id: `page:${slug}`,
-  file: `content/pages/${slug}.json`,
-  title: `Page: /${slug}`,
-  description: 'Edit the banner, then add, reorder or remove sections. Each section type has its own fields.',
-  preview: `/${slug}/`,
-  group: 'Site',
-  root: { type: 'object', fields: pageFields },
-});
+type Collection = {
+  kind: 'pages' | 'stories';
+  dir: string;
+  title: string;
+  description: string;
+  noun: string;
+  url: (slug: string) => string;
+  create: (slug: string, title: string) => unknown;
+  reserved: string[];
+  placeholder: string;
+};
 
-function PagesManager({ cfg, open, onPublished }: { cfg: Repo; open: (slug: string) => void; onPublished: (d: Deploy) => void }) {
+const collections: Record<'pages' | 'stories', Collection> = {
+  pages: {
+    kind: 'pages',
+    dir: 'content/pages',
+    title: 'Pages',
+    description: 'About, academics, facilities, careers, policies — and any new page you create.',
+    noun: 'page',
+    url: (slug) => `/${slug}/`,
+    create: (slug, title) => newPage(slug, title),
+    reserved: reservedSlugs,
+    placeholder: 'e.g. Annual Day 2026',
+  },
+  stories: {
+    kind: 'stories',
+    dir: 'content/stories',
+    title: 'GNS Stories',
+    description: 'Blog posts: events, achievements, projects and advice for parents. New stories start as drafts.',
+    noun: 'story',
+    url: (slug) => `/stories/${slug}/`,
+    create: (_slug, title) => newStory(title),
+    reserved: [],
+    placeholder: 'e.g. Our Annual Sports Meet',
+  },
+};
+
+const itemSection = (kind: 'pages' | 'stories', slug: string): Section =>
+  kind === 'pages'
+    ? {
+        id: `page:${slug}`,
+        file: `content/pages/${slug}.json`,
+        title: `Page: /${slug}`,
+        description: 'Edit the banner, then add, reorder or remove sections. Each section type has its own fields.',
+        preview: `/${slug}/`,
+        group: 'Site',
+        root: { type: 'object', fields: pageFields },
+      }
+    : {
+        id: `story:${slug}`,
+        file: `content/stories/${slug}.json`,
+        title: `Story: ${slug}`,
+        description: 'Write the story, add a cover photo, then untick “Draft” and publish.',
+        preview: `/stories/${slug}/`,
+        group: 'Updates',
+        root: { type: 'object', fields: storyFields as Field[] },
+      };
+
+function CollectionManager({ cfg, kind, open, onPublished }: { cfg: Repo; kind: 'pages' | 'stories'; open: (slug: string) => void; onPublished: (d: Deploy) => void }) {
+  const c = collections[kind];
   const [files, setFiles] = useState<{ slug: string; sha: string }[] | null>(null);
   const [err, setErr] = useState('');
   const [slug, setSlug] = useState('');
@@ -280,7 +410,7 @@ function PagesManager({ cfg, open, onPublished }: { cfg: Repo; open: (slug: stri
 
   useEffect(() => {
     let live = true;
-    listDir(cfg, 'content/pages')
+    listDir(cfg, c.dir)
       .then((items) => {
         if (live) setFiles(items.filter((i) => i.type === 'file' && i.name.endsWith('.json')).map((i) => ({ slug: i.name.replace(/\.json$/, ''), sha: i.sha })));
       })
@@ -288,18 +418,18 @@ function PagesManager({ cfg, open, onPublished }: { cfg: Repo; open: (slug: stri
     return () => {
       live = false;
     };
-  }, [cfg, nonce]);
+  }, [cfg, c.dir, nonce]);
 
   async function create(e: React.FormEvent) {
     e.preventDefault();
     const s = slugify(slug || title);
-    if (!s) return setErr('Enter a page title.');
-    if (reservedSlugs.includes(s) || files?.some((f) => f.slug === s)) return setErr(`The address /${s} is already used. Choose another.`);
+    if (!title.trim() && !slug.trim()) return setErr('Enter a title.');
+    if (c.reserved.includes(s) || files?.some((f) => f.slug === s)) return setErr(`The address ${c.url(s)} is already used. Choose another.`);
     setBusy(true);
     setErr('');
     try {
-      const r = await writeJson(cfg, `content/pages/${s}.json`, newPage(s, title.trim() || s), `Create page /${s} via admin panel`);
-      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `New page /${s}`, at: Date.now(), state: 'pending' });
+      const r = await writeJson(cfg, `${c.dir}/${s}.json`, c.create(s, title.trim() || s), `Create ${c.noun} ${s} via admin panel`);
+      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `New ${c.noun} ${c.url(s)}`, at: Date.now(), state: 'pending' });
       open(s);
     } catch (x) {
       setErr((x as Error).message);
@@ -309,63 +439,66 @@ function PagesManager({ cfg, open, onPublished }: { cfg: Repo; open: (slug: stri
   }
 
   async function remove(f: { slug: string; sha: string }) {
-    if (!confirm(`Delete the page /${f.slug}? Links to it will stop working.`)) return;
+    if (!confirm(`Delete the ${c.noun} ${c.url(f.slug)}? Links to it will stop working.`)) return;
     try {
-      const r = await deleteFile(cfg, `content/pages/${f.slug}.json`, f.sha, `Delete page /${f.slug} via admin panel`);
-      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `Deleted /${f.slug}`, at: Date.now(), state: 'pending' });
+      const r = await deleteFile(cfg, `${c.dir}/${f.slug}.json`, f.sha, `Delete ${c.noun} ${f.slug} via admin panel`);
+      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `Deleted ${c.url(f.slug)}`, at: Date.now(), state: 'pending' });
       setNonce((n) => n + 1);
     } catch (x) {
       setErr((x as Error).message);
     }
   }
 
+  const Icon = kind === 'pages' ? FileText : PenSquare;
   return (
     <div className="pb-24">
       <header className="mb-8 flex items-start gap-4">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue">
-          <FileText size={24} />
+          <Icon size={24} />
         </span>
         <div>
-          <h1 className="text-[1.7rem] font-semibold leading-tight text-slate-900">Pages</h1>
-          <p className="mt-1 text-[14px] text-slate-500">About, academics, facilities, careers, policies — and any new page you create.</p>
+          <h1 className="text-[1.7rem] font-semibold leading-tight text-slate-900">{c.title}</h1>
+          <p className="mt-1 text-[14px] text-slate-500">{c.description}</p>
         </div>
       </header>
       {err && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-[14px] text-red-700">{err}</p>}
       <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
         {files === null ? (
           <p className="flex items-center gap-3 p-6 text-slate-500"><Loader2 className="animate-spin" /> Loading…</p>
+        ) : files.length === 0 ? (
+          <p className="p-6 text-slate-500">Nothing here yet — create the first one below.</p>
         ) : (
           <ul className="divide-y divide-slate-100">
-            {files.map((f) => (
+            {(kind === 'stories' ? [...files].reverse() : files).map((f) => (
               <li key={f.slug} className="flex items-center gap-3 px-5 py-3">
                 <button onClick={() => open(f.slug)} className="flex-1 text-left">
-                  <span className="font-medium text-slate-900">/{f.slug}</span>
+                  <span className="font-medium text-slate-900">{c.url(f.slug)}</span>
                 </button>
-                <a href={`/${f.slug}/`} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="View page" aria-label={`View /${f.slug}`}>
+                <a href={c.url(f.slug)} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="View" aria-label={`View ${c.url(f.slug)}`}>
                   <ExternalLink size={15} />
                 </a>
                 <button onClick={() => open(f.slug)} className="rounded-md bg-slate-100 px-3 py-1.5 text-[13px] font-semibold text-slate-700 hover:bg-blue hover:text-white">Edit</button>
-                <button onClick={() => remove(f)} className="rounded-md px-2 py-1.5 text-[13px] text-slate-400 hover:text-coral" aria-label={`Delete /${f.slug}`}>Delete</button>
+                <button onClick={() => remove(f)} className="rounded-md px-2 py-1.5 text-[13px] text-slate-400 hover:text-coral" aria-label={`Delete ${c.url(f.slug)}`}>Delete</button>
               </li>
             ))}
           </ul>
         )}
       </div>
       <form onSubmit={create} className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-6">
-        <h2 className="flex items-center gap-2 font-semibold text-slate-900"><FilePlus2 size={18} /> Create a new page</h2>
+        <h2 className="flex items-center gap-2 font-semibold text-slate-900"><FilePlus2 size={18} /> {kind === 'pages' ? 'Create a new page' : 'Write a new story'}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="np-title" className="mb-1.5 block text-[13px] font-semibold text-slate-700">Title</label>
-            <input id="np-title" className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Annual Day 2026" />
+            <input id="np-title" className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={c.placeholder} />
           </div>
           <div>
             <label htmlFor="np-slug" className="mb-1.5 block text-[13px] font-semibold text-slate-700">Address</label>
             <input id="np-slug" className={inputCls} value={slug} onChange={(e) => setSlug(e.target.value)} placeholder={title ? slugify(title) : 'annual-day-2026'} />
-            <p className="mt-1 text-[12px] text-slate-500">The page will be at /{slugify(slug || title) || '…'}</p>
+            <p className="mt-1 text-[12px] text-slate-500">It will be at {c.url(slugify(slug || title) || '…')}</p>
           </div>
         </div>
         <button disabled={busy} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-blue disabled:opacity-60">
-          {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} Create page
+          {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} {kind === 'pages' ? 'Create page' : 'Create story'}
         </button>
       </form>
     </div>
@@ -384,7 +517,7 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
           { id: 'notices', label: 'Post a notice', icon: Bell, bg: 'bg-yellow text-navy' },
-          { id: 'events', label: 'Add an event', icon: Newspaper, bg: 'bg-purple text-white' },
+          { id: 'stories', label: 'Write a story', icon: PenSquare, bg: 'bg-purple text-white' },
           { id: 'settings', label: 'Edit announcement', icon: Megaphone, bg: 'bg-pink text-navy' },
         ].map((q) => (
           <button key={q.id} onClick={() => go(q.id)} className={`flex items-center gap-4 rounded-2xl p-6 text-left text-[17px] font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${q.bg}`}>
@@ -392,6 +525,8 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
           </button>
         ))}
       </div>
+
+      <SiteHealth cfg={cfg} go={go} />
 
       {deploys.length > 0 && (
         <section className="mt-10">
@@ -404,12 +539,12 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
         <section key={g} className="mt-10">
           <h2 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-slate-500">{g}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {g === 'Site' && (
-              <button onClick={() => go('pages')} className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 text-left transition hover:border-blue/50 hover:shadow-sm">
-                <FileText size={22} className="mt-0.5 shrink-0 text-blue" />
+            {(g === 'Site' || g === 'Updates') && (
+              <button onClick={() => go(g === 'Site' ? 'pages' : 'stories')} className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 text-left transition hover:border-blue/50 hover:shadow-sm">
+                {g === 'Site' ? <FileText size={22} className="mt-0.5 shrink-0 text-blue" /> : <PenSquare size={22} className="mt-0.5 shrink-0 text-blue" />}
                 <span>
-                  <span className="block font-semibold text-slate-900">Pages</span>
-                  <span className="mt-1 block text-[13px] leading-snug text-slate-500">About, academics, facilities, careers and policies — or create a new page.</span>
+                  <span className="block font-semibold text-slate-900">{collections[g === 'Site' ? 'pages' : 'stories'].title}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-slate-500">{collections[g === 'Site' ? 'pages' : 'stories'].description}</span>
                 </span>
               </button>
             )}
@@ -434,6 +569,66 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
         Editing <b>{cfg.owner}/{cfg.repo}</b> on branch <b>{cfg.branch}</b>.
       </p>
     </div>
+  );
+}
+
+/** Checklist of content that is still missing — the things that make the biggest difference to visitors. */
+function SiteHealth({ cfg, go }: { cfg: Repo; go: (id: string) => void }) {
+  const [checks, setChecks] = useState<{ ok: boolean; label: string; fix: string; to: string }[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    const get = (f: string) => readJson(cfg, f).then((r) => r.data as Obj).catch(() => null);
+    Promise.all(['content/settings.json', 'content/reviews.json', 'content/alumni.json', 'content/results.json', 'content/timeline.json', 'content/pages/desk-messages.json', 'content/gallery.json'].map(get)).then(
+      ([settings, reviews, alumni, results, timeline, desk, gallery]) => {
+        if (!live) return;
+        const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+        const toppers = arr(results?.years).flatMap((y) => arr((y as Obj).toppers));
+        const deskText = JSON.stringify(desk ?? {});
+        setChecks([
+          { ok: !!((settings?.forms as Obj | undefined)?.web3formsKey as string)?.trim(), label: 'Forms are emailed to the school', fix: 'Add a free Web3Forms key so enquiries and visit bookings reach your inbox.', to: 'settings' },
+          { ok: arr(reviews?.items).length >= 3, label: 'At least 3 parent testimonials', fix: 'Real words from real families build trust more than anything else.', to: 'reviews' },
+          { ok: !!(reviews?.writeReviewUrl as string)?.trim(), label: 'Google review link added', fix: 'Paste your “Ask for reviews” link from Google Business Profile.', to: 'reviews' },
+          { ok: toppers.length > 0 && toppers.every((t) => (t as Obj).photo), label: 'Toppers have photos', fix: 'Add photos of board toppers to the results wall.', to: 'results' },
+          { ok: arr(alumni?.stories).length >= 5, label: 'At least 5 alumni stories', fix: 'Ask GYANOBA members for a short quote and photo.', to: 'alumni' },
+          { ok: arr(timeline?.memories).length > 0, label: 'Memories on the 40-year wall', fix: 'Copy the best memories sent by email onto the wall.', to: 'timeline' },
+          { ok: !/\"name\":\s*\"\"/.test(deskText), label: 'Principal and management names filled in', fix: 'Add names and photos on the Desk Messages page.', to: 'page:desk-messages' },
+          { ok: arr(gallery?.albums).length >= 3, label: 'At least 3 photo albums', fix: 'Upload photos from recent events.', to: 'gallery' },
+        ]);
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [cfg]);
+  if (!checks) return null;
+  const done = checks.filter((c) => c.ok).length;
+  return (
+    <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-[17px] font-semibold text-slate-900">
+          <HeartPulse size={20} className="text-coral" /> Website health
+        </h2>
+        <span className="text-[14px] font-semibold text-slate-600">
+          {done} of {checks.length} done
+        </span>
+      </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+        <div className="h-full rounded-full bg-green transition-all" style={{ width: `${(done / checks.length) * 100}%` }} />
+      </div>
+      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+        {checks.map((c) => (
+          <li key={c.label}>
+            <button onClick={() => go(c.to)} className="flex w-full items-start gap-3 rounded-lg p-2 text-left hover:bg-slate-50" title={c.fix}>
+              {c.ok ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-green" /> : <Circle size={18} className="mt-0.5 shrink-0 text-slate-300" />}
+              <span>
+                <span className={`block text-[14px] font-medium ${c.ok ? 'text-slate-500' : 'text-slate-900'}`}>{c.label}</span>
+                {!c.ok && <span className="block text-[12px] leading-snug text-slate-500">{c.fix}</span>}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -465,6 +660,8 @@ function DeployList({ deploys }: { deploys: Deploy[] }) {
 
 /* ----------------------------------------------------------------- app */
 
+const validView = (h: string) => sections.some((s) => s.id === h) || h === 'pages' || h === 'stories' || /^(page|story):[a-z0-9-]+$/.test(h);
+
 export default function AdminApp() {
   const [cfg, setCfg] = useState<Repo | null>(null);
   const [ready, setReady] = useState(false);
@@ -487,7 +684,7 @@ export default function AdminApp() {
         } catch {}
       }
       const hash = window.location.hash.slice(1);
-      if (sections.some((s) => s.id === hash) || hash === 'pages' || /^page:[a-z0-9-]+$/.test(hash)) setView(hash);
+      if (validView(hash)) setView(hash);
       setReady(true);
     }, 0);
     return () => clearTimeout(t);
@@ -496,7 +693,7 @@ export default function AdminApp() {
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.slice(1);
-      setView(sections.some((s) => s.id === h) || h === 'pages' || /^page:[a-z0-9-]+$/.test(h) ? h : 'dashboard');
+      setView(validView(h) ? h : 'dashboard');
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -583,7 +780,8 @@ export default function AdminApp() {
       />
     );
 
-  const section = view.startsWith('page:') ? pageSection(view.slice(5)) : sections.find((s) => s.id === view);
+  const section = view.startsWith('page:') ? itemSection('pages', view.slice(5)) : view.startsWith('story:') ? itemSection('stories', view.slice(6)) : sections.find((s) => s.id === view);
+  const collectionOf = view === 'pages' || view.startsWith('page:') ? 'pages' : view === 'stories' || view.startsWith('story:') ? 'stories' : null;
   const signOut = () => {
     if (dirty && !confirm('You have unpublished changes. Sign out anyway?')) return;
     try {
@@ -610,13 +808,13 @@ export default function AdminApp() {
         {(['Updates', 'Admissions', 'School life', 'Site'] as const).map((g) => (
           <div key={g} className="mb-3">
             <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-white/40">{g}</p>
-            {g === 'Site' && (
+            {(g === 'Site' || g === 'Updates') && (
               <button
-                onClick={() => go('pages')}
-                aria-current={view === 'pages' || view.startsWith('page:') ? 'page' : undefined}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium ${view === 'pages' || view.startsWith('page:') ? 'bg-white text-navy' : 'text-white/80 hover:bg-white/10'}`}
+                onClick={() => go(g === 'Site' ? 'pages' : 'stories')}
+                aria-current={collectionOf === (g === 'Site' ? 'pages' : 'stories') ? 'page' : undefined}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium ${collectionOf === (g === 'Site' ? 'pages' : 'stories') ? 'bg-white text-navy' : 'text-white/80 hover:bg-white/10'}`}
               >
-                <FileText size={17} /> Pages
+                {g === 'Site' ? <FileText size={17} /> : <PenSquare size={17} />} {g === 'Site' ? 'Pages' : 'GNS Stories'}
               </button>
             )}
             {sections
@@ -663,21 +861,27 @@ export default function AdminApp() {
             <button aria-label="Open menu" onClick={() => setNav(true)} className="rounded-md p-1.5 hover:bg-slate-100">
               {nav ? <X /> : <Menu />}
             </button>
-            <p className="font-semibold">{section?.title ?? (view === 'pages' ? 'Pages' : 'Dashboard')}</p>
+            <p className="font-semibold">{section?.title ?? (collectionOf ? collections[collectionOf].title : 'Dashboard')}</p>
           </div>
           <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:py-12">
-            {section && view.startsWith('page:') && (
-              <button onClick={() => go('pages')} className="mb-6 mr-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-navy">
-                <ArrowLeft size={15} /> All pages
+            {section && collectionOf && (
+              <button onClick={() => go(collectionOf)} className="mb-6 mr-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-navy">
+                <ArrowLeft size={15} /> {collectionOf === 'pages' ? 'All pages' : 'All stories'}
               </button>
             )}
-            {section && !view.startsWith('page:') && (
+            {section && !collectionOf && (
               <button onClick={() => go('dashboard')} className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-navy">
                 <ArrowLeft size={15} /> Dashboard
               </button>
             )}
-            {view === 'pages' ? (
-              <PagesManager cfg={cfg} open={(slug) => go(`page:${slug}`)} onPublished={(d) => setDeploys((ds) => [d, ...ds].slice(0, 8))} />
+            {view === 'pages' || view === 'stories' ? (
+              <CollectionManager
+                key={view}
+                cfg={cfg}
+                kind={view}
+                open={(slug) => go(`${view === 'pages' ? 'page' : 'story'}:${slug}`)}
+                onPublished={(d) => setDeploys((ds) => [d, ...ds].slice(0, 8))}
+              />
             ) : section ? (
               <Editor
                 key={section.id}

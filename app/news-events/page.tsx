@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 const typeStyle: Record<string, { bg: string; fg: string; shape: ShapeName }> = {
   Event: { bg: 'bg-purple', fg: 'text-white', shape: 'quarters' },
-  Academic: { bg: 'bg-green', fg: 'text-white', shape: 'book' },
-  Sports: { bg: 'bg-coral', fg: 'text-white', shape: 'bars' },
+  Academic: { bg: 'bg-green', fg: 'text-navy', shape: 'book' },
+  Sports: { bg: 'bg-coral', fg: 'text-navy-deep', shape: 'bars' },
   Notice: { bg: 'bg-yellow', fg: 'text-navy', shape: 'chevrons' },
 };
 

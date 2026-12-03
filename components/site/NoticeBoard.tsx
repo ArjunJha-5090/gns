@@ -1,23 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Pin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useLang } from '@/components/i18n/LangProvider';
-import { dateParts, type Notice } from '@/lib/content';
+import { useLang, usePick } from '@/components/i18n/LangProvider';
+import { dateParts, noticeLive } from '@/lib/dates';
+import type { Notice } from '@/lib/content';
+
+const localDay = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 const catColor: Record<string, string> = {
   Admissions: 'bg-pink text-navy',
-  Academic: 'bg-green text-white',
+  Academic: 'bg-green text-navy',
   Exam: 'bg-purple text-white',
   Holiday: 'bg-yellow text-navy',
   Event: 'bg-blue text-white',
   General: 'bg-navy text-white',
 };
 
-export default function NoticeBoard({ items, limit }: { items: Notice[]; limit?: number }) {
+export default function NoticeBoard({ items: all, limit, builtOn }: { items: Notice[]; limit?: number; builtOn: string }) {
   const { t } = useLang();
+  const pick = usePick();
+  // Scheduled and expiring notices: filtered by the build date on the server, then by today's date in the browser.
+  const [day, setDay] = useState(builtOn);
+  useEffect(() => {
+    const id = setTimeout(() => setDay(localDay()), 0);
+    return () => clearTimeout(id);
+  }, []);
+  const items = all.filter((n) => noticeLive(n, day));
   const cats = Array.from(new Set(items.map((n) => n.category).filter(Boolean)));
   const [cat, setCat] = useState<string>('');
   const shown = items.filter((n) => !cat || n.category === cat).slice(0, limit ?? items.length);
@@ -63,7 +77,7 @@ export default function NoticeBoard({ items, limit }: { items: Notice[]; limit?:
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     {n.pinned && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-coral px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#c8241f] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                         <Pin size={11} /> {t('common.pinned')}
                       </span>
                     )}
@@ -73,8 +87,8 @@ export default function NoticeBoard({ items, limit }: { items: Notice[]; limit?:
                       </span>
                     )}
                   </div>
-                  <h3 className="text-[1.25rem] font-semibold leading-snug text-navy md:text-[1.4rem]">{n.title}</h3>
-                  {n.body && <p className="mt-2 text-[15px] leading-relaxed text-ink">{n.body}</p>}
+                  <h3 className="text-[1.25rem] font-semibold leading-snug text-navy md:text-[1.4rem]">{pick(n.title, n.titleHi)}</h3>
+                  {n.body && <p className="mt-2 text-[15px] leading-relaxed text-ink">{pick(n.body, n.bodyHi)}</p>}
                 </div>
                 {n.link && (
                   <Link

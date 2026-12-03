@@ -1,0 +1,65 @@
+{
+  "heading": "40 Years of Gyan Niketan",
+  "headingHi": "ज्ञान निकेतन के 40 वर्ष",
+  "intro": "From a small school in Patna to a community of thousands — four decades of global minds and Indian hearts.",
+  "introHi": "पटना के एक छोटे विद्यालय से हज़ारों के परिवार तक — वैश्विक सोच और भारतीय संस्कारों के चार दशक।",
+  "milestones": [
+    {
+      "year": "1986",
+      "title": "A school is founded",
+      "titleHi": "विद्यालय की स्थापना",
+      "text": "Padma Shree Acharya Kishore Kunal and Mrs. Anita Kunal found Gyan Niketan — the ‘Abode of Knowledge’ — under the M.V.V. Nyas.",
+      "textHi": "पद्मश्री आचार्य किशोर कुणाल और श्रीमती अनीता कुणाल ने एम.वी.वी. न्यास के अंतर्गत ज्ञान निकेतन — ‘ज्ञान का निवास’ — की स्थापना की।",
+      "image": "/images/campus.webp",
+      "color": "blue"
+    },
+    {
+      "year": "1990",
+      "title": "Our first board batch",
+      "titleHi": "पहला बोर्ड बैच",
+      "text": "The first Gyan Niketan students sit the CBSE board examinations, and the GYANOBA alumni family begins.",
+      "textHi": "ज्ञान निकेतन के पहले विद्यार्थी CBSE बोर्ड परीक्षा देते हैं, और GYANOBA पूर्व छात्र परिवार की शुरुआत होती है।",
+      "image": "/toppers.jpeg",
+      "color": "purple"
+    },
+    {
+      "year": "Senior Secondary",
+      "title": "Four streams at Class XI–XII",
+      "titleHi": "कक्षा XI–XII में चार संकाय",
+      "text": "Science, Commerce, Humanities and Vocational streams, with competitive-exam preparation and career guidance.",
+      "textHi": "विज्ञान, वाणिज्य, मानविकी और व्यावसायिक संकाय, प्रतियोगी परीक्षा की तैयारी और करियर मार्गदर्शन के साथ।",
+      "image": "/books.webp",
+      "color": "green"
+    },
+    {
+      "year": "Hostel",
+      "title": "A home away from home",
+      "titleHi": "घर से दूर एक घर",
+      "text": "Residential facilities for students from Class I to XII, with supervised study, nutritious meals and round-the-clock care.",
+      "textHi": "कक्षा I से XII तक के विद्यार्थियों के लिए आवासीय सुविधा — पर्यवेक्षित अध्ययन, पौष्टिक भोजन और चौबीसों घंटे देखभाल।",
+      "image": "/aryan-class.webp",
+      "color": "coral"
+    },
+    {
+      "year": "Today",
+      "title": "Smart classrooms & STEM",
+      "titleHi": "स्मार्ट कक्षाएँ और STEM",
+      "text": "Interactive boards in classrooms and a Robotics & STEM lab with coding and AI tools prepare students for the century ahead.",
+      "textHi": "कक्षाओं में इंटरैक्टिव बोर्ड और कोडिंग व AI टूल्स वाली रोबोटिक्स व STEM लैब विद्यार्थियों को आने वाली सदी के लिए तैयार करती है।",
+      "image": "/smart.webp",
+      "color": "pink"
+    },
+    {
+      "year": "2026",
+      "title": "Forty years",
+      "titleHi": "चालीस वर्ष",
+      "text": "5,000+ alumni, 120+ educators and one promise: to be the best in everything we do.",
+      "textHi": "5,000+ पूर्व छात्र, 120+ शिक्षक और एक वादा: हर कार्य में सर्वश्रेष्ठ बनना।",
+      "image": "/gy.webp",
+      "color": "yellow"
+    }
+  ],
+  "memoriesIntro": "Studied, taught or sent your child here? Share a memory — the school office adds selected memories to this wall.",
+  "memoriesIntroHi": "क्या आपने यहाँ पढ़ाई की, पढ़ाया या अपने बच्चे को भेजा? अपनी याद साझा करें — विद्यालय कार्यालय चुनी हुई यादों को इस दीवार पर जोड़ता है।",
+  "memories": []
+}

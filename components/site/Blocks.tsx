@@ -12,18 +12,18 @@ const fill: Record<string, { bg: string; fg: string; accent: string; btn: string
   blue: { bg: 'bg-blue', fg: 'text-white', accent: 'text-yellow', btn: 'light' },
   navy: { bg: 'bg-navy', fg: 'text-white', accent: 'text-yellow', btn: 'light' },
   purple: { bg: 'bg-purple', fg: 'text-white', accent: 'text-pink', btn: 'light' },
-  green: { bg: 'bg-green', fg: 'text-white', accent: 'text-yellow', btn: 'light' },
-  coral: { bg: 'bg-coral', fg: 'text-white', accent: 'text-yellow', btn: 'light' },
+  green: { bg: 'bg-green', fg: 'text-navy', accent: 'text-yellow', btn: 'dark' },
+  coral: { bg: 'bg-coral', fg: 'text-navy-deep', accent: 'text-yellow', btn: 'dark' },
   pink: { bg: 'bg-pink', fg: 'text-navy', accent: 'text-purple', btn: 'dark' },
   yellow: { bg: 'bg-yellow', fg: 'text-navy', accent: 'text-pink', btn: 'dark' },
 };
 const cycle: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-blue', fg: 'text-white', shape: 'quarters', sc: 'text-yellow' },
   { bg: 'bg-pink', fg: 'text-navy', shape: 'circle', sc: 'text-purple' },
-  { bg: 'bg-green', fg: 'text-white', shape: 'steps', sc: 'text-yellow' },
+  { bg: 'bg-green', fg: 'text-navy', shape: 'steps', sc: 'text-yellow' },
   { bg: 'bg-yellow', fg: 'text-navy', shape: 'bowtie', sc: 'text-coral' },
   { bg: 'bg-purple', fg: 'text-white', shape: 'chevrons', sc: 'text-pink' },
-  { bg: 'bg-coral', fg: 'text-white', shape: 'ring', sc: 'text-yellow' },
+  { bg: 'bg-coral', fg: 'text-navy-deep', shape: 'ring', sc: 'text-yellow' },
 ];
 
 const isExternal = (h: string) => /^(https?:|mailto:|tel:)/.test(h);

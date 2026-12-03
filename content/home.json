@@ -1,78 +1,343 @@
 {
+  "show": {
+    "pillars": true,
+    "journey": true,
+    "stories": true,
+    "anniversary": true,
+    "facts": true,
+    "discover": true,
+    "reviews": true,
+    "blog": true,
+    "notices": true,
+    "news": true,
+    "cta": true
+  },
   "slides": [
     {
       "image": "/3.webp",
       "alt": "A smart classroom at Gyan Niketan School",
       "line1": "Global Minds,",
-      "line2": "Indian Hearts"
+      "line2": "Indian Hearts",
+      "line1Hi": "वैश्विक सोच,",
+      "line2Hi": "भारतीय संस्कार"
     },
     {
       "image": "/gy.webp",
       "alt": "Gyan Niketan students on parade",
       "line1": "To Be the Best in",
-      "line2": "Everything We Do"
+      "line2": "Everything We Do",
+      "line1Hi": "हर कार्य में",
+      "line2Hi": "सर्वश्रेष्ठ बनना"
     },
     {
       "image": "/smart.webp",
       "alt": "Students learning with interactive technology",
       "line1": "Wisdom Matters",
-      "line2": "More Than Knowledge"
+      "line2": "More Than Knowledge",
+      "line1Hi": "ज्ञान से बढ़कर",
+      "line2Hi": "है विवेक"
     },
     {
       "image": "/aryan-class.webp",
       "alt": "Students engaged in a classroom session",
       "line1": "Nursery to Class XII,",
-      "line2": "Since 1986"
+      "line2": "Since 1986",
+      "line1Hi": "नर्सरी से कक्षा XII,",
+      "line2Hi": "1986 से"
     }
   ],
+  "intro": {
+    "text": "We are a CBSE-affiliated, English-medium school in Patna for students from Nursery to Class XII offering a holistic, value-based education to young minds since 1986.",
+    "textHi": "हम पटना का एक CBSE से संबद्ध, अंग्रेज़ी माध्यम विद्यालय हैं, जो 1986 से नर्सरी से कक्षा XII तक के विद्यार्थियों को समग्र और मूल्य-आधारित शिक्षा दे रहा है।"
+  },
+  "marquee": {
+    "top": [
+      "Global Minds",
+      "Indian Hearts",
+      "Since 1986",
+      "Nursery to XII"
+    ],
+    "bottom": [
+      "Learn",
+      "Lead",
+      "Inspire",
+      "Excel",
+      "Belong"
+    ]
+  },
+  "values": {
+    "eyebrow": "Learning at Gyan Niketan",
+    "eyebrowHi": "ज्ञान निकेतन में शिक्षा",
+    "heading": "An Education Rooted in Values",
+    "headingHi": "संस्कारों में रची-बसी शिक्षा",
+    "text": "Gyan Niketan — the ‘Abode of Knowledge’ — was founded in 1986 by Padma Shree Acharya Kishore Kunal and Mrs. Anita Kunal under the M.V.V. Nyas. Modern infrastructure, smart classrooms and dedicated teachers prepare our students for global challenges while keeping them grounded in their heritage.",
+    "textHi": "ज्ञान निकेतन — ‘ज्ञान का निवास’ — की स्थापना 1986 में पद्मश्री आचार्य किशोर कुणाल और श्रीमती अनीता कुणाल ने एम.वी.वी. न्यास के अंतर्गत की। आधुनिक भवन, स्मार्ट कक्षाएँ और समर्पित शिक्षक हमारे विद्यार्थियों को वैश्विक चुनौतियों के लिए तैयार करते हैं और उन्हें अपनी विरासत से जोड़े रखते हैं।",
+    "image": "/images/campus.webp",
+    "pillarsHeading": "Four Pillars of Learning",
+    "pillarsHeadingHi": "शिक्षा के चार स्तंभ"
+  },
+  "pillars": [
+    {
+      "title": "Holistic Growth",
+      "titleHi": "समग्र विकास",
+      "text": "We nurture every dimension of a child — academic, physical, emotional and social — so that each student discovers and explores their full potential.",
+      "textHi": "हम बच्चे के हर पहलू — शैक्षिक, शारीरिक, भावनात्मक और सामाजिक — का पोषण करते हैं, ताकि हर विद्यार्थी अपनी पूरी क्षमता को पहचाने और निखारे।",
+      "image": "/aryan-class.webp",
+      "color": "green"
+    },
+    {
+      "title": "Rooted in Values",
+      "titleHi": "मूल्यों से जुड़े",
+      "text": "Our education is grounded in Indian culture and moral values. We shape responsible, compassionate citizens who carry their heritage with pride.",
+      "textHi": "हमारी शिक्षा भारतीय संस्कृति और नैतिक मूल्यों पर आधारित है। हम ज़िम्मेदार और संवेदनशील नागरिक तैयार करते हैं जो अपनी विरासत पर गर्व करते हैं।",
+      "image": "/gy.webp",
+      "color": "blue"
+    },
+    {
+      "title": "Academic Excellence",
+      "titleHi": "शैक्षिक उत्कृष्टता",
+      "text": "A result-oriented CBSE curriculum taught by competent faculty, with Science, Commerce, Humanities and Vocational streams at Senior Secondary.",
+      "textHi": "सक्षम शिक्षकों द्वारा पढ़ाया जाने वाला परिणाम-केंद्रित CBSE पाठ्यक्रम, और वरिष्ठ माध्यमिक स्तर पर विज्ञान, वाणिज्य, मानविकी और व्यावसायिक संकाय।",
+      "image": "/books.webp",
+      "color": "purple"
+    },
+    {
+      "title": "Future-Ready Skills",
+      "titleHi": "भविष्य के लिए कौशल",
+      "text": "Smart classrooms and a dedicated STEM lab with robotics, coding and AI build the confidence and creativity the 21st century demands.",
+      "textHi": "स्मार्ट कक्षाएँ और रोबोटिक्स, कोडिंग व AI वाली STEM प्रयोगशाला वह आत्मविश्वास और रचनात्मकता विकसित करती हैं जिसकी 21वीं सदी को ज़रूरत है।",
+      "image": "/smart.webp",
+      "color": "coral"
+    }
+  ],
+  "journey": {
+    "eyebrow": "From Nursery to Class XII",
+    "eyebrowHi": "नर्सरी से कक्षा XII तक",
+    "heading": "Our Learning Journey",
+    "headingHi": "हमारी सीखने की यात्रा",
+    "text": "Five stages, one continuous story — a CBSE education that grows with every child, from their first day in Nursery to their final board exams.",
+    "textHi": "पाँच चरण, एक निरंतर कहानी — CBSE शिक्षा जो नर्सरी के पहले दिन से बोर्ड परीक्षा तक हर बच्चे के साथ बढ़ती है।",
+    "stages": [
+      {
+        "title": "Kindergarten",
+        "titleHi": "किंडरगार्टन",
+        "grades": "Nursery – UKG",
+        "text": "Play-based learning, language development, motor skills and social interaction.",
+        "textHi": "खेल-आधारित शिक्षा, भाषा विकास, गतिक कौशल और सामाजिक मेलजोल।",
+        "image": "/art.webp",
+        "link": "/academics#preschool",
+        "color": "yellow"
+      },
+      {
+        "title": "Primary School",
+        "titleHi": "प्राथमिक विद्यालय",
+        "grades": "Class I – V",
+        "text": "Core literacy, numeracy, EVS and the arts through activity-based, experiential learning.",
+        "textHi": "गतिविधि-आधारित, अनुभवात्मक शिक्षा के माध्यम से भाषा, गणित, पर्यावरण अध्ययन और कला।",
+        "image": "/smart.webp",
+        "link": "/academics#primary",
+        "color": "pink"
+      },
+      {
+        "title": "Middle School",
+        "titleHi": "मध्य विद्यालय",
+        "grades": "Class VI – VIII",
+        "text": "Subject specialisation, STEM lab work, critical thinking and leadership activities.",
+        "textHi": "विषय विशेषज्ञता, STEM प्रयोगशाला कार्य, तार्किक सोच और नेतृत्व गतिविधियाँ।",
+        "image": "/3.webp",
+        "link": "/academics#middle",
+        "color": "green"
+      },
+      {
+        "title": "Secondary",
+        "titleHi": "माध्यमिक",
+        "grades": "Class IX – X",
+        "text": "CBSE board preparation, comprehensive coverage and exam-readiness training.",
+        "textHi": "CBSE बोर्ड की तैयारी, संपूर्ण पाठ्यक्रम और परीक्षा की तैयारी।",
+        "image": "/books.webp",
+        "link": "/academics#secondary",
+        "color": "coral"
+      },
+      {
+        "title": "Senior Secondary",
+        "titleHi": "वरिष्ठ माध्यमिक",
+        "grades": "Class XI – XII",
+        "text": "Science, Commerce, Humanities and Vocational streams, competitive exam coaching and career guidance.",
+        "textHi": "विज्ञान, वाणिज्य, मानविकी और व्यावसायिक संकाय, प्रतियोगी परीक्षा की तैयारी और करियर मार्गदर्शन।",
+        "image": "/aryan-class.webp",
+        "link": "/academics#senior",
+        "color": "purple"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "tab": "Principal",
+      "tabHi": "प्राचार्य",
+      "name": "From the Principal",
+      "nameHi": "प्राचार्य की कलम से",
+      "role": "Principal's desk",
+      "roleHi": "प्राचार्य",
+      "quote": "Education is a shared commitment between dedicated teachers, motivated students and enthusiastic parents with high expectations. We provide an atmosphere where children are encouraged to channelise their potential in the pursuit of excellence.",
+      "quoteHi": "शिक्षा समर्पित शिक्षकों, प्रेरित विद्यार्थियों और उत्साही अभिभावकों की साझा प्रतिबद्धता है। हम ऐसा वातावरण देते हैं जहाँ बच्चे उत्कृष्टता की खोज में अपनी क्षमता को सही दिशा दे सकें।",
+      "image": "/aryan-class.webp",
+      "link": "/desk-messages"
+    },
+    {
+      "tab": "Administration",
+      "tabHi": "प्रबंधन",
+      "name": "From the Management",
+      "nameHi": "प्रबंधन की ओर से",
+      "role": "Administrator's desk",
+      "roleHi": "प्रशासक",
+      "quote": "A school is a place where students begin to learn lessons of life. Our constant endeavour is to create a climate of continuous improvement and excellence, in a safe and nurturing environment.",
+      "quoteHi": "विद्यालय वह स्थान है जहाँ विद्यार्थी जीवन के पाठ सीखना शुरू करते हैं। हमारा निरंतर प्रयास एक सुरक्षित और स्नेहपूर्ण वातावरण में सतत सुधार और उत्कृष्टता का माहौल बनाना है।",
+      "image": "/gy.webp",
+      "link": "/desk-messages"
+    },
+    {
+      "tab": "Alumni",
+      "tabHi": "पूर्व छात्र",
+      "name": "GYANOBA",
+      "nameHi": "GYANOBA",
+      "role": "Alumni network",
+      "roleHi": "पूर्व छात्र संघ",
+      "quote": "Since 1990 our alumni have gone on to excel in engineering, medicine, civil services, business and the arts — and they stay connected, mentoring the students who walk the same corridors today.",
+      "quoteHi": "1990 से हमारे पूर्व छात्र इंजीनियरिंग, चिकित्सा, सिविल सेवा, व्यापार और कला में आगे बढ़े हैं — और वे आज भी जुड़े हैं, उन्हीं गलियारों में चलने वाले विद्यार्थियों का मार्गदर्शन करते हुए।",
+      "image": "/toppers.jpeg",
+      "link": "/alumni"
+    }
+  ],
+  "discover": [
+    {
+      "title": "Academics",
+      "titleHi": "शिक्षा",
+      "sub": "CBSE · Nursery to Class XII",
+      "text": "A rigorous CBSE curriculum from play-based learning in Kindergarten to stream-specific depth in Classes XI–XII, with integrated JEE and NEET preparation, career guidance and competent, caring faculty.",
+      "textHi": "रोचक CBSE पाठ्यक्रम — किंडरगार्टन में खेल-आधारित शिक्षा से लेकर कक्षा XI–XII में संकाय-विशेष गहराई तक, JEE और NEET की तैयारी, करियर मार्गदर्शन और सक्षम, स्नेही शिक्षकों के साथ।",
+      "image": "/books.webp",
+      "link": "/academics",
+      "cta": "Explore academics",
+      "color": "coral"
+    },
+    {
+      "title": "Smart Learning",
+      "titleHi": "स्मार्ट शिक्षा",
+      "sub": "Smart classrooms · STEM lab",
+      "text": "Interactive digital boards and multimedia projectors in classrooms, separate Physics, Chemistry and Biology labs, and a Robotics & STEM lab with coding workstations and AI tools.",
+      "textHi": "कक्षाओं में इंटरैक्टिव डिजिटल बोर्ड और प्रोजेक्टर, भौतिकी, रसायन और जीव विज्ञान की अलग प्रयोगशालाएँ, और कोडिंग व AI टूल्स वाली रोबोटिक्स व STEM लैब।",
+      "image": "/smart.webp",
+      "link": "/facilities",
+      "cta": "See our facilities",
+      "color": "green"
+    },
+    {
+      "title": "Sports",
+      "titleHi": "खेलकूद",
+      "sub": "Play · Fitness · Teamwork",
+      "text": "A spacious multi-discipline playground for cricket, football, basketball, volleyball and athletics, with an inter-house sports meet that brings the whole school together every year.",
+      "textHi": "क्रिकेट, फुटबॉल, बास्केटबॉल, वॉलीबॉल और एथलेटिक्स के लिए विशाल मैदान, और हर वर्ष पूरे विद्यालय को जोड़ने वाली अंतर-सदन खेल प्रतियोगिता।",
+      "image": "/gy.webp",
+      "link": "/activities",
+      "cta": "Discover activities",
+      "color": "purple"
+    },
+    {
+      "title": "Arts & Culture",
+      "titleHi": "कला और संस्कृति",
+      "sub": "Music · Dance · Visual arts",
+      "text": "Dedicated art and music studios, cultural celebrations and our grand Annual Day give every child a stage to discover and express their creative talents.",
+      "textHi": "कला और संगीत कक्ष, सांस्कृतिक उत्सव और भव्य वार्षिकोत्सव हर बच्चे को अपनी रचनात्मकता दिखाने का मंच देते हैं।",
+      "image": "/art.webp",
+      "link": "/activities",
+      "cta": "Discover activities",
+      "color": "pink"
+    },
+    {
+      "title": "Hostel Life",
+      "titleHi": "छात्रावास जीवन",
+      "sub": "A home away from home · Std. I–XII",
+      "text": "Comfortable, well-ventilated dormitories, nutritious vegetarian meals, supervised study hours with resident teachers, 24/7 medical care and round-the-clock CCTV security.",
+      "textHi": "आरामदायक, हवादार शयनकक्ष, पौष्टिक शाकाहारी भोजन, आवासीय शिक्षकों के साथ पर्यवेक्षित अध्ययन, 24/7 चिकित्सा सुविधा और चौबीसों घंटे CCTV सुरक्षा।",
+      "image": "/aryan-class.webp",
+      "link": "/hostel-life",
+      "cta": "Visit hostel life",
+      "color": "blue"
+    },
+    {
+      "title": "Library",
+      "titleHi": "पुस्तकालय",
+      "sub": "10,000+ books · Digital resources",
+      "text": "More than ten thousand books, digital resources and quiet study zones that foster a lifelong love of reading, research and independent enquiry.",
+      "textHi": "दस हज़ार से अधिक पुस्तकें, डिजिटल संसाधन और शांत अध्ययन क्षेत्र जो पढ़ने और खोज की आजीवन रुचि जगाते हैं।",
+      "image": "/3.webp",
+      "link": "/facilities",
+      "cta": "See our facilities",
+      "color": "yellow"
+    }
+  ],
+  "cta": {
+    "heading": "Begin Your Child’s Journey With Us",
+    "headingHi": "अपने बच्चे की यात्रा हमारे साथ शुरू करें",
+    "text": "Speak to our admissions team, visit the campus, and see why families have trusted Gyan Niketan for four decades.",
+    "textHi": "हमारी प्रवेश टीम से बात करें, परिसर देखें, और जानें कि चार दशकों से परिवार ज्ञान निकेतन पर क्यों भरोसा करते हैं।"
+  },
   "facts": [
     {
       "value": 1986,
       "suffix": "",
       "label": "Year of founding",
-      "plain": true
+      "plain": true,
+      "labelHi": "स्थापना वर्ष"
     },
     {
       "value": 40,
       "suffix": "+",
       "label": "Years of legacy",
-      "plain": false
+      "plain": false,
+      "labelHi": "वर्षों की विरासत"
     },
     {
       "value": 5000,
       "suffix": "+",
       "label": "GYANOBA alumni worldwide",
-      "plain": false
+      "plain": false,
+      "labelHi": "दुनिया भर में GYANOBA पूर्व छात्र"
     },
     {
       "value": 120,
       "suffix": "+",
       "label": "Qualified educators",
-      "plain": false
+      "plain": false,
+      "labelHi": "योग्य शिक्षक"
     },
     {
       "value": 10000,
       "suffix": "+",
       "label": "Books in our library",
-      "plain": false
+      "plain": false,
+      "labelHi": "पुस्तकालय में पुस्तकें"
     },
     {
       "value": 98,
       "suffix": "%",
       "label": "Board exam pass rate",
-      "plain": false
+      "plain": false,
+      "labelHi": "बोर्ड परीक्षा उत्तीर्ण दर"
     },
     {
       "value": 5,
       "suffix": "",
       "label": "Acre campus",
-      "plain": false
+      "plain": false,
+      "labelHi": "एकड़ परिसर"
     },
     {
       "value": 1990,
       "suffix": "",
       "label": "First CBSE board batch",
-      "plain": true
+      "plain": true,
+      "labelHi": "पहला CBSE बोर्ड बैच"
     }
   ]
 }

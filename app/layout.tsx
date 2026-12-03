@@ -4,7 +4,9 @@ import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,6 +19,9 @@ import Providers from "@/components/Providers";
 import Chrome from "@/components/site/Chrome";
 import AnnouncementBar from "@/components/site/AnnouncementBar";
 import RegisterSW from "@/components/site/RegisterSW";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import NoticeWatcher from "@/components/site/NoticeWatcher";
 import { siteUrl } from "@/lib/site-data";
 import { settings } from "@/lib/content";
 
@@ -116,6 +121,9 @@ export default function RootLayout({
         <Providers>
           <a href="#main" className="skip-link">Skip to content</a>
           <RegisterSW />
+          <NoticeWatcher />
+          <Analytics />
+          <SpeedInsights />
           <Chrome
             before={
               <>

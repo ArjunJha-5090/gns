@@ -5,6 +5,8 @@ import Reveal from '@/components/Reveal';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { fees, transport } from '@/lib/content';
 import { school } from '@/lib/site-data';
+import FeeCalculator from '@/components/site/FeeCalculator';
+import { T } from '@/components/i18n/LangProvider';
 
 export const metadata: Metadata = {
   title: `Fees & Transport ${fees.session} — Gyan Niketan School, Patna`,
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 const styles: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-yellow', fg: 'text-navy', shape: 'circle', sc: 'text-pink' },
   { bg: 'bg-pink', fg: 'text-navy', shape: 'steps', sc: 'text-purple' },
-  { bg: 'bg-green', fg: 'text-white', shape: 'chevronUp', sc: 'text-yellow' },
+  { bg: 'bg-green', fg: 'text-navy', shape: 'chevronUp', sc: 'text-yellow' },
   { bg: 'bg-purple', fg: 'text-white', shape: 'quarters', sc: 'text-pink' },
 ];
 const routeColor = ['bg-blue', 'bg-coral', 'bg-green', 'bg-purple', 'bg-pink', 'bg-yellow'];
@@ -42,10 +44,10 @@ export default function FeesPage() {
               <Reveal key={r.level} delay={i * 0.08} y={50}>
                 <div className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden p-8 ${st.bg} ${st.fg}`}>
                   <Shape name={st.shape} className={`absolute right-0 top-0 h-28 w-28 transition-transform duration-700 group-hover:rotate-12 ${st.sc}`} />
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.2em] opacity-80">{r.classes}</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.2em] opacity-95">{r.classes}</p>
                   <p className="mt-1 text-[1.2rem] font-semibold">{r.level}</p>
                   <p className="mt-6 text-[3rem] font-light leading-none tracking-[-0.05em]">₹{r.annual.toLocaleString('en-IN')}</p>
-                  <p className="mt-2 text-[13px] opacity-80">per year</p>
+                  <p className="mt-2 text-[13px] opacity-95">per year</p>
                 </div>
               </Reveal>
             );
@@ -57,6 +59,12 @@ export default function FeesPage() {
           </a>
           <p className="text-[15px] text-ink">{fees.paymentNote}</p>
         </div>
+      </section>
+
+      <section id="calculator" aria-labelledby="calc-heading" className="mx-auto max-w-[1400px] scroll-mt-28 px-6 pb-24 sm:px-12 md:pb-32">
+        <p className="eyebrow mb-5">Plan ahead</p>
+        <h2 id="calc-heading" className="mb-12 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl"><T k="calc.title" /></h2>
+        <FeeCalculator fees={fees} transport={transport} />
       </section>
 
       <section aria-labelledby="transport" className="frame">

@@ -2259,3 +2259,8 @@ html.lenis, html.lenis body { height: auto; }
   .route-wipe { display: none; }
   .route-enter { animation: none; }
 }
+
+/* Page-hero entrance runs in CSS so it starts on first paint, before JavaScript loads. */
+@keyframes hero-rise { from { opacity: 0.01; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }

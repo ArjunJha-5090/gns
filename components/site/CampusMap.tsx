@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { paletteBg, type Campus } from '@/lib/content';
+import { paletteBg } from '@/lib/palette';
+import type { Campus } from '@/lib/content';
 
 const hex: Record<string, string> = {
   blue: '#0064ec', green: '#28b27c', purple: '#7b4fd6', pink: '#ff9fd0', yellow: '#ffc548', coral: '#ff6b5a', navy: '#002763',

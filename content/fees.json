@@ -23,5 +23,8 @@
       "classes": "Classes IX – XII",
       "annual": 75000
     }
-  ]
+  ],
+  "admissionFee": 0,
+  "hostelAnnual": 0,
+  "installments": "4"
 }

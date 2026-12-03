@@ -1,0 +1,19 @@
+{
+  "heading": "Book a Campus Visit",
+  "intro": "See our classrooms, labs, library and playground, and meet the admissions team. Pick a day and time that suits you — we will call to confirm.",
+  "introHi": "हमारी कक्षाएँ, प्रयोगशालाएँ, पुस्तकालय और खेल का मैदान देखें और प्रवेश टीम से मिलें। अपनी सुविधा का दिन और समय चुनें — हम पुष्टि के लिए कॉल करेंगे।",
+  "slots": [
+    "9:30 AM",
+    "11:00 AM",
+    "12:30 PM",
+    "2:30 PM"
+  ],
+  "saturdaySlots": [
+    "9:30 AM",
+    "11:00 AM"
+  ],
+  "minDaysAhead": 1,
+  "maxDaysAhead": 45,
+  "blockedDates": [],
+  "note": "Visits last about 45 minutes. Please bring your child along if you can."
+}

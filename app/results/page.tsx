@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: results.intro,
 };
 
-const cardBg = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-white', 'bg-yellow text-navy', 'bg-purple text-white', 'bg-coral text-white'];
+const cardBg = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-navy', 'bg-yellow text-navy', 'bg-purple text-white', 'bg-coral text-navy-deep'];
 
 export default function ResultsPage() {
   const years = [...results.years].sort((a, b) => b.year.localeCompare(a.year));

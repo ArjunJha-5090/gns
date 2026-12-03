@@ -24,6 +24,8 @@ export type Page = {
   hero: { eyebrow: string; intro: string; color: string };
   showInFooter?: boolean;
   blocks: Block[];
+  /** Optional Hindi version shown when visitors switch language. */
+  hi?: { title?: string; eyebrow?: string; intro?: string; blocks?: Block[] };
 };
 
 const dir = path.join(process.cwd(), 'content', 'pages');

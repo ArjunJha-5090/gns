@@ -17,6 +17,10 @@ import galleryJson from '@/content/gallery.json';
 import alumniJson from '@/content/alumni.json';
 import campusJson from '@/content/campus.json';
 import dayJson from '@/content/dayinlife.json';
+import timelineJson from '@/content/timeline.json';
+import reviewsJson from '@/content/reviews.json';
+import visitJson from '@/content/visit.json';
+import menuJson from '@/content/menu.json';
 
 export type Settings = {
   name: string;
@@ -35,13 +39,24 @@ export type Settings = {
   whatsapp: string;
   forms: { web3formsKey: string };
 };
+type Hi = { [k: `${string}Hi`]: string | undefined };
+export type HomeSections = 'pillars' | 'journey' | 'stories' | 'anniversary' | 'facts' | 'discover' | 'reviews' | 'blog' | 'notices' | 'news' | 'cta';
 export type Home = {
-  slides: { image: string; alt: string; line1: string; line2: string }[];
-  facts: { value: number; suffix: string; label: string; plain: boolean }[];
+  show: Partial<Record<HomeSections, boolean>>;
+  slides: ({ image: string; alt: string; line1: string; line2: string } & Hi)[];
+  intro: { text: string; textHi?: string };
+  marquee: { top: string[]; bottom: string[] };
+  values: { eyebrow: string; heading: string; text: string; image: string; pillarsHeading: string } & Hi;
+  pillars: ({ title: string; text: string; image: string; color: string } & Hi)[];
+  journey: { eyebrow: string; heading: string; text: string; stages: ({ title: string; grades: string; text: string; image: string; link: string; color: string } & Hi)[] } & Hi;
+  stories: ({ tab: string; name: string; role: string; quote: string; image: string; link: string } & Hi)[];
+  discover: ({ title: string; sub: string; text: string; image: string; link: string; cta: string; color: string } & Hi)[];
+  cta: { heading: string; text: string } & Hi;
+  facts: { value: number; suffix: string; label: string; plain: boolean; labelHi?: string }[];
 };
 export type EventType = 'Event' | 'Academic' | 'Sports' | 'Notice';
 export type SchoolEvent = { id: string; date: string; title: string; desc: string; type: EventType; image?: string };
-export type Notice = { id: string; date: string; title: string; body: string; category: string; pinned: boolean; link?: string };
+export type Notice = { id: string; date: string; title: string; titleHi?: string; body: string; bodyHi?: string; category: string; pinned: boolean; link?: string; publishOn?: string; expiresOn?: string };
 export type CalendarItem = { id: string; date: string; end: string; label: string; title: string; category: 'Academic' | 'Holiday' | 'Exam' | 'Event' | 'PTM' };
 export type Calendar = { session: string; note: string; items: CalendarItem[] };
 export type Admissions = {
@@ -54,8 +69,8 @@ export type Admissions = {
   ageRules: { className: string; minAge: number }[];
 };
 export type Faq = { q: string; a: string; category: string };
-export type Fees = { session: string; note: string; paymentNote: string; rows: { level: string; classes: string; annual: number }[] };
-export type Transport = { intro: string; annualFee: string; features: string[]; routes: { name: string; stops: string[]; note: string }[]; contactNote: string };
+export type Fees = { session: string; note: string; paymentNote: string; rows: { level: string; classes: string; annual: number }[]; admissionFee?: number; hostelAnnual?: number; installments?: string };
+export type Transport = { intro: string; annualFee: string; features: string[]; routes: { name: string; stops: string[]; note: string; fee?: number }[]; contactNote: string };
 export type Topper = { name: string; score: string; stream?: string; photo?: string };
 export type Results = {
   intro: string;
@@ -70,10 +85,30 @@ export type Alumni = { intro: string; count: string; stories: { name: string; ba
 export type Campus = { intro: string; spots: { id: string; label: string; x: number; y: number; color: string; desc: string; image: string; link: string }[] };
 export type DayInLife = { intro: string; moments: { time: string; title: string; desc: string; image: string; color: string }[] };
 
+export type Timeline = {
+  heading: string; headingHi?: string; intro: string; introHi?: string;
+  milestones: { year: string; title: string; titleHi?: string; text: string; textHi?: string; image: string; color: string }[];
+  memoriesIntro: string; memoriesIntroHi?: string;
+  memories: { name: string; batch: string; text: string; photo?: string }[];
+};
+export type Reviews = {
+  heading: string; headingHi?: string; googleUrl: string; writeReviewUrl: string; rating: string; count: string;
+  items: { name: string; relation: string; text: string; stars: number; source: string; photo?: string; youtubeId?: string }[];
+};
+export type Visit = { heading: string; intro: string; introHi?: string; slots: string[]; saturdaySlots: string[]; minDaysAhead: number; maxDaysAhead: number; blockedDates: string[]; note: string };
+export type MenuLink = { label: string; labelHi?: string; href: string };
+export type Menu = { groups: (MenuLink & { children: MenuLink[] })[] };
+
 export const settings = settingsJson as Settings;
+export const timeline = timelineJson as Timeline;
+export const reviews = reviewsJson as Reviews;
+export const visit = visitJson as Visit;
+export const menu = menuJson as Menu;
 export const home = homeJson as Home;
 export const events = (eventsJson as SchoolEvent[]).slice().sort((a, b) => a.date.localeCompare(b.date));
+/** All notices except ones already expired at build time; scheduled ones are filtered again in the browser. */
 export const notices = (noticesJson as Notice[])
+  .filter((n) => !n.expiresOn || n.expiresOn >= new Date().toISOString().slice(0, 10))
   .slice()
   .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date));
 export const calendar = calendarJson as Calendar;
@@ -87,26 +122,6 @@ export const alumni = alumniJson as Alumni;
 export const campus = campusJson as Campus;
 export const dayInLife = dayJson as DayInLife;
 
-/** Palette name → Tailwind classes, for content that stores a colour name. */
-export const paletteBg: Record<string, string> = {
-  blue: 'bg-blue', green: 'bg-green', purple: 'bg-purple', pink: 'bg-pink', yellow: 'bg-yellow', coral: 'bg-coral', navy: 'bg-navy',
-};
-export const paletteText: Record<string, string> = {
-  blue: 'text-blue', green: 'text-green', purple: 'text-purple', pink: 'text-pink', yellow: 'text-yellow', coral: 'text-coral', navy: 'text-navy',
-};
+export { paletteBg, paletteText, paletteHex, onPalette, accentFor, shapeCycle } from './palette';
 
-/** "2026-03-20" → "20 March 2026" without timezone drift. */
-export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, (m || 1) - 1, d || 1)).toLocaleDateString('en-IN', { timeZone: 'UTC', ...opts });
-}
-export function dateParts(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
-  return {
-    day: String(d || 1).padStart(2, '0'),
-    month: dt.toLocaleDateString('en', { month: 'long', timeZone: 'UTC' }),
-    monthShort: dt.toLocaleDateString('en', { month: 'short', timeZone: 'UTC' }),
-    year: String(y),
-  };
-}
+export { formatDate, dateParts, noticeLive } from './dates';

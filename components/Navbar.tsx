@@ -8,77 +8,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { school } from '@/lib/site-data';
-import { useLang, LangToggle } from '@/components/i18n/LangProvider';
+import { useLang, usePick, LangToggle } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
+import menuJson from '@/content/menu.json';
+import type { Menu } from '@/lib/content';
 
-type NavChild = { k: Key; href: string };
-type NavGroup = { k: Key; href: string; shape: ShapeName; color: string; children: NavChild[] };
-
-const groups: NavGroup[] = [
-  {
-    k: 'nav.about',
-    href: '/about',
-    shape: 'bowtie',
-    color: 'text-blue',
-    children: [
-      { k: 'nav.story', href: '/about' },
-      { k: 'nav.vision', href: '/vision' },
-      { k: 'nav.desk', href: '/desk-messages' },
-      { k: 'nav.council', href: '/council' },
-      { k: 'nav.faculty', href: '/faculty' },
-    ],
-  },
-  {
-    k: 'nav.academics',
-    href: '/academics',
-    shape: 'book',
-    color: 'text-green',
-    children: [
-      { k: 'nav.programmes', href: '/academics' },
-      { k: 'nav.results', href: '/results' },
-      { k: 'nav.calendar', href: '/calendar' },
-      { k: 'nav.disclosure', href: '/mandatory-disclosure' },
-    ],
-  },
-  {
-    k: 'nav.admissions',
-    href: '/admissions',
-    shape: 'chevrons',
-    color: 'text-pink',
-    children: [
-      { k: 'nav.admissionsHub', href: '/admissions' },
-      { k: 'nav.fees', href: '/fees' },
-      { k: 'nav.faq', href: '/faq' },
-      { k: 'nav.careers', href: '/careers' },
-    ],
-  },
-  {
-    k: 'nav.campus',
-    href: '/campus-tour',
-    shape: 'pyramid',
-    color: 'text-yellow',
-    children: [
-      { k: 'nav.tour', href: '/campus-tour' },
-      { k: 'nav.day', href: '/a-day-at-gyan-niketan' },
-      { k: 'nav.facilities', href: '/facilities' },
-      { k: 'nav.activities', href: '/activities' },
-      { k: 'nav.hostel', href: '/hostel-life' },
-      { k: 'nav.gallery', href: '/gallery' },
-    ],
-  },
-  {
-    k: 'nav.community',
-    href: '/notices',
-    shape: 'clover',
-    color: 'text-coral',
-    children: [
-      { k: 'nav.notices', href: '/notices' },
-      { k: 'nav.news', href: '/news-events' },
-      { k: 'nav.alumni', href: '/alumni' },
-      { k: 'nav.contact', href: '/contact' },
-    ],
-  },
+const look: { shape: ShapeName; color: string }[] = [
+  { shape: 'bowtie', color: 'text-blue' },
+  { shape: 'book', color: 'text-green' },
+  { shape: 'chevrons', color: 'text-pink' },
+  { shape: 'pyramid', color: 'text-yellow' },
+  { shape: 'clover', color: 'text-coral' },
+  { shape: 'circle', color: 'text-purple' },
 ];
+/** Main menu, edited in /admin → Main menu. */
+const groups = (menuJson as Menu).groups.map((g, k) => ({ ...g, ...look[k % look.length] }));
 
 const utility: { k: Key; href: string; icon: typeof UserRound }[] = [
   { k: 'util.erp', href: school.erpUrl, icon: UserRound },
@@ -97,6 +41,7 @@ export default function Navbar() {
   }, [pathname]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const { t } = useLang();
+  const pick = usePick();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -141,7 +86,7 @@ export default function Navbar() {
             alt=""
             width={64}
             height={64}
-            priority
+            loading="eager"
             className={`rounded-full bg-white object-contain p-1 shadow-md transition-all duration-500 ${
               scrolled ? 'h-11 w-11' : 'h-12 w-12 md:h-16 md:w-16'
             }`}
@@ -248,7 +193,7 @@ export default function Navbar() {
                 <nav aria-label="Primary" className="grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
                   {groups.map((g, gi) => (
                     <motion.div
-                      key={g.k}
+                      key={g.label + gi}
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.25 + gi * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -256,19 +201,19 @@ export default function Navbar() {
                       <Link href={g.href} className="group mb-5 inline-flex items-center gap-3">
                         <Shape name={g.shape} className={`h-7 w-7 ${g.color}`} />
                         <span className="text-[28px] font-medium leading-none tracking-tight transition-colors group-hover:text-yellow md:text-[34px]">
-                          {t(g.k)}
+                          {pick(g.label, g.labelHi)}
                         </span>
                       </Link>
                       <ul className="space-y-2.5 border-l border-white/15 pl-10">
                         {g.children.map((c) => (
-                          <li key={c.href + c.k}>
+                          <li key={c.href + c.label}>
                             <Link
                               href={c.href}
                               className={`text-[15px] transition-colors hover:text-yellow ${
                                 pathname === c.href ? 'text-yellow' : 'text-white/75'
                               }`}
                             >
-                              {t(c.k)}
+                              {pick(c.label, c.labelHi)}
                             </Link>
                           </li>
                         ))}

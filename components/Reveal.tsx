@@ -9,12 +9,14 @@ type Props = {
   y?: number;
   x?: number;
   className?: string;
+  as?: 'div' | 'li';
 };
 
 /** Scroll-triggered fade/slide-in. Plays once; respects reduced-motion via <Providers>. */
-export default function Reveal({ children, delay = 0, y = 28, x = 0, className }: Props) {
+export default function Reveal({ children, delay = 0, y = 28, x = 0, className, as = 'div' }: Props) {
+  const Tag = as === 'li' ? motion.li : motion.div;
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={{ opacity: 0, y, x }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
@@ -22,6 +24,6 @@ export default function Reveal({ children, delay = 0, y = 28, x = 0, className }
       transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }

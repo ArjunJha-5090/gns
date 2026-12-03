@@ -4,14 +4,17 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
-import { useLang } from '@/components/i18n/LangProvider';
+import { useLang, usePick } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
 
 type Props = {
   title: string;
+  titleHi?: string;
   titleKey?: Key;
   eyebrow?: string;
+  eyebrowHi?: string;
   intro?: string;
+  introHi?: string;
   bg?: string;
   fg?: string;
   shapes?: [ShapeName, string][];
@@ -20,9 +23,12 @@ type Props = {
 /** Colour-block hero shared by inner pages, in the style of the homepage. */
 export default function PageHero({
   title,
+  titleHi,
   titleKey,
   eyebrow,
+  eyebrowHi,
   intro,
+  introHi,
   bg = 'bg-blue',
   fg = 'text-white',
   shapes = [
@@ -31,7 +37,8 @@ export default function PageHero({
   ],
 }: Props) {
   const { t } = useLang();
-  const heading = titleKey ? t(titleKey) : title;
+  const pick = usePick();
+  const heading = titleKey ? t(titleKey) : pick(title, titleHi);
   const light = fg === 'text-white';
   return (
     <section className="frame pt-[88px] md:pt-[120px]">
@@ -56,29 +63,24 @@ export default function PageHero({
             <Shape name={shapes[1][0]} className="h-full w-full" />
           </motion.div>
         )}
-        <nav aria-label="Breadcrumb" className={`mb-8 flex items-center gap-2 text-[13px] font-medium ${light ? 'text-white/75' : 'text-navy/70'}`}>
+        <nav aria-label="Breadcrumb" className={`mb-8 flex items-center gap-2 text-[13px] font-medium ${light ? 'text-white' : 'text-navy'}`}>
           <Link href="/" className="hover:underline">{t('common.home')}</Link>
           <ChevronRight size={14} />
           <span aria-current="page">{heading}</span>
         </nav>
-        {eyebrow && <p className={`eyebrow mb-5 ${light ? 'eyebrow--light' : ''}`}>{eyebrow}</p>}
-        <motion.h1
-          initial={{ y: 60, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl text-[2.8rem] font-semibold leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-[5.4rem]"
+        {eyebrow && <p className={`eyebrow mb-5 ${light ? 'eyebrow--light' : '!text-navy'}`}>{pick(eyebrow, eyebrowHi)}</p>}
+        <h1
+          className="hero-rise max-w-4xl text-[2.8rem] font-semibold leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-[5.4rem]"
         >
           {heading}
-        </motion.h1>
+        </h1>
         {intro && (
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className={`mt-8 max-w-2xl text-[17px] leading-[1.8] ${light ? 'text-white/85' : 'text-navy/80'}`}
+          <p
+            style={{ animationDelay: '120ms' }}
+            className={`hero-rise mt-8 max-w-2xl text-[17px] leading-[1.8] ${light ? 'text-white' : 'text-navy'}`}
           >
-            {intro}
-          </motion.p>
+            {pick(intro, introHi)}
+          </p>
         )}
       </div>
     </section>
