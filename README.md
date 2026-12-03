@@ -47,7 +47,9 @@ What can be edited: notice board, news & events, academic calendar, admissions (
 
 By default the panel edits the repository's default branch (the one Vercel deploys to production). Another repository or branch can be chosen under **Repository settings** on the sign-in screen, or set `NEXT_PUBLIC_ADMIN_REPO` (e.g. `owner/name`) in Vercel.
 
-Uploaded photos are resized in the browser to at most 1600 px WebP and saved to `public/uploads/`.
+**Pages.** About, Vision, Desk Messages, Student Council, Faculty, Academics, Facilities, Activities, Hostel Life, Careers, Mandatory Disclosure, Privacy Policy and Terms are block-based pages under **Admin → Pages**. Each page has a coloured banner and a list of sections (text with photo, cards, numbers, checklist, message/quote, people, alternating rows, information table, call to action, form, downloadable file) that can be added, edited, reordered or removed. Staff can also create new pages (e.g. `/annual-day-2026`) and tick “Link this page in the footer”. Text fields accept simple formatting: an empty line between paragraphs, `## ` for headings, `- ` for bullets, `**bold**` and `[link text](/page)`.
+
+Uploaded photos are resized in the browser to at most 1600 px WebP and saved to `public/uploads/`; documents such as PDFs (up to 15 MB) are saved there as-is.
 
 ### Contact forms
 
@@ -56,6 +58,7 @@ Forms (admissions enquiry, contact, FAQ, alumni, newsletter) send through [Web3F
 ## Where things live
 
 - `content/*.json` — all editable content (what the admin panel edits); `lib/content.ts` loads and types it
+- `content/pages/*.json` — block-based pages, rendered by `app/[slug]/page.tsx` and `components/site/Blocks.tsx`
 - `lib/i18n.ts` — English and Hindi interface text
 - `lib/admin/schema.ts` — which fields the admin panel shows for each content file
 - `public/sw.js`, `app/manifest.ts` — installable app and offline support

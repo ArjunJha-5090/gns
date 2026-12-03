@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CalendarClock, CheckCircle2, ExternalLink, MessageCircle, Phone } from 'lucide-react';
 import PageHero from '@/components/site/PageHero';
 import AgeCalculator from '@/components/site/AgeCalculator';
@@ -132,7 +133,7 @@ export default function AdmissionsPage() {
             <p className="eyebrow mb-5">Fee structure {fees.session}</p>
             <h2 id="fees" className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Annual fees</h2>
           </div>
-          <a href="/fees" className="btn-outline">Fees &amp; transport</a>
+          <Link href="/fees" className="btn-outline">Fees &amp; transport</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {fees.rows.map((r, i) => (
@@ -169,7 +170,7 @@ export default function AdmissionsPage() {
             <p className="eyebrow mb-5">Good to know</p>
             <h2 className="mb-10 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">FAQs</h2>
             <FaqList items={admissionFaqs.length ? admissionFaqs : faqs} filter={false} />
-            <a href="/faq" className="mt-8 inline-block text-[13px] font-semibold uppercase tracking-[0.18em] text-blue hover:underline">All questions →</a>
+            <Link href="/faq" className="mt-8 inline-block text-[13px] font-semibold uppercase tracking-[0.18em] text-blue hover:underline">All questions →</Link>
           </div>
         </div>
       </section>

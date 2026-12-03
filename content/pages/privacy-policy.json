@@ -1,0 +1,24 @@
+{
+  "slug": "privacy-policy",
+  "title": "Privacy Policy",
+  "seoTitle": "Privacy Policy — Gyan Niketan School, Patna",
+  "seoDescription": "How Gyan Niketan School collects, uses and protects personal information shared through this website.",
+  "hero": {
+    "eyebrow": "Legal",
+    "intro": "How we handle the information you share with us through this website.",
+    "color": "blue"
+  },
+  "showInFooter": true,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "",
+      "heading": "",
+      "body": "## Information we collect\n\nWe collect only what you choose to submit through this website:\n\n- Contact and admission enquiry forms: name, email address, phone number and your message.\n- Career applications: your contact details and the application information you provide.\n- Newsletter: your email address.\n\n## How we use it\n\nWe use your information to respond to enquiries, process admission and job applications, and send school updates if you subscribed. We do not sell your personal information.\n\n## Form delivery\n\nWhen enabled, forms on this website are delivered to the school by email through Web3Forms, a third-party form service. Otherwise, forms open your own email app.\n\n## Chat assistant\n\nThe chat assistant answers from a fixed set of common questions inside your browser. Please do not share sensitive personal information in the chat.\n\n## Third-party services\n\nFee payment and the ERP login link to an external school-management platform with its own privacy practices. This website also embeds Google Maps on the contact page and YouTube videos in the gallery.\n\n## Your choices\n\nYou may ask us to access, correct or delete the information you have submitted, or unsubscribe from updates at any time, by writing to [gnspatna@rediffmail.com](mailto:gnspatna@rediffmail.com).\n\n_Last updated: December 2026_",
+      "image": "",
+      "imageSide": "right",
+      "buttons": [],
+      "tone": "white"
+    }
+  ]
+}

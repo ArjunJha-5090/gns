@@ -1,0 +1,79 @@
+{
+  "slug": "activities",
+  "title": "Co-Curricular Activities",
+  "seoTitle": "Co-Curricular Activities — Gyan Niketan School, Patna",
+  "seoDescription": "Sports, fine arts, music, dance and robotics at Gyan Niketan School, Patna.",
+  "hero": {
+    "eyebrow": "Beyond academics",
+    "intro": "Fostering creativity, physical fitness, and holistic development beyond the classroom.",
+    "color": "pink"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "Beyond academics",
+      "heading": "A balanced approach to education",
+      "body": "At Gyan Niketan, we believe that education extends far beyond the four walls of a classroom. Our extensive co-curricular programs are designed to discover and hone the hidden talents of our students.\n\nFrom our sprawling multi-discipline sports playground to our dedicated art and music studios, students are encouraged to participate in inter-house competitions, debates, quizzes, and cultural events. This ensures comprehensive physical, emotional, and social growth.",
+      "image": "/art.webp",
+      "imageSide": "left",
+      "buttons": [],
+      "tone": "white"
+    },
+    {
+      "type": "cards",
+      "eyebrow": "",
+      "heading": "What students can join",
+      "intro": "",
+      "style": "colour",
+      "columns": "4",
+      "tone": "white",
+      "items": [
+        {
+          "title": "Sports",
+          "subtitle": "",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Fine Arts",
+          "subtitle": "",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Music & Dance",
+          "subtitle": "",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Robotics Club",
+          "subtitle": "",
+          "text": "",
+          "image": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "See it in action",
+      "text": "Photos from competitions, celebrations and everyday school life.",
+      "buttons": [
+        {
+          "label": "Gallery",
+          "href": "/gallery"
+        },
+        {
+          "label": "A day at Gyan Niketan",
+          "href": "/a-day-at-gyan-niketan"
+        }
+      ],
+      "color": "green"
+    }
+  ]
+}

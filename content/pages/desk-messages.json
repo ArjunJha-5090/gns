@@ -1,0 +1,36 @@
+{
+  "slug": "desk-messages",
+  "title": "Desk Messages",
+  "seoTitle": "Desk Messages — Gyan Niketan School, Patna",
+  "seoDescription": "Messages from the leadership and administration of Gyan Niketan School.",
+  "hero": {
+    "eyebrow": "From our leadership",
+    "intro": "Words of wisdom and vision from our leadership.",
+    "color": "green"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "quote",
+      "eyebrow": "Principal's desk",
+      "heading": "Message from the Principal",
+      "quote": "Welcome to Gyan Niketan. Education is a shared commitment between dedicated teachers, motivated students and enthusiastic parents with high expectations. Today, the role of a school is not only to pursue academic excellence but also to motivate and empower its students to be lifelong learners, critical thinkers, and productive members of an ever-changing global society.\n\nAt Gyan Niketan, we provide an atmosphere to our students for multifaceted development, where children are encouraged to channelize their potential in the pursuit of excellence. This can only be possible in a holistic, student-centric environment.",
+      "name": "Principal",
+      "role": "Gyan Niketan School",
+      "image": "/principal.jpg",
+      "text": "",
+      "color": "navy"
+    },
+    {
+      "type": "quote",
+      "eyebrow": "Administrator's desk",
+      "heading": "Message from the Administration",
+      "quote": "The management of Gyan Niketan is committed to providing state-of-the-art infrastructure and a safe, nurturing environment for all our students. We believe that a school is a place where students begin to learn lessons of life.\n\nOur constant endeavor is to create a climate of continuous improvement and excellence. We warmly invite you to explore our website and learn more about what Gyan Niketan has to offer.",
+      "name": "Administrator",
+      "role": "Gyan Niketan School",
+      "image": "",
+      "text": "",
+      "color": "yellow"
+    }
+  ]
+}

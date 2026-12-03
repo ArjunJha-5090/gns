@@ -4,13 +4,17 @@
  * file) is all it takes to make it editable.
  */
 export type Field =
-  | { type: 'text' | 'textarea' | 'url' | 'date' | 'image' | 'color' | 'youtube' | 'id'; key: string; label: string; help?: string; required?: boolean; wide?: boolean }
+  | { type: 'text' | 'textarea' | 'url' | 'date' | 'image' | 'file' | 'color' | 'youtube' | 'id'; key: string; label: string; help?: string; required?: boolean; wide?: boolean }
   | { type: 'number'; key: string; label: string; help?: string; min?: number; max?: number; required?: boolean; wide?: boolean }
   | { type: 'boolean'; key: string; label: string; help?: string; required?: boolean; wide?: boolean }
   | { type: 'select'; key: string; label: string; options: string[]; help?: string; required?: boolean; wide?: boolean }
   | { type: 'strings'; key: string; label: string; help?: string; itemLabel?: string; required?: boolean; wide?: boolean }
   | { type: 'object'; key: string; label: string; fields: Field[]; help?: string; required?: boolean; wide?: boolean }
-  | { type: 'list'; key: string; label: string; fields: Field[]; summary: string; addLabel?: string; addToTop?: boolean; help?: string; required?: boolean; wide?: boolean };
+  | { type: 'list'; key: string; label: string; fields: Field[]; summary: string; addLabel?: string; addToTop?: boolean; help?: string; required?: boolean; wide?: boolean }
+  | { type: 'blocks'; key: string; label: string; variants: Record<string, Variant>; help?: string; required?: boolean; wide?: boolean };
+
+/** One kind of page block: its label in the "Add block" menu and its fields. */
+export type Variant = { label: string; hint: string; fields: Field[] };
 
 export type Section = {
   id: string;
@@ -486,6 +490,7 @@ export function blank(fields: Field[]): Record<string, unknown> {
         break;
       case 'strings':
       case 'list':
+      case 'blocks':
         o[f.key] = [];
         break;
       case 'object':
@@ -509,6 +514,140 @@ export function validate(fields: Field[], value: unknown, path = ''): string[] {
     if (f.type === 'object') errs.push(...validate(f.fields, v, where));
     if (f.type === 'list' && Array.isArray(v))
       v.forEach((item, i) => errs.push(...validate(f.fields, item, `${where} #${i + 1}`)));
+    if (f.type === 'blocks' && Array.isArray(v))
+      v.forEach((item, i) => {
+        const vr = f.variants[(item as { type?: string })?.type ?? ''];
+        if (vr) errs.push(...validate(vr.fields, item, `${where} #${i + 1}`));
+      });
   }
   return errs;
+}
+
+/* ------------------------------------------------------------ pages */
+
+const btns: Field = { type: 'list', key: 'buttons', label: 'Buttons', summary: 'label', addLabel: 'Add a button', wide: true, fields: [t('label', 'Button text', { required: true }), { type: 'url', key: 'href', label: 'Link', required: true, help: 'A page like /admissions, a full https:// link, or an uploaded file' }] };
+const tone: Field = { type: 'select', key: 'tone', label: 'Background', options: ['white', 'mist', 'navy'] };
+const fillColor: Field = { type: 'select', key: 'color', label: 'Colour', options: ['yellow', 'blue', 'navy', 'purple', 'green', 'coral', 'pink'] };
+const md = 'Write plain text. Leave an empty line between paragraphs. Start a line with "## " for a heading or "- " for a bullet. Use **bold** and [link text](/page).';
+
+export const blockVariants: Record<string, Variant> = {
+  text: {
+    label: 'Text (with optional photo)',
+    hint: 'Paragraphs, headings and bullet points, with an optional photo beside them',
+    fields: [t('eyebrow', 'Small label above'), t('heading', 'Heading'), ta('body', 'Text', { help: md }), { type: 'image', key: 'image', label: 'Photo (optional)' }, { type: 'select', key: 'imageSide', label: 'Photo side', options: ['right', 'left'] }, tone, btns],
+  },
+  cards: {
+    label: 'Cards',
+    hint: 'A grid of coloured, photo or plain cards — facilities, departments, openings…',
+    fields: [
+      t('eyebrow', 'Small label above'),
+      t('heading', 'Heading'),
+      ta('intro', 'Introduction'),
+      { type: 'select', key: 'style', label: 'Card style', options: ['colour', 'photo', 'plain'] },
+      { type: 'select', key: 'columns', label: 'Cards per row', options: ['3', '2', '4'] },
+      tone,
+      {
+        type: 'list',
+        key: 'items',
+        label: 'Cards',
+        summary: 'title',
+        addLabel: 'Add a card',
+        wide: true,
+        fields: [t('title', 'Title', { required: true }), t('subtitle', 'Subtitle'), ta('text', 'Text'), { type: 'image', key: 'image', label: 'Photo (for photo style)' }, { type: 'url', key: 'link', label: 'Link (optional)' }],
+      },
+    ],
+  },
+  stats: {
+    label: 'Numbers',
+    hint: 'Big numbers with labels, e.g. “1986 — Year founded”',
+    fields: [{ type: 'list', key: 'items', label: 'Numbers', summary: 'label', addLabel: 'Add a number', wide: true, fields: [t('value', 'Number or short text', { required: true }), t('label', 'Label')] }],
+  },
+  checklist: {
+    label: 'Checklist',
+    hint: 'A list of points with tick marks',
+    fields: [t('eyebrow', 'Small label above'), t('heading', 'Heading'), ta('intro', 'Introduction'), tone, { type: 'strings', key: 'items', label: 'Points', itemLabel: 'Point', wide: true }],
+  },
+  quote: {
+    label: 'Message / quote',
+    hint: 'A message or quote on a coloured band, with a photo and name',
+    fields: [t('eyebrow', 'Small label above'), t('heading', 'Heading'), ta('quote', 'Message', { required: true, help: md }), t('name', 'Name'), t('role', 'Role'), { type: 'image', key: 'image', label: 'Photo (optional)' }, ta('text', 'Extra text below (optional)'), fillColor],
+  },
+  people: {
+    label: 'People',
+    hint: 'Profiles with photo, name and role. People without a name are hidden.',
+    fields: [
+      t('eyebrow', 'Small label above'),
+      t('heading', 'Heading'),
+      ta('intro', 'Introduction'),
+      { type: 'list', key: 'items', label: 'People', summary: 'role', addLabel: 'Add a person', wide: true, fields: [t('name', 'Name'), t('role', 'Role / position'), ta('text', 'Short bio'), { type: 'image', key: 'photo', label: 'Photo' }] },
+    ],
+  },
+  rows: {
+    label: 'Alternating rows',
+    hint: 'Numbered rows of photo + text, alternating sides',
+    fields: [
+      t('eyebrow', 'Small label above'),
+      t('heading', 'Heading'),
+      ta('intro', 'Introduction'),
+      {
+        type: 'list',
+        key: 'items',
+        label: 'Rows',
+        summary: 'title',
+        addLabel: 'Add a row',
+        wide: true,
+        fields: [t('title', 'Title', { required: true }), t('subtitle', 'Subtitle'), ta('text', 'Text'), { type: 'image', key: 'image', label: 'Photo' }, t('id', 'Anchor (optional)', { help: 'Lets you link to this row, e.g. /academics#primary' })],
+      },
+    ],
+  },
+  table: {
+    label: 'Information table',
+    hint: 'Two-column label/value table',
+    fields: [t('heading', 'Heading'), { type: 'list', key: 'rows', label: 'Rows', summary: 'label', addLabel: 'Add a row', wide: true, fields: [t('label', 'Label', { required: true }), t('value', 'Value')] }, ta('note', 'Note below')],
+  },
+  cta: {
+    label: 'Call to action',
+    hint: 'A bold coloured band with a heading and buttons',
+    fields: [t('heading', 'Heading', { required: true }), ta('text', 'Text'), fillColor, btns],
+  },
+  form: {
+    label: 'Form',
+    hint: 'An enquiry, admission or job-application form',
+    fields: [t('heading', 'Heading'), ta('text', 'Text'), { type: 'select', key: 'variant', label: 'Form type', options: ['contact', 'admission', 'careers'] }],
+  },
+  file: {
+    label: 'Download',
+    hint: 'A downloadable document such as a PDF',
+    fields: [t('heading', 'Heading'), ta('text', 'Description'), { type: 'file', key: 'file', label: 'File (PDF, etc.)', required: true }, t('label', 'Button text')],
+  },
+};
+
+export const pageFields: Field[] = [
+  t('title', 'Page title', { required: true, wide: true }),
+  {
+    type: 'object',
+    key: 'hero',
+    label: 'Top banner',
+    wide: true,
+    fields: [t('eyebrow', 'Small label'), { type: 'select', key: 'color', label: 'Colour', options: ['blue', 'navy', 'purple', 'green', 'coral', 'pink', 'yellow'] }, ta('intro', 'Introduction')],
+  },
+  { type: 'blocks', key: 'blocks', label: 'Page sections', variants: blockVariants, wide: true },
+  { type: 'text', key: 'seoTitle', label: 'Title in Google results', wide: true },
+  { type: 'textarea', key: 'seoDescription', label: 'Description in Google results', wide: true },
+  { type: 'boolean', key: 'showInFooter', label: 'Link this page in the footer' },
+];
+
+/** Routes the site already uses; a new page can't take these addresses. */
+export const reservedSlugs = ['admin', 'admissions', 'alumni', 'calendar', 'campus-tour', 'contact', 'faq', 'fees', 'gallery', 'news-events', 'notices', 'results', 'a-day-at-gyan-niketan', 'uploads', 'images', 'sitemap', 'robots', 'manifest', 'sw'];
+
+export function newPage(slug: string, title: string) {
+  return {
+    slug,
+    title,
+    seoTitle: `${title} — Gyan Niketan School, Patna`,
+    seoDescription: '',
+    hero: { eyebrow: '', intro: '', color: 'blue' },
+    showInFooter: false,
+    blocks: [{ type: 'text', eyebrow: '', heading: title, body: 'Write your content here.', image: '', imageSide: 'right', buttons: [], tone: 'white' }],
+  };
 }

@@ -1,0 +1,43 @@
+{
+  "slug": "hostel-life",
+  "title": "Hostel Life",
+  "seoTitle": "Hostel Life — Gyan Niketan School, Patna",
+  "seoDescription": "Hostel facilities for Classes I to XII at Gyan Niketan School, Patna.",
+  "hero": {
+    "eyebrow": "Boarding",
+    "intro": "A safe, nurturing, and disciplined home away from home.",
+    "color": "purple"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "Boarding",
+      "heading": "A home away from home",
+      "body": "Gyan Niketan provides excellent hostel facilities for students from Classes I to XII. Our boarding program is designed to foster independence, discipline, and a sense of community among students.\n\nUnder the careful guidance of experienced wardens and resident staff, students follow a structured daily routine that balances academics, sports, and recreation. The hostel becomes a vibrant community where students from diverse backgrounds live and learn together.",
+      "image": "/aryan-class.webp",
+      "imageSide": "right",
+      "buttons": [
+        {
+          "label": "Enquire about hostel admissions",
+          "href": "/contact"
+        }
+      ],
+      "tone": "white"
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "",
+      "heading": "Hostel facilities",
+      "intro": "",
+      "tone": "mist",
+      "items": [
+        "Comfortable and well-ventilated dormitories",
+        "Nutritious, hygienic, and purely vegetarian meals",
+        "Supervised study hours by resident teachers",
+        "24/7 medical assistance and regular health checkups",
+        "Round-the-clock security with CCTV surveillance"
+      ]
+    }
+  ]
+}

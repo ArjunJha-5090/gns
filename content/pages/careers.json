@@ -1,0 +1,69 @@
+{
+  "slug": "careers",
+  "title": "Careers",
+  "seoTitle": "Careers — Gyan Niketan School, Patna",
+  "seoDescription": "Current teaching and staff openings at Gyan Niketan School, Patna. Apply online.",
+  "hero": {
+    "eyebrow": "Work with us",
+    "intro": "Join our team of dedicated educators and professionals.",
+    "color": "navy"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "Work with us",
+      "heading": "Build your career at Gyan Niketan",
+      "body": "We are always looking for passionate, qualified, and dedicated individuals to join our academic and administrative staff. If you have a commitment to educational excellence and student development, we invite you to apply.",
+      "image": "",
+      "imageSide": "right",
+      "buttons": [],
+      "tone": "white"
+    },
+    {
+      "type": "cards",
+      "eyebrow": "",
+      "heading": "Current openings",
+      "intro": "",
+      "style": "plain",
+      "columns": "2",
+      "tone": "white",
+      "items": [
+        {
+          "title": "PGT – Physics",
+          "subtitle": "Min. 3 years exp. · M.Sc, B.Ed",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "TGT – English",
+          "subtitle": "Min. 2 years exp. · M.A., B.Ed",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Primary Teachers (PRT)",
+          "subtitle": "Min. 1 year exp. · B.A./B.Sc, B.Ed/D.El.Ed",
+          "text": "",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Sports Coach",
+          "subtitle": "B.P.Ed / M.P.Ed",
+          "text": "",
+          "image": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "heading": "Apply online",
+      "text": "Tell us about yourself and the position you are applying for.",
+      "variant": "careers"
+    }
+  ]
+}

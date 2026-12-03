@@ -1,0 +1,78 @@
+{
+  "slug": "council",
+  "title": "Student Council",
+  "seoTitle": "Student Council — Gyan Niketan School, Patna",
+  "seoDescription": "The Gyan Niketan Student Council — student representatives and house captains.",
+  "hero": {
+    "eyebrow": "Leadership",
+    "intro": "Fostering leadership, responsibility, and discipline among students.",
+    "color": "coral"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "people",
+      "eyebrow": "Leadership",
+      "heading": "Student representatives",
+      "intro": "The Student Council plays a vital role in maintaining discipline and representing the student body. Positions without a name are hidden until filled in.",
+      "items": [
+        {
+          "name": "Mayank Kumar",
+          "role": "Head Boy",
+          "text": "Senior Secondary",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Head Girl",
+          "text": "Senior Secondary",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Sports Captain",
+          "text": "Sports Team",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Cultural Secretary",
+          "text": "Cultural Club",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "type": "people",
+      "eyebrow": "Houses",
+      "heading": "House captains",
+      "intro": "",
+      "items": [
+        {
+          "name": "",
+          "role": "Red House",
+          "text": "",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Blue House",
+          "text": "",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Green House",
+          "text": "",
+          "photo": ""
+        },
+        {
+          "name": "",
+          "role": "Yellow House",
+          "text": "",
+          "photo": ""
+        }
+      ]
+    }
+  ]
+}

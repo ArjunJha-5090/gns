@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, Bell, Braces, CalendarDays, CheckCircle2, ExternalLink, GraduationCap, HelpCircle, Home, Image as ImageIcon,
-  KeyRound, LayoutDashboard, Loader2, LogOut, Map, Menu, Megaphone, Newspaper, RotateCcw, Save, Settings, Sun, Trophy, Users, Wallet, Bus, X,
+  FilePlus2, FileText, KeyRound, LayoutDashboard, Loader2, LogOut, Map, Menu, Megaphone, Newspaper, RotateCcw, Save, Settings, Sun, Trophy, Users, Wallet, Bus, X,
 } from 'lucide-react';
-import { sections, validate, type Section } from '@/lib/admin/schema';
-import { checkAccess, commitState, compressImage, GitHubError, listImages, readJson, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
+import { newPage, pageFields, reservedSlugs, sections, validate, type Section } from '@/lib/admin/schema';
+import { checkAccess, commitState, compressImage, deleteFile, GitHubError, listDir, listImages, readJson, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
 import { FieldsEditor, ListEditor, MediaContext, inputCls, type Media } from './Fields';
 
 type Obj = Record<string, unknown>;
@@ -258,6 +258,120 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
   );
 }
 
+/* ---------------------------------------------------------------- pages */
+
+const pageSection = (slug: string): Section => ({
+  id: `page:${slug}`,
+  file: `content/pages/${slug}.json`,
+  title: `Page: /${slug}`,
+  description: 'Edit the banner, then add, reorder or remove sections. Each section type has its own fields.',
+  preview: `/${slug}/`,
+  group: 'Site',
+  root: { type: 'object', fields: pageFields },
+});
+
+function PagesManager({ cfg, open, onPublished }: { cfg: Repo; open: (slug: string) => void; onPublished: (d: Deploy) => void }) {
+  const [files, setFiles] = useState<{ slug: string; sha: string }[] | null>(null);
+  const [err, setErr] = useState('');
+  const [slug, setSlug] = useState('');
+  const [title, setTitle] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [nonce, setNonce] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    listDir(cfg, 'content/pages')
+      .then((items) => {
+        if (live) setFiles(items.filter((i) => i.type === 'file' && i.name.endsWith('.json')).map((i) => ({ slug: i.name.replace(/\.json$/, ''), sha: i.sha })));
+      })
+      .catch((e: Error) => live && setErr(e.message));
+    return () => {
+      live = false;
+    };
+  }, [cfg, nonce]);
+
+  async function create(e: React.FormEvent) {
+    e.preventDefault();
+    const s = slugify(slug || title);
+    if (!s) return setErr('Enter a page title.');
+    if (reservedSlugs.includes(s) || files?.some((f) => f.slug === s)) return setErr(`The address /${s} is already used. Choose another.`);
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await writeJson(cfg, `content/pages/${s}.json`, newPage(s, title.trim() || s), `Create page /${s} via admin panel`);
+      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `New page /${s}`, at: Date.now(), state: 'pending' });
+      open(s);
+    } catch (x) {
+      setErr((x as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(f: { slug: string; sha: string }) {
+    if (!confirm(`Delete the page /${f.slug}? Links to it will stop working.`)) return;
+    try {
+      const r = await deleteFile(cfg, `content/pages/${f.slug}.json`, f.sha, `Delete page /${f.slug} via admin panel`);
+      onPublished({ sha: r.commit.sha, url: r.commit.html_url, section: `Deleted /${f.slug}`, at: Date.now(), state: 'pending' });
+      setNonce((n) => n + 1);
+    } catch (x) {
+      setErr((x as Error).message);
+    }
+  }
+
+  return (
+    <div className="pb-24">
+      <header className="mb-8 flex items-start gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue">
+          <FileText size={24} />
+        </span>
+        <div>
+          <h1 className="text-[1.7rem] font-semibold leading-tight text-slate-900">Pages</h1>
+          <p className="mt-1 text-[14px] text-slate-500">About, academics, facilities, careers, policies — and any new page you create.</p>
+        </div>
+      </header>
+      {err && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-[14px] text-red-700">{err}</p>}
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        {files === null ? (
+          <p className="flex items-center gap-3 p-6 text-slate-500"><Loader2 className="animate-spin" /> Loading…</p>
+        ) : (
+          <ul className="divide-y divide-slate-100">
+            {files.map((f) => (
+              <li key={f.slug} className="flex items-center gap-3 px-5 py-3">
+                <button onClick={() => open(f.slug)} className="flex-1 text-left">
+                  <span className="font-medium text-slate-900">/{f.slug}</span>
+                </button>
+                <a href={`/${f.slug}/`} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="View page" aria-label={`View /${f.slug}`}>
+                  <ExternalLink size={15} />
+                </a>
+                <button onClick={() => open(f.slug)} className="rounded-md bg-slate-100 px-3 py-1.5 text-[13px] font-semibold text-slate-700 hover:bg-blue hover:text-white">Edit</button>
+                <button onClick={() => remove(f)} className="rounded-md px-2 py-1.5 text-[13px] text-slate-400 hover:text-coral" aria-label={`Delete /${f.slug}`}>Delete</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <form onSubmit={create} className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+        <h2 className="flex items-center gap-2 font-semibold text-slate-900"><FilePlus2 size={18} /> Create a new page</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="np-title" className="mb-1.5 block text-[13px] font-semibold text-slate-700">Title</label>
+            <input id="np-title" className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Annual Day 2026" />
+          </div>
+          <div>
+            <label htmlFor="np-slug" className="mb-1.5 block text-[13px] font-semibold text-slate-700">Address</label>
+            <input id="np-slug" className={inputCls} value={slug} onChange={(e) => setSlug(e.target.value)} placeholder={title ? slugify(title) : 'annual-day-2026'} />
+            <p className="mt-1 text-[12px] text-slate-500">The page will be at /{slugify(slug || title) || '…'}</p>
+          </div>
+        </div>
+        <button disabled={busy} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-blue disabled:opacity-60">
+          {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} Create page
+        </button>
+      </form>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ dashboard */
 
 function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: Deploy[]; cfg: Repo }) {
@@ -290,6 +404,15 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
         <section key={g} className="mt-10">
           <h2 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-slate-500">{g}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {g === 'Site' && (
+              <button onClick={() => go('pages')} className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 text-left transition hover:border-blue/50 hover:shadow-sm">
+                <FileText size={22} className="mt-0.5 shrink-0 text-blue" />
+                <span>
+                  <span className="block font-semibold text-slate-900">Pages</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-slate-500">About, academics, facilities, careers and policies — or create a new page.</span>
+                </span>
+              </button>
+            )}
             {sections
               .filter((s) => s.group === g)
               .map((s) => {
@@ -364,7 +487,7 @@ export default function AdminApp() {
         } catch {}
       }
       const hash = window.location.hash.slice(1);
-      if (sections.some((s) => s.id === hash)) setView(hash);
+      if (sections.some((s) => s.id === hash) || hash === 'pages' || /^page:[a-z0-9-]+$/.test(hash)) setView(hash);
       setReady(true);
     }, 0);
     return () => clearTimeout(t);
@@ -373,7 +496,7 @@ export default function AdminApp() {
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.slice(1);
-      setView(sections.some((s) => s.id === h) ? h : 'dashboard');
+      setView(sections.some((s) => s.id === h) || h === 'pages' || /^page:[a-z0-9-]+$/.test(h) ? h : 'dashboard');
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -435,6 +558,14 @@ export default function AdminApp() {
         setImages((im) => [url, ...im]);
         return url;
       },
+      uploadFile: async (file: File) => {
+        if (!cfg) throw new Error('Not signed in');
+        if (file.size > 15 * 1024 * 1024) throw new Error('Files must be under 15 MB.');
+        const ext = (file.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'bin').toLowerCase();
+        const path = `public/uploads/${new Date().toISOString().slice(0, 10)}-${slugify(file.name)}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+        await writeFile(cfg, path, toBase64(new Uint8Array(await file.arrayBuffer())), `Upload ${file.name} via admin panel`);
+        return '/' + path.replace(/^public\//, '');
+      },
     }),
     [cfg, images, previews],
   );
@@ -452,7 +583,7 @@ export default function AdminApp() {
       />
     );
 
-  const section = sections.find((s) => s.id === view);
+  const section = view.startsWith('page:') ? pageSection(view.slice(5)) : sections.find((s) => s.id === view);
   const signOut = () => {
     if (dirty && !confirm('You have unpublished changes. Sign out anyway?')) return;
     try {
@@ -479,6 +610,15 @@ export default function AdminApp() {
         {(['Updates', 'Admissions', 'School life', 'Site'] as const).map((g) => (
           <div key={g} className="mb-3">
             <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-white/40">{g}</p>
+            {g === 'Site' && (
+              <button
+                onClick={() => go('pages')}
+                aria-current={view === 'pages' || view.startsWith('page:') ? 'page' : undefined}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium ${view === 'pages' || view.startsWith('page:') ? 'bg-white text-navy' : 'text-white/80 hover:bg-white/10'}`}
+              >
+                <FileText size={17} /> Pages
+              </button>
+            )}
             {sections
               .filter((s) => s.group === g)
               .map((s) => {
@@ -523,15 +663,22 @@ export default function AdminApp() {
             <button aria-label="Open menu" onClick={() => setNav(true)} className="rounded-md p-1.5 hover:bg-slate-100">
               {nav ? <X /> : <Menu />}
             </button>
-            <p className="font-semibold">{section?.title ?? 'Dashboard'}</p>
+            <p className="font-semibold">{section?.title ?? (view === 'pages' ? 'Pages' : 'Dashboard')}</p>
           </div>
           <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:py-12">
-            {section && (
+            {section && view.startsWith('page:') && (
+              <button onClick={() => go('pages')} className="mb-6 mr-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-navy">
+                <ArrowLeft size={15} /> All pages
+              </button>
+            )}
+            {section && !view.startsWith('page:') && (
               <button onClick={() => go('dashboard')} className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 hover:text-navy">
                 <ArrowLeft size={15} /> Dashboard
               </button>
             )}
-            {section ? (
+            {view === 'pages' ? (
+              <PagesManager cfg={cfg} open={(slug) => go(`page:${slug}`)} onPublished={(d) => setDeploys((ds) => [d, ...ds].slice(0, 8))} />
+            ) : section ? (
               <Editor
                 key={section.id}
                 cfg={cfg}

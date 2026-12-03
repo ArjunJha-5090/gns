@@ -4,6 +4,7 @@ import { ArrowUp, Home, Smartphone, Map, Mail, MapPin, PenSquare, UserRound } fr
 import Shape from '@/components/Shape';
 import NewsletterForm from '@/components/NewsletterForm';
 import { school } from '@/lib/site-data';
+import { footerPages } from '@/lib/pages';
 import { T } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
 
@@ -154,6 +155,11 @@ export default function Footer() {
             <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[12px] font-semibold uppercase tracking-[0.18em]">
               <li><Link href="/sitemap.xml" className="hover:text-yellow"><T k="footer.sitemap" /></Link></li>
               <li><Link href="/privacy-policy" className="hover:text-yellow"><T k="footer.privacy" /></Link></li>
+              {footerPages()
+                .filter((p) => p.slug !== 'privacy-policy' && p.slug !== 'terms')
+                .map((p) => (
+                  <li key={p.slug}><Link href={`/${p.slug}`} className="hover:text-yellow">{p.title}</Link></li>
+                ))}
               <li><Link href="/terms" className="hover:text-yellow"><T k="footer.terms" /></Link></li>
               <li className="font-normal normal-case tracking-normal text-white/60">© {new Date().getFullYear()} Gyan Niketan School</li>
             </ul>

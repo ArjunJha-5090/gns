@@ -116,3 +116,19 @@ export function youtubeId(input: string) {
   const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : s;
 }
+
+export async function listDir(cfg: Repo, dir: string) {
+  try {
+    return await gh<{ name: string; path: string; sha: string; type: string }[]>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(dir)}?ref=${encodeURIComponent(cfg.branch)}`);
+  } catch (e) {
+    if (e instanceof GitHubError && e.status === 404) return [];
+    throw e;
+  }
+}
+
+export async function deleteFile(cfg: Repo, path: string, sha: string, message: string) {
+  return gh<{ commit: { sha: string; html_url: string } }>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(path)}`, {
+    method: 'DELETE',
+    body: JSON.stringify({ message, sha, branch: cfg.branch }),
+  });
+}

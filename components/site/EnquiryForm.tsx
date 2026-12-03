@@ -5,7 +5,7 @@ import { CheckCircle2, Send } from 'lucide-react';
 import { useLang } from '@/components/i18n/LangProvider';
 import { settings } from '@/lib/content';
 
-type Variant = 'admission' | 'contact';
+type Variant = 'admission' | 'contact' | 'careers';
 
 const field =
   'w-full border-0 border-b-2 border-navy/20 bg-transparent px-0 py-3 text-[16px] text-navy outline-none transition-colors placeholder:text-ink/50 focus:border-blue';
@@ -24,7 +24,7 @@ export default function EnquiryForm({ variant = 'contact', classes = [] }: { var
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     if (data.botcheck) return;
-    const subject = variant === 'admission' ? 'Admission enquiry' : 'Website enquiry';
+    const subject = variant === 'admission' ? 'Admission enquiry' : variant === 'careers' ? `Job application – ${data.position || 'General'}` : 'Website enquiry';
 
     if (!key) {
       const body = Object.entries(data)
@@ -91,16 +91,24 @@ export default function EnquiryForm({ variant = 'contact', classes = [] }: { var
           <input required name="name" autoComplete="name" className={field} />
         </label>
       )}
+      {variant === 'careers' && (
+        <label className="block">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">Position applied for</span>
+          <input required name="position" className={field} />
+        </label>
+      )}
       <label className="block">
         <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">{t('form.phone')}</span>
         <input required name="phone" type="tel" autoComplete="tel" pattern="[0-9+\-\s]{8,}" className={field} />
       </label>
-      <label className={`block ${variant === 'admission' ? 'sm:col-span-2' : ''}`}>
+      <label className={`block ${variant === 'contact' ? '' : 'sm:col-span-2'}`}>
         <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">{t('form.email')}</span>
         <input name="email" type="email" autoComplete="email" className={field} />
       </label>
       <label className="block sm:col-span-2">
-        <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">{t('form.message')}</span>
+        <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
+          {variant === 'careers' ? 'Experience, qualifications and a link to your CV' : t('form.message')}
+        </span>
         <textarea name="message" rows={4} className={`${field} resize-y`} />
       </label>
       <div className="sm:col-span-2">

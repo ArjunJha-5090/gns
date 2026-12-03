@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ChevronDown, Copy, ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react';
-import { blank, paletteColors, type Field } from '@/lib/admin/schema';
+import { ArrowDown, ArrowUp, ChevronDown, Copy, FileUp, ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react';
+import { blank, paletteColors, type Field, type Variant } from '@/lib/admin/schema';
 import { youtubeId } from '@/lib/admin/github';
 
 type Obj = Record<string, unknown>;
@@ -11,8 +11,9 @@ export type Media = {
   images: string[];
   previews: Record<string, string>;
   upload: (file: File) => Promise<string>;
+  uploadFile: (file: File) => Promise<string>;
 };
-export const MediaContext = createContext<Media>({ images: [], previews: {}, upload: async () => '' });
+export const MediaContext = createContext<Media>({ images: [], previews: {}, upload: async () => '', uploadFile: async () => '' });
 
 const swatch: Record<string, string> = { blue: '#0064ec', green: '#28b27c', purple: '#7b4fd6', pink: '#ff9fd0', yellow: '#ffc548', coral: '#ff6b5a', navy: '#002763' };
 
@@ -105,6 +106,51 @@ function ImageField({ f, value, onChange, id }: { f: Field; value: string; onCha
   );
 }
 
+function FileField({ f, value, onChange, id }: { f: Field; value: string; onChange: (v: string) => void; id: string }) {
+  const media = useContext(MediaContext);
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  return (
+    <div>
+      <Label f={f} htmlFor={id} />
+      <div className="flex flex-wrap gap-2">
+        <input id={id} className={`${inputCls} min-w-[220px] flex-1`} value={value} placeholder="/uploads/document.pdf" onChange={(e) => onChange(e.target.value)} />
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => input.current?.click()}
+          className="inline-flex items-center gap-1.5 rounded-md bg-blue px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-dark disabled:opacity-60"
+        >
+          {busy ? <Loader2 size={14} className="animate-spin" /> : <FileUp size={14} />} {busy ? 'Uploading…' : 'Upload file'}
+        </button>
+      </div>
+      <input
+        ref={input}
+        type="file"
+        className="hidden"
+        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,image/*"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setBusy(true);
+          setErr('');
+          try {
+            onChange(await media.uploadFile(file));
+          } catch (x) {
+            setErr(x instanceof Error ? x.message : 'Upload failed');
+          } finally {
+            setBusy(false);
+            if (input.current) input.current.value = '';
+          }
+        }}
+      />
+      {err && <p className="mt-1.5 text-[13px] text-coral">{err}</p>}
+      {f.help && <p className="mt-1.5 text-[12px] text-slate-500">{f.help}</p>}
+    </div>
+  );
+}
+
 function StringsField({ f, value, onChange }: { f: Extract<Field, { type: 'strings' }>; value: string[]; onChange: (v: string[]) => void }) {
   const list = Array.isArray(value) ? value : [];
   const set = (i: number, v: string) => onChange(list.map((x, k) => (k === i ? v : x)));
@@ -147,6 +193,7 @@ export function ListEditor({
   value,
   onChange,
   depth = 0,
+  variants,
 }: {
   fields: Field[];
   summary: string;
@@ -155,10 +202,21 @@ export function ListEditor({
   value: Obj[];
   onChange: (v: Obj[]) => void;
   depth?: number;
+  /** When set, each item has a `type` that picks its fields (page blocks). */
+  variants?: Record<string, Variant>;
 }) {
   const list = Array.isArray(value) ? value : [];
   const [open, setOpen] = useState<number | null>(null);
+  const [picking, setPicking] = useState(false);
+  const fieldsOf = (item: Obj) => (variants ? variants[String(item?.type)]?.fields ?? [] : fields);
+  const addVariant = (type: string) => {
+    const item = { type, ...blank(variants![type].fields) };
+    onChange([...list, item]);
+    setOpen(list.length);
+    setPicking(false);
+  };
   const add = () => {
+    if (variants) return setPicking((p) => !p);
     const item = blank(fields);
     if (addToTop) {
       onChange([item, ...list]);
@@ -169,9 +227,21 @@ export function ListEditor({
     }
   };
   const addBtn = (
-    <button type="button" onClick={add} className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-[13px] font-semibold text-white hover:bg-blue">
-      <Plus size={15} /> {addLabel ?? 'Add'}
-    </button>
+    <div>
+      <button type="button" onClick={add} aria-expanded={variants ? picking : undefined} className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-[13px] font-semibold text-white hover:bg-blue">
+        <Plus size={15} /> {addLabel ?? 'Add'}
+      </button>
+      {variants && picking && (
+        <div className="mt-3 grid gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:grid-cols-2">
+          {Object.entries(variants).map(([type, v]) => (
+            <button key={type} type="button" onClick={() => addVariant(type)} className="rounded-lg border border-slate-200 p-3 text-left hover:border-blue hover:bg-blue/5">
+              <span className="block text-[14px] font-semibold text-slate-900">{v.label}</span>
+              <span className="mt-0.5 block text-[12px] leading-snug text-slate-500">{v.hint}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 
   return (
@@ -181,13 +251,15 @@ export function ListEditor({
       <ul className="space-y-2">
         {list.map((item, i) => {
           const isOpen = open === i;
-          const title = String(item?.[summary] ?? '').trim() || `Item ${i + 1}`;
+          const kind = variants ? variants[String(item?.type)]?.label ?? String(item?.type) : '';
+          const title = String(item?.[summary] ?? '').trim() || (variants ? kind : `Item ${i + 1}`);
           const date = typeof item?.date === 'string' ? item.date : '';
           return (
             <li key={String(item?.id ?? '') + i} className={`rounded-xl border ${isOpen ? 'border-blue/40 shadow-sm' : 'border-slate-200'} ${depth ? 'bg-slate-50' : 'bg-white'}`}>
               <div className="flex items-center gap-1 pr-2">
                 <button type="button" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left">
                   <ChevronDown size={16} className={`shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  {variants && <span className="shrink-0 rounded-md bg-blue/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-blue">{kind}</span>}
                   <span className="truncate text-[15px] font-medium text-slate-800">{title}</span>
                   {date && <span className="shrink-0 text-[12px] text-slate-400">{date}</span>}
                   {item?.pinned === true && <span className="shrink-0 rounded-full bg-coral/15 px-2 py-0.5 text-[11px] font-semibold text-coral">Pinned</span>}
@@ -228,7 +300,7 @@ export function ListEditor({
               </div>
               {isOpen && (
                 <div className="border-t border-slate-200 p-4 sm:p-5">
-                  <FieldsEditor fields={fields} value={item} onChange={(v) => onChange(list.map((x, k) => (k === i ? v : x)))} depth={depth + 1} idPrefix={`l${depth}-${i}`} />
+                  <FieldsEditor fields={fieldsOf(item)} value={item} onChange={(v) => onChange(list.map((x, k) => (k === i ? v : x)))} depth={depth + 1} idPrefix={`l${depth}-${i}`} />
                 </div>
               )}
             </li>
@@ -339,6 +411,19 @@ export function FieldsEditor({ fields, value, onChange, depth = 0, idPrefix = 'f
               <div key={f.key} className={wide}>
                 <p className="mb-2 text-[13px] font-bold uppercase tracking-wider text-slate-500">{f.label}</p>
                 <ListEditor fields={f.fields} summary={f.summary} addLabel={f.addLabel} addToTop={f.addToTop} value={(v ?? []) as Obj[]} onChange={(nv) => set(f.key, nv)} depth={depth + 1} />
+              </div>
+            );
+          case 'file':
+            return (
+              <div key={f.key} className="sm:col-span-2">
+                <FileField f={f} id={id} value={String(v ?? '')} onChange={(nv) => set(f.key, nv)} />
+              </div>
+            );
+          case 'blocks':
+            return (
+              <div key={f.key} className="sm:col-span-2">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-wider text-slate-500">{f.label}</p>
+                <ListEditor fields={[]} variants={f.variants} summary="heading" addLabel="Add a section" value={(v ?? []) as Obj[]} onChange={(nv) => set(f.key, nv)} depth={depth + 1} />
               </div>
             );
           case 'youtube':
