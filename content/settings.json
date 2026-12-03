@@ -1,0 +1,50 @@
+{
+  "name": "Gyan Niketan School",
+  "tagline": "Global Minds, Indian Hearts",
+  "phone": "06115-235117",
+  "phoneAlt": "06115-235525",
+  "email": "gnspatna@rediffmail.com",
+  "address": "Vitthal Vihar Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna, Bihar 801503",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gyan+Niketan+School+Patna",
+  "erpUrl": "https://student.schoolcanvas.com/",
+  "feesUrl": "https://student.schoolcanvas.com/",
+  "social": {
+    "facebook": "https://www.facebook.com/gyanniketanpatna/",
+    "instagram": "https://www.instagram.com/apna_gyan_niketan/",
+    "youtube": "https://www.youtube.com/@gyanniketanonline6940/featured"
+  },
+  "timings": [
+    {
+      "label": "Monday – Friday",
+      "value": "8:00 AM – 2:30 PM"
+    },
+    {
+      "label": "Saturday (half day)",
+      "value": "8:00 AM – 12:30 PM"
+    },
+    {
+      "label": "School office",
+      "value": "8:00 AM – 4:00 PM, Monday – Saturday"
+    },
+    {
+      "label": "Sundays & national holidays",
+      "value": "Closed"
+    }
+  ],
+  "announcement": {
+    "enabled": true,
+    "text": "Admissions for 2026–27 are open — Nursery to Class XII.",
+    "link": "/admissions",
+    "linkLabel": "Apply now"
+  },
+  "admissions": {
+    "open": true,
+    "session": "2026–27",
+    "deadline": "2026-04-30",
+    "applyUrl": "https://app.schoolcanvas.com/Admission/gnss.patna"
+  },
+  "forms": {
+    "web3formsKey": ""
+  },
+  "whatsapp": "916115235117"
+}

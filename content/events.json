@@ -1,0 +1,30 @@
+[
+  {
+    "id": "annual-day-2026",
+    "date": "2026-03-20",
+    "title": "Annual Day Celebration",
+    "desc": "Join us for our grand Annual Day celebration featuring cultural performances by students across all grades.",
+    "type": "Event"
+  },
+  {
+    "id": "science-exhibition-2026",
+    "date": "2026-04-10",
+    "title": "Science Exhibition",
+    "desc": "Students showcase their innovative projects and experiments in our annual Science & Technology Exhibition.",
+    "type": "Academic"
+  },
+  {
+    "id": "sports-meet-2026",
+    "date": "2026-05-05",
+    "title": "Sports Meet",
+    "desc": "The inter-house sports competition focusing on track, field, and team sports.",
+    "type": "Sports"
+  },
+  {
+    "id": "new-session-2026",
+    "date": "2026-06-15",
+    "title": "New Academic Session Begins",
+    "desc": "Welcoming students for the 2026-27 academic year with an orientation program.",
+    "type": "Notice"
+  }
+]

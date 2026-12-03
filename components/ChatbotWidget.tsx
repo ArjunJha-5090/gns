@@ -91,7 +91,7 @@ export default function ChatbotWidget() {
     setShowSuggestions(false);
 
     // Simulate typing delay for natural feel
-    const delay = 600 + Math.random() * 400;
+    const delay = 600 + Math.min(400, text.length * 8);
     setTimeout(() => {
       const reply = getStaticReply(text.trim());
       setMessages(prev => [...prev, {

@@ -1,0 +1,107 @@
+{
+  "slug": "about",
+  "title": "Our Story",
+  "seoTitle": "Our Story — Gyan Niketan School, Patna",
+  "seoDescription": "Discover the legacy of Gyan Niketan School Patna, founded in 1986 by Padma Shree Acharya Kishore Kunal under M.V.V. Nyas. CBSE affiliated, excellence in education.",
+  "hero": {
+    "eyebrow": "Since 1986",
+    "intro": "Building dreams and shaping futures since 1986 — the Gyan Niketan journey.",
+    "color": "blue"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "Our legacy",
+      "heading": "About Gyan Niketan",
+      "body": "Gyan Niketan, established in 1986 by Padma Shree Acharya Kishore Kunal, IPS, and Mrs. Anita Kunal under the M.V.V. Nyas, was built on the vision of providing quality education in a nurturing environment to shape responsible, compassionate citizens.\n\nAffiliated to CBSE, New Delhi, its first batch appeared in 1990, earning recognition at the national level. Over the years, it has grown into a reputed, result-oriented institution with hostel facilities for students from Std. I to XII, a spacious multi-discipline playground, and an auditorium that encourages excellence through diverse curricular and co-curricular activities.\n\nThe school offers a well-equipped Senior Secondary section with a wide range of subjects in Science, Commerce, Humanities, and Vocational streams, guided by competent faculty. Gyan Niketan promotes holistic growth — academic, physical, emotional, and social — ensuring students explore their full potential. Its alumni association, GYANOBA, remains actively connected.",
+      "image": "/gy.webp",
+      "imageSide": "right",
+      "buttons": [
+        {
+          "label": "Apply now",
+          "href": "/admissions"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        }
+      ],
+      "tone": "white"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "1986",
+          "label": "Year founded"
+        },
+        {
+          "value": "1990",
+          "label": "First CBSE batch"
+        },
+        {
+          "value": "CBSE",
+          "label": "Affiliated board"
+        },
+        {
+          "value": "I – XII",
+          "label": "Hostel facilities"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "eyebrow": "Our founder",
+      "heading": "Padma Shree Acharya Kishore Kunal",
+      "quote": "Education is not just about acquiring knowledge; it's about transforming lives and building character. At Gyan Niketan, we believe in nurturing not just academic excellence, but also moral values, leadership qualities, and social responsibility.",
+      "name": "Padma Shree Acharya Kishore Kunal, IPS",
+      "role": "Founder, Gyan Niketan School",
+      "image": "",
+      "text": "A distinguished Indian Police Service officer, author, and religious leader who dedicated his life to education and social service. His vision of combining academic excellence with moral values has made Gyan Niketan one of Patna's most respected institutions.",
+      "color": "navy"
+    },
+    {
+      "type": "people",
+      "eyebrow": "Leadership",
+      "heading": "School Management",
+      "intro": "Our experienced leadership team is committed to academic excellence and holistic development.",
+      "items": [
+        {
+          "name": "Mrs. Anita Kunal",
+          "role": "Co-Founder & Director",
+          "text": "Co-founder with Padma Shree Kishore Kunal, Mrs. Anita Kunal has been the driving force behind the school's holistic education mission.",
+          "photo": ""
+        },
+        {
+          "name": "Principal",
+          "role": "School Principal",
+          "text": "Our principal leads the school with a focus on academic excellence, character development, and preparing students for the future.",
+          "photo": "/principal.jpg"
+        },
+        {
+          "name": "Vice Principal",
+          "role": "Academic Head",
+          "text": "Overseeing academics, curriculum development, and faculty training to ensure the highest standards of education.",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Be a part of our story",
+      "text": "Join the Gyan Niketan family and experience education that goes beyond textbooks.",
+      "buttons": [
+        {
+          "label": "Apply now",
+          "href": "/admissions"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        }
+      ],
+      "color": "yellow"
+    }
+  ]
+}

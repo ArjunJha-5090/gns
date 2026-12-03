@@ -1,0 +1,79 @@
+{
+  "slug": "faculty",
+  "title": "Our Faculty",
+  "seoTitle": "Our Faculty — Gyan Niketan School, Patna",
+  "seoDescription": "Meet the departments and 120+ educators of Gyan Niketan School, Patna.",
+  "hero": {
+    "eyebrow": "Educators",
+    "intro": "Dedicated educators committed to nurturing minds and inspiring excellence.",
+    "color": "blue"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "cards",
+      "eyebrow": "Departments",
+      "heading": "A team of experts",
+      "intro": "Our teachers are more than educators; they are mentors and guides who are deeply invested in the success of every student.",
+      "style": "colour",
+      "columns": "3",
+      "tone": "white",
+      "items": [
+        {
+          "title": "Science Department",
+          "subtitle": "25+ teachers",
+          "text": "Expert faculty for Physics, Chemistry, Biology, and Computer Science with focus on practical learning.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Mathematics Department",
+          "subtitle": "18+ teachers",
+          "text": "Dedicated to building strong foundational concepts and advanced problem-solving skills.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Humanities & Commerce",
+          "subtitle": "20+ teachers",
+          "text": "Experienced professionals guiding students in Economics, Business Studies, History, and more.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Language Department",
+          "subtitle": "22+ teachers",
+          "text": "Proficient in English, Hindi, and Sanskrit, focusing on communication and literary appreciation.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Sports & Physical Education",
+          "subtitle": "8+ coaches",
+          "text": "Specialized coaches for various sports, promoting physical fitness and teamwork.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Arts & Co-curricular",
+          "subtitle": "12+ instructors",
+          "text": "Nurturing creativity through music, dance, fine arts, and robotics.",
+          "image": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Teach with us",
+      "text": "We are always looking for passionate educators.",
+      "buttons": [
+        {
+          "label": "Current openings",
+          "href": "/careers"
+        }
+      ],
+      "color": "green"
+    }
+  ]
+}

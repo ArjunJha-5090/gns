@@ -1,55 +1,102 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { events } from '@/lib/site-data';
+import Shape, { type ShapeName } from '@/components/Shape';
+import PageHero from '@/components/site/PageHero';
+import AddToCalendar from '@/components/site/AddToCalendar';
+import JsonLd from '@/components/site/JsonLd';
+import Reveal from '@/components/Reveal';
+import { events, dateParts, settings } from '@/lib/content';
+import { siteUrl } from '@/lib/site-data';
 
 export const metadata: Metadata = {
   title: 'News & Events — Gyan Niketan School',
-  description: 'Stay updated with the latest news, announcements, and events at Gyan Niketan School.',
+  description: 'The latest news, announcements and upcoming events at Gyan Niketan School, Patna.',
 };
 
+const typeStyle: Record<string, { bg: string; fg: string; shape: ShapeName }> = {
+  Event: { bg: 'bg-purple', fg: 'text-white', shape: 'quarters' },
+  Academic: { bg: 'bg-green', fg: 'text-white', shape: 'book' },
+  Sports: { bg: 'bg-coral', fg: 'text-white', shape: 'bars' },
+  Notice: { bg: 'bg-yellow', fg: 'text-navy', shape: 'chevrons' },
+};
 
 export default function NewsEventsPage() {
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events.filter((e) => e.date >= today);
+  const past = events.filter((e) => e.date < today).reverse();
+  const location = { '@type': 'Place', name: settings.name, address: settings.address };
+
+  const Card = ({ e, i }: { e: (typeof events)[number]; i: number }) => {
+    const d = dateParts(e.date);
+    const st = typeStyle[e.type] ?? typeStyle.Event;
+    return (
+      <Reveal delay={(i % 3) * 0.08} y={50} className="h-full">
+        <article className="group flex h-full flex-col border border-navy/10 bg-white">
+          <div className={`relative flex h-44 items-end overflow-hidden p-6 ${st.bg} ${st.fg}`}>
+            <Shape name={st.shape} className="absolute -right-6 -top-6 h-36 w-36 opacity-30 transition-transform duration-700 group-hover:rotate-[30deg] group-hover:opacity-60" />
+            <p className="leading-none">
+              <span className="block text-[4rem] font-light tracking-[-0.05em]">{d.day}</span>
+              <span className="mt-2 block text-[12px] font-semibold uppercase tracking-[0.2em]">{d.month} {d.year}</span>
+            </p>
+          </div>
+          <div className="flex flex-1 flex-col p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">{e.type}</p>
+            <h3 className="mt-3 text-[1.3rem] font-semibold leading-snug text-navy">{e.title}</h3>
+            <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink">{e.desc}</p>
+            <AddToCalendar className="mt-6" event={{ title: e.title, date: e.date, desc: e.desc, location: settings.address }} />
+          </div>
+        </article>
+      </Reveal>
+    );
+  };
+
   return (
     <>
-      <div className="page-hero">
-        <div className="hero-shapes"><div className="hero-shape"></div></div>
-        <div className="container">
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>
-            <i className="fas fa-chevron-right"></i>
-            <span>News & Events</span>
-          </div>
-          <h1>News & Events</h1>
-          <p>Stay connected with the vibrant life and happenings at Gyan Niketan.</p>
-        </div>
-      </div>
-
-      <section style={{ padding: '100px 0', background: '#fff' }}>
-        <div className="container">
-          <div className="section-header">
-            <span className="section-tag">Updates</span>
-            <h2 className="section-title">Latest Announcements</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {events.map((evt, i) => (
-              <div key={i} style={{ background: 'var(--light)', borderRadius: 16, padding: 32, border: '1px solid #f0f0f0', display: 'flex', gap: 24, transition: 'transform 0.3s', cursor: 'pointer' }} className="hover-lift">
-                <div style={{ width: 80, height: 80, background: '#fff', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', flexShrink: 0 }}>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--red)', fontWeight: 700, textTransform: 'uppercase' }}>{evt.date.split(' ')[0]}</span>
-                  <span style={{ fontSize: '1.6rem', fontFamily: 'var(--font-heading)', fontWeight: 900, color: 'var(--dark)' }}>{evt.date.split(' ')[1].replace(',', '')}</span>
-                </div>
-                <div>
-                  <span style={{ display: 'inline-block', padding: '4px 10px', background: 'rgba(225,29,46,0.1)', color: '#b01220', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700, marginBottom: 12 }}>{evt.type}</span>
-                  <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700, marginBottom: 8 }}>{evt.title}</h3>
-                  <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6 }}>{evt.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <JsonLd
+        data={events.map((e) => ({
+          '@context': 'https://schema.org',
+          '@type': 'Event',
+          name: e.title,
+          description: e.desc,
+          startDate: e.date,
+          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          eventStatus: 'https://schema.org/EventScheduled',
+          location,
+          organizer: { '@type': 'School', name: settings.name, url: siteUrl },
+        }))}
+      />
+      <PageHero
+        title="News & Events"
+        titleKey="home.newsTitle"
+        eyebrow="Stay up to date"
+        intro="Celebrations, competitions, exhibitions and important dates from across the school."
+        bg="bg-purple"
+        shapes={[
+          ['quarters', 'text-pink'],
+          ['bowtie', 'text-yellow'],
+        ]}
+      />
+      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+        {upcoming.length > 0 && (
+          <>
+            <h2 className="mb-10 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Upcoming</h2>
+            <ul className="mb-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {upcoming.map((e, i) => (
+                <li key={e.id}><Card e={e} i={i} /></li>
+              ))}
+            </ul>
+          </>
+        )}
+        {past.length > 0 && (
+          <>
+            <h2 className="mb-10 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Past events</h2>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {past.map((e, i) => (
+                <li key={e.id}><Card e={e} i={i} /></li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
-      <style>{`
-        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-      `}</style>
     </>
   );
 }

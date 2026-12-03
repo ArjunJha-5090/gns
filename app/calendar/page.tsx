@@ -1,66 +1,97 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Download } from 'lucide-react';
+import PageHero from '@/components/site/PageHero';
+import AddToCalendar from '@/components/site/AddToCalendar';
+import Reveal from '@/components/Reveal';
+import { calendar, formatDate, settings } from '@/lib/content';
+import { icsDataUrl, isFullDate } from '@/lib/calendar';
 
 export const metadata: Metadata = {
-  title: 'Academic Calendar — Gyan Niketan School',
-  description: 'View the academic calendar for the upcoming session at Gyan Niketan School.',
+  title: `Academic Calendar ${calendar.session} — Gyan Niketan School`,
+  description: `Assessments, holidays and celebrations for the ${calendar.session} session at Gyan Niketan School, Patna.`,
+};
+
+const catStyle: Record<string, string> = {
+  Academic: 'bg-blue',
+  Exam: 'bg-purple',
+  Holiday: 'bg-yellow',
+  Event: 'bg-pink',
+  PTM: 'bg-coral',
+};
+
+const monthKey = (it: { date: string; label: string }) => {
+  if (isFullDate(it.date)) return it.date.slice(0, 7);
+  return it.label || 'Other';
 };
 
 export default function CalendarPage() {
+  const items = calendar.items;
+  const groups: { key: string; title: string; items: typeof items }[] = [];
+  for (const it of items) {
+    const key = monthKey(it);
+    let g = groups.find((x) => x.key === key);
+    if (!g) {
+      const title = isFullDate(it.date) ? formatDate(it.date, { month: 'long', year: 'numeric' }) : it.label;
+      g = { key, title, items: [] };
+      groups.push(g);
+    }
+    g.items.push(it);
+  }
+  const datable = items.filter((i) => isFullDate(i.date)).map((i) => ({ title: i.title, date: i.date, end: isFullDate(i.end) ? i.end : undefined, location: settings.name }));
+
   return (
     <>
-      <div className="page-hero">
-        <div className="hero-shapes"><div className="hero-shape"></div></div>
-        <div className="container">
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>
-            <i className="fas fa-chevron-right"></i>
-            <span>Academic Calendar</span>
-          </div>
-          <h1>Academic Calendar</h1>
-          <p>Important dates, holidays, and examination schedules for the academic year 2026-27.</p>
+      <PageHero
+        title="Academic Calendar"
+        titleKey="cal.title"
+        eyebrow={`Session ${calendar.session}`}
+        intro={calendar.note}
+        bg="bg-green"
+        shapes={[
+          ['steps', 'text-yellow'],
+          ['circle', 'text-blue'],
+        ]}
+      />
+      <section className="mx-auto max-w-[1100px] px-6 py-20 sm:px-12 md:py-28">
+        <div className="mb-12 flex flex-wrap items-center justify-between gap-6">
+          <ul className="flex flex-wrap gap-4 text-[13px] text-ink">
+            {Object.entries(catStyle).map(([c, bg]) => (
+              <li key={c} className="flex items-center gap-2">
+                <span className={`h-3 w-3 rounded-full ${bg}`} /> {c}
+              </li>
+            ))}
+          </ul>
+          {datable.length > 0 && (
+            <a href={icsDataUrl(datable, `${settings.name} ${calendar.session}`)} download="gyan-niketan-calendar.ics" className="btn-outline">
+              <Download size={15} /> Download calendar (.ics)
+            </a>
+          )}
         </div>
-      </div>
-
-      <section style={{ padding: '100px 0', background: '#fff' }}>
-        <div className="container" style={{ maxWidth: 800 }}>
-          <div style={{ background: 'var(--light)', borderRadius: 20, padding: 40, border: '1px solid #f0f0f0' }}>
-            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', marginBottom: 24, textAlign: 'center' }}>Term 1 (April - September)</h2>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-              {[
-                { date: 'April 05', event: 'New Session Begins' },
-                { date: 'May 15 - Jun 20', event: 'Summer Vacation' },
-                { date: 'July 10', event: 'Periodic Assessment I' },
-                { date: 'August 15', event: 'Independence Day Celebration' },
-                { date: 'September 15', event: 'Half-Yearly Examinations' },
-              ].map((item, i) => (
-                <li key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', borderBottom: '1px solid #e5e7eb' }}>
-                  <span style={{ fontWeight: 700, color: 'var(--red)' }}>{item.date}</span>
-                  <span style={{ color: 'var(--dark)', fontWeight: 500 }}>{item.event}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', margin: '48px 0 24px', textAlign: 'center' }}>Term 2 (October - March)</h2>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-              {[
-                { date: 'October', event: 'Dussehra / Diwali Holidays' },
-                { date: 'December 10', event: 'Periodic Assessment II' },
-                { date: 'Dec 25 - Jan 02', event: 'Winter Vacation' },
-                { date: 'January 26', event: 'Republic Day Celebration' },
-                { date: 'February', event: 'Pre-Board Examinations (Classes X & XII)' },
-                { date: 'March', event: 'Annual Examinations' },
-              ].map((item, i) => (
-                <li key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0', borderBottom: i === 5 ? 'none' : '1px solid #e5e7eb' }}>
-                  <span style={{ fontWeight: 700, color: 'var(--red)' }}>{item.date}</span>
-                  <span style={{ color: 'var(--dark)', fontWeight: 500 }}>{item.event}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p style={{ textAlign: 'center', color: 'var(--gray)', fontSize: '0.9rem', marginTop: 32 }}>
-            * Dates are tentative and subject to change. Official circulars will be sent for confirmation.
-          </p>
+        <div className="space-y-14">
+          {groups.map((g) => (
+            <Reveal key={g.key}>
+              <h2 className="mb-5 text-[1.9rem] font-semibold tracking-tight text-navy">{g.title}</h2>
+              <ul className="border-t border-navy/15">
+                {g.items.map((it) => (
+                  <li key={it.id} className="grid gap-3 border-b border-navy/15 py-5 md:grid-cols-[220px_1fr_auto] md:items-center">
+                    <p className="text-[14px] font-semibold text-ink">
+                      {isFullDate(it.date)
+                        ? `${formatDate(it.date, { day: 'numeric', month: 'short' })}${isFullDate(it.end) ? ` – ${formatDate(it.end, { day: 'numeric', month: 'short' })}` : ''}`
+                        : it.label || 'Date TBA'}
+                    </p>
+                    <p className="flex items-center gap-3 text-[17px] font-medium text-navy">
+                      <span className={`h-3 w-3 shrink-0 rounded-full ${catStyle[it.category] ?? 'bg-navy'}`} aria-hidden />
+                      {it.title}
+                      <span className="sr-only">({it.category})</span>
+                    </p>
+                    {isFullDate(it.date) && (
+                      <AddToCalendar event={{ title: it.title, date: it.date, end: isFullDate(it.end) ? it.end : undefined, location: settings.name }} />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

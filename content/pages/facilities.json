@@ -1,0 +1,104 @@
+{
+  "slug": "facilities",
+  "title": "Facilities",
+  "seoTitle": "Facilities — Gyan Niketan School, Patna",
+  "seoDescription": "Explore facilities at Gyan Niketan School Patna — smart classrooms, science labs, robotics, library, sports complex, hostel, and more.",
+  "hero": {
+    "eyebrow": "Infrastructure",
+    "intro": "State-of-the-art infrastructure designed to support holistic development and academic excellence.",
+    "color": "yellow"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "cards",
+      "eyebrow": "Infrastructure",
+      "heading": "Our facilities",
+      "intro": "Every facility at Gyan Niketan is designed to inspire, motivate, and enable students to reach their full potential.",
+      "style": "photo",
+      "columns": "3",
+      "tone": "white",
+      "items": [
+        {
+          "title": "Smart Classrooms",
+          "subtitle": "",
+          "text": "Interactive digital boards and multimedia projectors in all classrooms for an engaging learning experience.",
+          "image": "/smart.webp",
+          "link": ""
+        },
+        {
+          "title": "Science Labs",
+          "subtitle": "",
+          "text": "Separate fully-equipped Physics, Chemistry, Biology labs with modern instruments for practical learning.",
+          "image": "/3.webp",
+          "link": ""
+        },
+        {
+          "title": "Robotics & STEM Lab",
+          "subtitle": "",
+          "text": "Cutting-edge robotics kits, coding workstations, and AI tools for 21st-century skill development.",
+          "image": "/3.webp",
+          "link": ""
+        },
+        {
+          "title": "Digital Library",
+          "subtitle": "",
+          "text": "10,000+ books, digital resources, and quiet study zones to foster a love of reading and research.",
+          "image": "/books.webp",
+          "link": ""
+        },
+        {
+          "title": "Art & Music Studios",
+          "subtitle": "",
+          "text": "Dedicated spaces for visual arts, music, and cultural activities to nurture creative expression.",
+          "image": "/art.webp",
+          "link": ""
+        },
+        {
+          "title": "Sports Complex",
+          "subtitle": "",
+          "text": "Multi-sport facilities for cricket, football, basketball, volleyball, and athletics on spacious grounds.",
+          "image": "/gy.webp",
+          "link": ""
+        },
+        {
+          "title": "Hostel Facilities",
+          "subtitle": "",
+          "text": "Comfortable, secure hostel for Classes I–XII with supervised study hours, nutritious meals, and 24/7 security.",
+          "image": "/aryan-class.webp",
+          "link": "/hostel-life"
+        },
+        {
+          "title": "GPS School Buses",
+          "subtitle": "",
+          "text": "AC buses with GPS tracking cover major Patna routes — Bailey Road, Boring Road, Danapur, and more.",
+          "image": "/smart.webp",
+          "link": "/fees"
+        },
+        {
+          "title": "Cafeteria",
+          "subtitle": "",
+          "text": "Nutritious, hygienic meals served daily. A balanced diet for healthy, growing students.",
+          "image": "/books.webp",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Experience it in person",
+      "text": "Schedule a campus visit and see our facilities for yourself.",
+      "buttons": [
+        {
+          "label": "Book a visit",
+          "href": "/contact"
+        },
+        {
+          "label": "Take the campus tour",
+          "href": "/campus-tour"
+        }
+      ],
+      "color": "blue"
+    }
+  ]
+}

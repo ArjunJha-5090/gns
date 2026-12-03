@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Which classes do you admit students to?",
+    "a": "We admit students from Nursery to Class XII.",
+    "category": "Admissions"
+  },
+  {
+    "q": "Which documents are needed for admission?",
+    "a": "Birth certificate, previous report cards, address proof and passport-size photographs.",
+    "category": "Admissions"
+  },
+  {
+    "q": "Is the school affiliated to CBSE?",
+    "a": "Yes. Gyan Niketan is affiliated to CBSE, New Delhi. Our first board batch appeared in 1990.",
+    "category": "Academics"
+  },
+  {
+    "q": "What are the school timings?",
+    "a": "Monday to Friday 8:00 AM – 2:30 PM, and Saturday 8:00 AM – 12:30 PM. The office is open 8:00 AM – 4:00 PM, Monday to Saturday.",
+    "category": "General"
+  },
+  {
+    "q": "Which streams are offered in Classes XI and XII?",
+    "a": "Science (PCM and PCB), Commerce, Humanities and Vocational streams.",
+    "category": "Academics"
+  },
+  {
+    "q": "Do you have hostel facilities?",
+    "a": "Yes, for students from Std. I to XII, with supervised study hours, nutritious vegetarian meals, medical care and 24/7 security. Hostel fees are separate.",
+    "category": "Hostel"
+  },
+  {
+    "q": "Is school transport available?",
+    "a": "Yes. GPS-tracked AC buses cover major Patna routes including Bailey Road, Boring Road and Danapur.",
+    "category": "Transport"
+  },
+  {
+    "q": "How can fees be paid?",
+    "a": "Online through the parent portal, or at the school office.",
+    "category": "Fees"
+  }
+]

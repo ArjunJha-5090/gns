@@ -1,0 +1,59 @@
+{
+  "slug": "mandatory-disclosure",
+  "title": "Mandatory Public Disclosure",
+  "seoTitle": "Mandatory Public Disclosure — Gyan Niketan School, Patna",
+  "seoDescription": "CBSE Mandatory Public Disclosure details for Gyan Niketan School, Patna.",
+  "hero": {
+    "eyebrow": "CBSE",
+    "intro": "In compliance with CBSE guidelines and regulations.",
+    "color": "navy"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "table",
+      "heading": "General information",
+      "rows": [
+        {
+          "label": "Name of the school",
+          "value": "Gyan Niketan School"
+        },
+        {
+          "label": "Affiliation no.",
+          "value": "330018"
+        },
+        {
+          "label": "School code",
+          "value": "65016"
+        },
+        {
+          "label": "Complete address",
+          "value": "Vitthal Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna – 801503"
+        },
+        {
+          "label": "Principal name & qualification",
+          "value": "Available on request"
+        },
+        {
+          "label": "School email ID",
+          "value": "gnspatna@rediffmail.com"
+        },
+        {
+          "label": "Contact details",
+          "value": "06115 – 235117, 235525"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "type": "text",
+      "eyebrow": "",
+      "heading": "Documents & certificates",
+      "body": "Copies of Affiliation/Upgradation Letter, Trust Deed, NOC, Recognition Certificate, Building Safety Certificate, Fire Safety Certificate, and Water/Health Certificates are maintained in the school office and are available for inspection.\n\nThe full disclosure PDF can be uploaded from the admin panel and linked here.",
+      "image": "",
+      "imageSide": "right",
+      "buttons": [],
+      "tone": "mist"
+    }
+  ]
+}

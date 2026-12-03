@@ -1,0 +1,47 @@
+{
+  "intro": "From the first bell to lights-out in the hostel — here is what a day at Gyan Niketan looks like.",
+  "moments": [
+    {
+      "time": "8:00 AM",
+      "title": "The day begins",
+      "desc": "Students arrive and the school day starts together.",
+      "image": "/gy.webp",
+      "color": "yellow"
+    },
+    {
+      "time": "Morning",
+      "title": "Learning in smart classrooms",
+      "desc": "Lessons come alive on interactive boards, with teachers who know every child.",
+      "image": "/smart.webp",
+      "color": "blue"
+    },
+    {
+      "time": "Mid-day",
+      "title": "Labs, library and discovery",
+      "desc": "Experiments in the science labs, robotics in the STEM lab, quiet reading in the library.",
+      "image": "/3.webp",
+      "color": "purple"
+    },
+    {
+      "time": "Afternoon",
+      "title": "Arts, sport and clubs",
+      "desc": "Music, dance, art and the playground — every child finds their stage.",
+      "image": "/art.webp",
+      "color": "pink"
+    },
+    {
+      "time": "2:30 PM",
+      "title": "Classes end",
+      "desc": "Day scholars head home on our GPS-tracked buses.",
+      "image": "/aryan-class.webp",
+      "color": "green"
+    },
+    {
+      "time": "Evening",
+      "title": "Hostel life",
+      "desc": "Supervised study hours with resident teachers, nutritious meals and a home away from home.",
+      "image": "/books.webp",
+      "color": "coral"
+    }
+  ]
+}

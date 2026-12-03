@@ -1,0 +1,24 @@
+{
+  "slug": "terms",
+  "title": "Terms of Service",
+  "seoTitle": "Terms of Service — Gyan Niketan School, Patna",
+  "seoDescription": "Terms of use for the Gyan Niketan School website.",
+  "hero": {
+    "eyebrow": "Legal",
+    "intro": "The terms that apply when you use this website.",
+    "color": "blue"
+  },
+  "showInFooter": true,
+  "blocks": [
+    {
+      "type": "text",
+      "eyebrow": "",
+      "heading": "",
+      "body": "## Use of this website\n\nThis website provides information about Gyan Niketan School, Patna. By using it you agree to use it lawfully and not to misuse its forms, chat assistant or other features.\n\n## Accuracy of information\n\nWe work to keep content accurate, but fees, dates, admission criteria and events may change. Please confirm important details with the school office before acting on them. Submitting an enquiry or application does not guarantee admission or employment.\n\n## Chat assistant\n\nThe chat assistant offers general information and may make mistakes. It is not an official statement of school policy.\n\n## Intellectual property\n\nThe school name, logo, text and photographs on this website belong to Gyan Niketan School or are used with permission, and may not be reproduced without written consent.\n\n## External links\n\nWe are not responsible for the content or practices of external websites linked from this site.\n\n## Contact\n\nQuestions about these terms: [gnspatna@rediffmail.com](mailto:gnspatna@rediffmail.com).\n\n_Last updated: October 2026_",
+      "image": "",
+      "imageSide": "right",
+      "buttons": [],
+      "tone": "white"
+    }
+  ]
+}

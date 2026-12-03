@@ -1,0 +1,165 @@
+{
+  "slug": "academics",
+  "title": "Academics",
+  "seoTitle": "Academics — Gyan Niketan School, Patna",
+  "seoDescription": "Explore academic programs at Gyan Niketan School. CBSE curriculum from Kindergarten to Class XII with Science, Commerce, Humanities and Vocational streams.",
+  "hero": {
+    "eyebrow": "CBSE · Nursery to XII",
+    "intro": "World-class CBSE education from Kindergarten to Senior Secondary — shaping minds and futures.",
+    "color": "green"
+  },
+  "showInFooter": false,
+  "blocks": [
+    {
+      "type": "rows",
+      "eyebrow": "Programmes",
+      "heading": "Academic programmes",
+      "intro": "Comprehensive education tailored to each stage of a child's development.",
+      "items": [
+        {
+          "id": "preschool",
+          "title": "Kindergarten",
+          "subtitle": "Nursery – LKG – UKG",
+          "text": "Play-based learning, language development, motor skills, and social interaction.",
+          "image": "/gy.webp"
+        },
+        {
+          "id": "primary",
+          "title": "Primary School",
+          "subtitle": "Classes I – V",
+          "text": "Core literacy, numeracy, EVS, and arts through activity-based, experiential learning.",
+          "image": "/smart.webp"
+        },
+        {
+          "id": "middle",
+          "title": "Middle School",
+          "subtitle": "Classes VI – VIII",
+          "text": "Subject specialization, STEM lab work, critical thinking, and leadership activities.",
+          "image": "/3.webp"
+        },
+        {
+          "id": "secondary",
+          "title": "Secondary",
+          "subtitle": "Classes IX – X",
+          "text": "CBSE board preparation, comprehensive coverage, and exam-readiness training.",
+          "image": "/books.webp"
+        },
+        {
+          "id": "senior",
+          "title": "Senior Secondary",
+          "subtitle": "Classes XI – XII",
+          "text": "Stream-specific depth, competitive exam coaching, and career guidance.",
+          "image": "/aryan-class.webp"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Senior Secondary",
+      "heading": "Streams available (XI – XII)",
+      "intro": "",
+      "style": "colour",
+      "columns": "4",
+      "tone": "mist",
+      "items": [
+        {
+          "title": "Science (PCM)",
+          "subtitle": "",
+          "text": "Physics, Chemistry, Mathematics for engineering & technology aspirants. JEE preparation integrated.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Science (PCB)",
+          "subtitle": "",
+          "text": "Physics, Chemistry, Biology for medical aspirants. NEET preparation integrated.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Commerce",
+          "subtitle": "",
+          "text": "Accountancy, Business Studies, Economics for future business leaders and CAs.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Humanities",
+          "subtitle": "",
+          "text": "History, Geography, Political Science, Economics for UPSC, civil services, and social sciences.",
+          "image": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Excellence",
+      "heading": "Academic highlights",
+      "intro": "",
+      "style": "plain",
+      "columns": "3",
+      "tone": "white",
+      "items": [
+        {
+          "title": "98% board results",
+          "subtitle": "",
+          "text": "Consistently outstanding CBSE board exam performance with multiple distinction holders each year.",
+          "image": "",
+          "link": "/results"
+        },
+        {
+          "title": "STEM & Robotics",
+          "subtitle": "",
+          "text": "Dedicated STEM lab with robotics, coding, and AI programs to build 21st-century skills.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Rich library",
+          "subtitle": "",
+          "text": "10,000+ books, journals, and digital resources for research and self-directed learning.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Bihar state toppers",
+          "subtitle": "",
+          "text": "Our students consistently rank among the top scorers in Bihar CBSE board examinations.",
+          "image": "",
+          "link": ""
+        },
+        {
+          "title": "Expert faculty",
+          "subtitle": "",
+          "text": "120+ qualified educators including Ph.D. holders and NET-qualified professionals.",
+          "image": "",
+          "link": "/faculty"
+        },
+        {
+          "title": "Science labs",
+          "subtitle": "",
+          "text": "Separate fully-equipped Physics, Chemistry, Biology, and Computer labs for hands-on learning.",
+          "image": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Ready to start your academic journey?",
+      "text": "Join Gyan Niketan and experience education that transforms lives.",
+      "buttons": [
+        {
+          "label": "Apply now",
+          "href": "/admissions"
+        },
+        {
+          "label": "Ask a question",
+          "href": "/contact"
+        }
+      ],
+      "color": "yellow"
+    }
+  ]
+}
