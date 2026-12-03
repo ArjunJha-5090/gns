@@ -44,7 +44,7 @@ export default function AnnouncementBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-          className="fixed bottom-4 left-4 right-4 z-[60] flex items-center gap-4 bg-navy py-3 pl-4 pr-3 text-white shadow-[0_30px_60px_-20px_rgba(0,20,60,0.6)] sm:right-auto sm:max-w-[560px]"
+          className="fixed bottom-4 left-4 right-[88px] z-[60] flex items-center gap-4 bg-navy py-3 pl-4 pr-3 text-white shadow-[0_30px_60px_-20px_rgba(0,20,60,0.6)] sm:right-auto sm:max-w-[560px]"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">
             <Megaphone size={18} />

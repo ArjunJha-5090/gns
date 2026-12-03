@@ -1,202 +1,417 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Mic, MicOff, RotateCcw, Send, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { useLang } from '@/components/i18n/LangProvider';
+import { track } from '@/lib/track';
 
-interface Message {
-  type: 'user' | 'bot';
-  text: string;
-  time: string;
-}
+type Msg = { role: 'user' | 'assistant'; content: string; offline?: boolean };
+type Contact = { phone: string; email: string; whatsapp?: string };
 
-const SUGGESTIONS = [
-  'Admissions 2026-27',
-  'Fee Structure',
-  'School Timings',
-  'Facilities',
-  'Contact Us',
-];
+const STORE = 'gyanis-chat';
 
-function nowStr() {
-  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-// Static FAQ responses — no backend required
-const FAQ: Record<string, string> = {
-  'admissions': '**Admissions 2026-27 are OPEN!** 🎉\n\nWe admit students from **Nursery to Class XII**.\n\n**Process:**\n• Online enquiry → Document submission → Aptitude assessment → Orientation → Confirmation\n\n**Documents needed:** Birth Certificate, Previous Report Cards, Address Proof, Photos\n\n[Apply Now](/admissions) | Call us: **06115 – 235117**',
-  'fee': '**Fee Structure (Annual):**\n\n• **Nursery – KG:** ₹45,000/year\n• **Classes I–V:** ₹55,000/year\n• **Classes VI–VIII:** ₹65,000/year\n• **Classes IX–XII:** ₹75,000/year\n\nHostel fees are separate. [Contact Us](/contact) for details.',
-  'fees': '**Fee Structure (Annual):**\n\n• **Nursery – KG:** ₹45,000/year\n• **Classes I–V:** ₹55,000/year\n• **Classes VI–VIII:** ₹65,000/year\n• **Classes IX–XII:** ₹75,000/year\n\nHostel fees are separate. [Contact Us](/contact) for details.',
-  'timing': '**School Timings:**\n\n• **Mon–Fri:** 8:00 AM – 2:30 PM\n• **Saturday:** 8:00 AM – 12:30 PM (Half-day)\n• **School Office:** 8:00 AM – 4:00 PM (Mon–Sat)\n• Closed on Sundays and national holidays.',
-  'timings': '**School Timings:**\n\n• **Mon–Fri:** 8:00 AM – 2:30 PM\n• **Saturday:** 8:00 AM – 12:30 PM (Half-day)\n• **School Office:** 8:00 AM – 4:00 PM (Mon–Sat)\n• Closed on Sundays and national holidays.',
-  'facilities': '**Our World-Class Facilities:** 🏫\n\n• Smart Classrooms with interactive digital boards\n• Science Labs (Physics, Chemistry, Biology)\n• Computer Lab with Robotics & AI\n• Library with 10,000+ books\n• Sports Complex (Cricket, Football, Basketball)\n• GPS-tracked School Buses\n• 24/7 CCTV security\n\n[Explore Facilities](/facilities)',
-  'contact': '**Contact Gyan Niketan School:**\n\n📞 **Phone:** 06115 – 235117 / 235525\n📧 **Email:** gnspatna@rediffmail.com\n📍 **Address:** Vitthal Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna – 801503\n\n🕐 Office hours: Mon–Sat, 8 AM – 4 PM\n\n[Send a Message](/contact)',
-  'hostel': '**Hostel at Gyan Niketan:**\n\nWe offer hostel facilities for students from **Std. I to XII**.\n\n• Separate blocks for boys and girls\n• Supervised study hours\n• Nutritious meals\n• 24/7 security\n\nFor hostel fees and availability, please [contact us](/contact) or call **06115 – 235117**.',
-  'cbse': 'Gyan Niketan School is **CBSE affiliated** (Central Board of Secondary Education, New Delhi). We have been a CBSE school since 1990 and offer classes from **Nursery to Class XII**.',
-  'established': 'Gyan Niketan School was **established in 1986** by Padma Shree Acharya Kishore Kunal, IPS, and Mrs. Anita Kunal under Manaviya Vibhava Vikas (M.V.V.) Nyas. We are ranked among the **Top 10 Schools in Patna**! 🏆',
-  'about': 'Gyan Niketan, meaning **"Abode of Knowledge"**, was established in **1986**. We are a CBSE-affiliated English-medium school in Patna, Bihar.\n\n🌟 **Highlights:**\n• 120+ expert educators\n• 5-acre campus\n• Ranked Top 10 in Patna\n• 98% Board Pass Rate\n\n[Our Story](/about)',
+const copy = {
+  en: {
+    hello: 'Namaste! 🙏 I’m **Gyanis**, the Gyan Niketan School assistant. Ask me anything about admissions, fees, classes, timings, transport or school life — in English or Hindi.',
+    placeholder: 'Ask me anything…',
+    suggestions: ['Which class can my child join?', 'What are the fees?', 'Book a campus visit', 'School bus routes', 'School timings', 'Upcoming holidays'],
+    online: 'Answers from the school’s website',
+    offline: 'Quick answers',
+    listen: 'Listen',
+    stopListen: 'Stop reading',
+    speak: 'Speak your question',
+    stopSpeak: 'Stop listening',
+    send: 'Send',
+    stop: 'Stop',
+    clear: 'Start a new chat',
+    close: 'Close chat',
+    open: 'Chat with Gyanis AI',
+    note: 'Gyanis can make mistakes. Please confirm important details with the school office.',
+    busy: 'Many questions right now — please wait a minute and try again.',
+  },
+  hi: {
+    hello: 'नमस्ते! 🙏 मैं **ज्ञानिस** हूँ, ज्ञान निकेतन स्कूल का सहायक। प्रवेश, फीस, कक्षाएँ, समय, बस या स्कूल जीवन के बारे में कुछ भी पूछें — हिंदी या अंग्रेज़ी में।',
+    placeholder: 'कुछ भी पूछें…',
+    suggestions: ['मेरा बच्चा किस कक्षा में प्रवेश ले सकता है?', 'फीस कितनी है?', 'स्कूल देखने आना है', 'स्कूल बस के रूट', 'स्कूल का समय', 'आने वाली छुट्टियाँ'],
+    online: 'स्कूल की वेबसाइट से जवाब',
+    offline: 'त्वरित जवाब',
+    listen: 'सुनें',
+    stopListen: 'पढ़ना बंद करें',
+    speak: 'बोलकर पूछें',
+    stopSpeak: 'सुनना बंद करें',
+    send: 'भेजें',
+    stop: 'रोकें',
+    clear: 'नई बातचीत',
+    close: 'चैट बंद करें',
+    open: 'ज्ञानिस AI से बात करें',
+    note: 'ज्ञानिस से गलती हो सकती है। ज़रूरी जानकारी स्कूल कार्यालय से पक्की कर लें।',
+    busy: 'अभी बहुत सारे सवाल आ रहे हैं — एक मिनट बाद फिर कोशिश करें।',
+  },
 };
 
-function getStaticReply(input: string): string {
-  const lower = input.toLowerCase();
-  for (const [key, reply] of Object.entries(FAQ)) {
-    if (lower.includes(key)) return reply;
+/** Keyword answers used when the AI is switched off or unreachable. Built from real site pages. */
+function offlineReply(q: string, lang: 'en' | 'hi', c: Contact) {
+  const s = q.toLowerCase();
+  const hi = lang === 'hi' || /[ऀ-ॿ]/.test(q);
+  const call = hi ? `अधिक जानकारी के लिए **${c.phone}** पर कॉल करें या **${c.email}** पर लिखें।` : `For anything else, call **${c.phone}** or email **${c.email}**.`;
+  const topics: [RegExp, string, string, string][] = [
+    [/admission|apply|enrol|प्रवेश|दाखिला|dakhila|class.*join|age/, '/admissions', 'Admissions: steps, documents and age rules', 'प्रवेश: प्रक्रिया, दस्तावेज़ और आयु नियम'],
+    [/fee|cost|charges|फीस|शुल्क|kitna/, '/fees', 'Fees and the fee calculator', 'फीस और फीस कैलकुलेटर'],
+    [/visit|tour|see the school|campus|देखने|मिलने/, '/visit', 'Book a campus visit', 'स्कूल देखने का समय बुक करें'],
+    [/bus|transport|route|van|बस|वाहन/, '/fees#transport', 'School transport and bus routes', 'स्कूल बस और रूट'],
+    [/timing|time|hours|open|समय|टाइम/, '/contact', 'School timings and contact details', 'स्कूल का समय और संपर्क'],
+    [/holiday|vacation|calendar|exam|छुट्टी|परीक्षा|कैलेंडर/, '/calendar', 'Academic calendar: holidays and exams', 'शैक्षणिक कैलेंडर: छुट्टियाँ और परीक्षाएँ'],
+    [/notice|circular|सूचना|नोटिस/, '/notices', 'Notice board', 'सूचना पट्ट'],
+    [/hostel|boarding|छात्रावास|हॉस्टल/, '/hostel-life', 'Hostel life', 'छात्रावास जीवन'],
+    [/result|topper|board|परिणाम|रिजल्ट/, '/results', 'Board results and toppers', 'बोर्ड परिणाम और टॉपर्स'],
+    [/job|career|vacancy|teacher post|नौकरी|भर्ती/, '/careers', 'Careers at Gyan Niketan', 'ज्ञान निकेतन में नौकरी'],
+    [/facilit|lab|library|sport|सुविधा|खेल/, '/facilities', 'Facilities', 'सुविधाएँ'],
+  ];
+  const hits = topics.filter(([re]) => re.test(s)).slice(0, 3);
+  if (!hits.length) return (hi ? 'माफ़ कीजिए, मैं अभी इसका जवाब नहीं दे पा रहा। ' : 'Sorry, I can’t answer that right now. ') + call;
+  const intro = hi ? 'यह जानकारी यहाँ मिलेगी:' : 'You’ll find this here:';
+  return `${intro}\n${hits.map(([, href, en, h]) => `- [${hi ? h : en}](${href})`).join('\n')}\n\n${call}`;
+}
+
+/** Tiny, safe formatter: **bold**, [links](/path), "- " lists and paragraphs. No raw HTML. */
+function inline(text: string, key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) out.push(<strong key={`${key}b${i++}`} className="font-semibold">{m[1]}</strong>);
+    else {
+      const href = m[3];
+      const cls = 'font-semibold text-blue underline decoration-blue/40 underline-offset-2 hover:decoration-blue';
+      if (href.startsWith('/')) out.push(<Link key={`${key}l${i++}`} href={href} className={cls}>{m[2]}</Link>);
+      else if (/^(https:|tel:|mailto:)/.test(href)) out.push(<a key={`${key}l${i++}`} href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer" className={cls}>{m[2]}</a>);
+      else out.push(m[2]);
+    }
+    last = re.lastIndex;
   }
-  return `Thank you for your question! 🙏 For the most accurate and up-to-date information, please:\n\n📞 **Call us:** 06115 – 235117 / 235525\n📧 **Email:** gnspatna@rediffmail.com\n\nOr [send us a message](/contact) and we'll get back to you shortly!\n\n*Ask me about:* Admissions, Fees, Timings, Facilities, Hostel, or Contact details.`;
+  if (last < text.length) out.push(text.slice(last));
+  return out;
 }
 
-function formatMarkdown(text: string) {
-  let html = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="gi-msg-link">$1 <i class="fas fa-arrow-right" style="font-size:0.65em"></i></a>');
-  html = html.replace(/\n/g, '<br>');
-  return html;
+function Rich({ text }: { text: string }) {
+  const blocks: ReactNode[] = [];
+  let list: string[] = [];
+  const flush = (k: number) => {
+    if (list.length) blocks.push(<ul key={`u${k}`} className="my-1.5 list-disc space-y-1 pl-5">{list.map((l, j) => <li key={j}>{inline(l, `u${k}-${j}`)}</li>)}</ul>);
+    list = [];
+  };
+  text.split('\n').forEach((raw, k) => {
+    const line = raw.trimEnd();
+    const item = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+    if (item) return void list.push(item[1]);
+    flush(k);
+    if (!line.trim()) return;
+    const heading = line.match(/^#{1,4}\s+(.*)$/);
+    blocks.push(<p key={`p${k}`} className={heading ? 'mt-2 font-semibold' : 'my-1'}>{inline(heading ? heading[1] : line, `p${k}`)}</p>);
+  });
+  flush(-1);
+  return <>{blocks.map((b, i) => <Fragment key={i}>{b}</Fragment>)}</>;
 }
 
-export default function ChatbotWidget() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*#•]/g, '').replace(/^\s*-\s+/gm, '');
+
+type Recognition = { lang: string; interimResults: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void; stop: () => void };
+
+export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled?: boolean; contact: Contact }) {
+  const { lang } = useLang();
+  const c = copy[lang];
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [showSuggestions, setShowSuggestions] = useState(true);
-  const messagesRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<'ai' | 'offline'>(aiEnabled ? 'ai' : 'offline');
+  const [speaking, setSpeaking] = useState<number | null>(null);
+  const [listening, setListening] = useState(false);
+  const [canTalk, setCanTalk] = useState({ mic: false, voice: false });
+  const scroller = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const abort = useRef<AbortController | null>(null);
+  const rec = useRef<Recognition | null>(null);
+  const restored = useRef(false);
+
+  // Restore this tab's conversation, and detect voice support.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORE) || '[]');
+        if (Array.isArray(saved)) setMsgs(saved.filter((m) => m && typeof m.content === 'string' && m.content));
+      } catch {}
+      restored.current = true;
+      const w = window as unknown as Record<string, unknown>;
+      setCanTalk({ mic: !!(w.SpeechRecognition || w.webkitSpeechRecognition), voice: 'speechSynthesis' in window });
+    }, 0);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
-    if (messagesRef.current) {
-      messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-    }
-  }, [messages, isTyping]);
+    if (!restored.current) return; // don't overwrite the saved chat before it has been loaded
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify(msgs.slice(-30)));
+    } catch {}
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setSpeaking(null);
+    rec.current?.stop();
+  }, []);
 
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
-      const timer = setTimeout(() => {
-        setMessages([{
-          type: 'bot',
-          text: 'Namaste! 🙏 Welcome to **Gyan Niketan School**! I\'m **Gyanis AI**, your school guide.\n\nAsk me about admissions, fees, facilities, or anything else!',
-          time: nowStr(),
-        }]);
-      }, 0);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen, messages.length]);
+    if (!open) return;
+    const id = setTimeout(() => field.current?.focus(), 50);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, close]);
 
-  function sendMessage(text: string) {
-    if (!text.trim() || isTyping) return;
-    const userMsg: Message = { type: 'user', text: text.trim(), time: nowStr() };
-    setMessages(prev => [...prev, userMsg]);
+  const stopVoice = useCallback(() => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setSpeaking(null);
+  }, []);
+
+  async function ask(text: string) {
+    const q = text.trim().slice(0, 1500);
+    if (!q || busy) return;
+    stopVoice();
     setInput('');
-    setIsTyping(true);
-    setShowSuggestions(false);
+    track('gyanis_question');
+    const history: Msg[] = [...msgs, { role: 'user', content: q }];
+    setMsgs([...history, { role: 'assistant', content: '' }]);
+    setBusy(true);
 
-    // Simulate typing delay for natural feel
-    const delay = 600 + Math.min(400, text.length * 8);
-    setTimeout(() => {
-      const reply = getStaticReply(text.trim());
-      setMessages(prev => [...prev, {
-        type: 'bot',
-        text: reply,
-        time: nowStr(),
-      }]);
-      setIsTyping(false);
-    }, delay);
-  }
+    const answerOffline = (prefix = '') =>
+      setMsgs([...history, { role: 'assistant', content: prefix + offlineReply(q, lang, contact), offline: true }]);
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage(input);
+    if (mode === 'offline') {
+      setTimeout(() => {
+        answerOffline();
+        setBusy(false);
+      }, 350);
+      return;
+    }
+
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    try {
+      const res = await fetch('/api/chat/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        // Only send real exchanges (not offline fallbacks) and keep the request small.
+        body: JSON.stringify({ lang, messages: history.filter((m) => !m.offline && m.content.trim()).slice(-16).map(({ role, content }) => ({ role, content })) }),
+        signal: ctrl.signal,
+      });
+      if (res.status === 429) {
+        setMsgs([...history, { role: 'assistant', content: c.busy, offline: true }]);
+        return;
+      }
+      if (!res.ok || !res.body) {
+        if (res.status === 503 || res.status === 404 || res.status === 405) setMode('offline');
+        answerOffline();
+        return;
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let acc = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        acc += dec.decode(value, { stream: true });
+        const shown = acc.replace(/\s*\[\[error\]\]\s*$/, '');
+        setMsgs([...history, { role: 'assistant', content: shown }]);
+      }
+      if (acc.includes('[[error]]')) {
+        const partial = acc.replace(/\s*\[\[error\]\]\s*$/, '').trim();
+        if (partial) setMsgs([...history, { role: 'assistant', content: partial }]);
+        else answerOffline();
+      }
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') {
+        setMsgs((m) => (m[m.length - 1]?.content ? m : m.slice(0, -1)));
+      } else answerOffline();
+    } finally {
+      abort.current = null;
+      setBusy(false);
     }
   }
+
+  function toggleMic() {
+    if (listening) return rec.current?.stop();
+    const w = window as unknown as Record<string, new () => Recognition>;
+    const R = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!R) return;
+    const r = new R();
+    r.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    r.interimResults = true;
+    r.onresult = (e) => setInput(Array.from(e.results).map((x) => x[0].transcript).join(''));
+    r.onend = () => setListening(false);
+    r.onerror = () => setListening(false);
+    rec.current = r;
+    setListening(true);
+    r.start();
+  }
+
+  function speak(i: number, text: string) {
+    if (speaking === i) return stopVoice();
+    stopVoice();
+    const u = new SpeechSynthesisUtterance(plain(text));
+    const hindi = /[ऀ-ॿ]/.test(text);
+    u.lang = hindi ? 'hi-IN' : 'en-IN';
+    const voice = window.speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').startsWith(hindi ? 'hi' : 'en-IN'));
+    if (voice) u.voice = voice;
+    u.rate = 0.95;
+    u.onend = () => setSpeaking(null);
+    u.onerror = () => setSpeaking(null);
+    setSpeaking(i);
+    window.speechSynthesis.speak(u);
+  }
+
+  function reset() {
+    abort.current?.abort();
+    stopVoice();
+    setMsgs([]);
+    field.current?.focus();
+  }
+
+  const empty = msgs.length === 0;
 
   return (
     <>
-      {/* Launcher Button */}
       <div id="chatLauncher">
-        <button
-          className="chat-fab"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Open chat"
-        >
-          <i className={`fas fa-${isOpen ? 'times' : 'robot'}`}></i>
-          {!isOpen && <span className="chat-fab-badge">AI</span>}
+        <button className="chat-fab" onClick={() => (open ? close() : setOpen(true))} aria-label={open ? c.close : c.open} aria-expanded={open} aria-controls="gyanis">
+          <i className={`fas fa-${open ? 'times' : 'robot'}`} aria-hidden />
+          {!open && <span className="chat-fab-badge">AI</span>}
         </button>
-        {!isOpen && (
-          <div className="chat-fab-tooltip">Chat with Gyanis AI</div>
-        )}
+        {!open && <div className="chat-fab-tooltip">{c.open}</div>}
       </div>
 
-      {/* Chat Window */}
-      <div id="chatWindow" className={isOpen ? 'open' : ''}>
-        {/* Header */}
-        <div className="chat-header">
-          <div className="chat-header-avatar">
-            <i className="fas fa-robot"></i>
+      <section
+        id="gyanis"
+        role="dialog"
+        aria-label="Gyanis AI"
+        hidden={!open}
+        className="fixed bottom-[96px] right-3 z-[61] flex max-h-[min(640px,calc(100svh-120px))] w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_24px_70px_-20px_rgba(0,26,69,0.45)] ring-1 ring-navy/10 sm:right-7 sm:w-[400px]"
+      >
+        <header className="flex items-center gap-3 bg-navy px-5 py-4 text-white">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">
+            <i className="fas fa-robot" aria-hidden />
+            <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-navy ${mode === 'ai' ? 'bg-green' : 'bg-white/60'}`} aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[16px] font-semibold leading-tight">{lang === 'hi' ? 'ज्ञानिस AI' : 'Gyanis AI'}</p>
+            <p className="truncate text-[12px] text-white/80">{mode === 'ai' ? c.online : c.offline}</p>
           </div>
-          <div className="chat-header-info">
-            <h4>Gyanis AI</h4>
-            <p>● Online · School Assistant</p>
-          </div>
-          <div className="chat-header-actions">
-            <button onClick={() => setIsOpen(false)} title="Close">
-              <i className="fas fa-times"></i>
+          {!empty && (
+            <button onClick={reset} aria-label={c.clear} title={c.clear} className="flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white">
+              <RotateCcw size={17} />
             </button>
-          </div>
-        </div>
+          )}
+          <button onClick={close} aria-label={c.close} className="flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white">
+            <X size={19} />
+          </button>
+        </header>
 
-        {/* Suggestions */}
-        {showSuggestions && (
-          <div id="chatSuggestions">
-            {SUGGESTIONS.map(s => (
-              <button
-                key={s}
-                className="chat-suggestion"
-                onClick={() => sendMessage(s)}
-              >
-                {s}
-              </button>
-            ))}
+        <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#f5f7fb] px-4 py-5 text-[15px] leading-relaxed" aria-live="polite" data-lenis-prevent>
+          <div className="max-w-[88%] rounded-[18px] rounded-tl-md bg-white px-4 py-3 shadow-sm">
+            <Rich text={c.hello} />
           </div>
-        )}
 
-        {/* Messages */}
-        <div id="chatMessages" ref={messagesRef}>
-          {messages.map((msg, i) => (
-            <div key={i} className={`gi-message ${msg.type}`}>
-              {msg.type === 'bot' ? (
-                <div dangerouslySetInnerHTML={{ __html: formatMarkdown(msg.text) }} />
-              ) : (
-                msg.text
-              )}
-              <div style={{ fontSize: '0.65rem', opacity: 0.6, marginTop: 4, textAlign: msg.type === 'user' ? 'right' : 'left' }}>
-                {msg.time}
+          {empty && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {c.suggestions.map((s) => (
+                <button key={s} onClick={() => ask(s)} data-suggestion className="rounded-full border border-blue/25 bg-white px-3.5 py-2 text-[13px] font-medium text-blue transition hover:border-blue hover:bg-blue hover:text-white">
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {msgs.map((m, i) =>
+            m.role === 'user' ? (
+              <div key={i} data-user-msg className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-tr-md bg-blue px-4 py-2.5 text-white">
+                {m.content}
               </div>
-            </div>
-          ))}
-          {isTyping && (
-            <div className="gi-typing">
-              <span></span><span></span><span></span>
-            </div>
+            ) : (
+              <div key={i} className="max-w-[92%]">
+                <div className="rounded-[18px] rounded-tl-md bg-white px-4 py-3 shadow-sm">
+                  {m.content ? (
+                    <Rich text={m.content} />
+                  ) : (
+                    <span className="flex gap-1 py-1.5" aria-label="Gyanis is typing">
+                      {[0, 1, 2].map((d) => (
+                        <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-navy/40" style={{ animationDelay: `${d * 0.15}s` }} />
+                      ))}
+                    </span>
+                  )}
+                </div>
+                {m.content && canTalk.voice && !(busy && i === msgs.length - 1) && (
+                  <button onClick={() => speak(i, m.content)} className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[12px] font-medium text-navy/70 transition hover:bg-navy/5 hover:text-navy">
+                    {speaking === i ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                    {speaking === i ? c.stopListen : c.listen}
+                  </button>
+                )}
+              </div>
+            ),
           )}
         </div>
 
-        {/* Input */}
-        <div className="chat-input-area">
-          <textarea
-            id="chatInput"
-            ref={inputRef}
-            placeholder="Ask me anything…"
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            rows={1}
-          />
-          <button id="chatSend" onClick={() => sendMessage(input)} aria-label="Send">
-            <i className="fas fa-paper-plane"></i>
-          </button>
-        </div>
-      </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(input);
+          }}
+          className="border-t border-navy/10 bg-white px-3 pb-2 pt-3"
+        >
+          <div className="flex items-end gap-2">
+            <label htmlFor="gyanis-input" className="sr-only">{c.placeholder}</label>
+            <textarea
+              id="gyanis-input"
+              ref={field}
+              rows={1}
+              value={input}
+              maxLength={1500}
+              placeholder={listening ? '…' : c.placeholder}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  ask(input);
+                }
+              }}
+              className="max-h-32 min-h-[44px] flex-1 resize-none rounded-[14px] bg-[#f0f3f9] px-4 py-3 text-[15px] text-ink placeholder:text-ink/60 focus:outline-none focus:ring-2 focus:ring-blue"
+            />
+            {canTalk.mic && !busy && (
+              <button type="button" onClick={toggleMic} aria-label={listening ? c.stopSpeak : c.speak} title={listening ? c.stopSpeak : c.speak} className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition ${listening ? 'animate-pulse bg-coral text-navy-deep' : 'bg-[#f0f3f9] text-navy hover:bg-navy/10'}`}>
+                {listening ? <MicOff size={18} /> : <Mic size={18} />}
+              </button>
+            )}
+            {busy && mode === 'ai' ? (
+              <button type="button" onClick={() => abort.current?.abort()} aria-label={c.stop} title={c.stop} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-white">
+                <Square size={15} fill="currentColor" />
+              </button>
+            ) : (
+              <button type="submit" disabled={!input.trim() || busy} aria-label={c.send} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue text-white transition hover:bg-navy disabled:opacity-40">
+                <Send size={17} />
+              </button>
+            )}
+          </div>
+          <p className="px-1 pt-2 text-center text-[11px] leading-snug text-ink/70">{c.note}</p>
+        </form>
+      </section>
     </>
   );
 }

@@ -127,7 +127,7 @@ export function buildKnowledge(): string {
     transport.annualFee ? `Bus fee: ${transport.annualFee}` : '',
     ...transport.features.map((f) => `- ${f}`),
     'Routes:',
-    ...transport.routes.map((r) => `- ${r.name}: ${r.stops.join(', ')}${r.fee ? ` (${rupees(r.fee)} per year)` : ''}${r.note ? ` — ${r.note}` : ''}`),
+    ...transport.routes.map((r) => `- ${r.name}${r.stops.length ? `: ${r.stops.join(", ")}` : ""}${r.fee ? ` (${rupees(r.fee)} per year)` : ""}${r.note ? ` — ${r.note}` : ""}`),
     clean(transport.contactNote),
   ]);
 

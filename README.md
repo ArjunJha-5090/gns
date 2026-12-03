@@ -1,6 +1,6 @@
 # Gyan Niketan School, Patna — website
 
-Static Next.js site (`output: "export"`): pure HTML/CSS/JS, no server or database.
+Next.js site. Every page is pre-rendered to static HTML at build time; the only server code is `/api/chat`, which runs the Gyanis AI assistant. There is no database: content lives in `content/` and is edited through `/admin`.
 
 ## Run locally
 
@@ -17,9 +17,10 @@ Open http://localhost:3000.
 
 ```bash
 npm run build
+npm start
 ```
 
-The static site is written to `out/`.
+To try Gyanis AI locally, put `ANTHROPIC_API_KEY=...` in a `.env.local` file (never commit it).
 
 ## Deploy to Vercel
 
@@ -27,12 +28,13 @@ The static site is written to `out/`.
 2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
 3. Leave the detected settings as they are (framework **Next.js**; install, build and headers come from `vercel.json`) and click **Deploy**.
 4. Optional: under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to your live domain (for example `https://gyanniketan.in`) so the sitemap, robots.txt and social previews use it. It defaults to `https://gyanniketan.in`.
+5. Optional: add `ANTHROPIC_API_KEY` to turn on Gyanis AI answers (see below).
 
 Every push to the production branch redeploys automatically; other branches get preview URLs.
 
 ## Admin panel (`/admin`)
 
-School staff can edit the site at **https://your-domain/admin** without touching code. Every save is a commit to this GitHub repository, and Vercel redeploys the site, so changes go live in about a minute.
+School staff can edit the site at **https://your-domain/admin** without touching code. Every save is a commit to this GitHub repository, and Vercel redeploys the site, so changes go live in about a minute. Gyanis AI picks up every change automatically.
 
 What can be edited: notice board, news & events, academic calendar, admissions (steps, documents, age rules), fees, transport routes, FAQs, results & toppers, gallery albums and YouTube videos, alumni stories, campus-tour map spots, "A day at Gyan Niketan", the whole homepage, the main menu, GNS Stories (blog), the 40-years timeline and memory wall, reviews, visit booking times, and site settings (contact details, timings, announcement pop-up, admissions status, form delivery).
 
@@ -68,6 +70,16 @@ Uploaded photos are resized in the browser to at most 1600 px WebP and saved to 
 ### Notice alerts
 
 Visitors can tap **Get notice alerts** on the homepage or `/notices`. Their browser then checks `/notices.json` for new notices and shows a notification. This works best when the site is installed as an app: Chrome and Android check in the background about once a day, while iPhones (iOS 16.4+, installed to the home screen) check each time the app is opened. No server or push service is needed.
+
+### Gyanis AI (chat assistant)
+
+The chat button on every page opens **Gyanis**, which answers parents' questions in English, Hindi or Hinglish. It uses everything published on the site: fees, admissions and age rules, notices, the calendar, transport, every page and story, plus anything typed into **Admin → Settings → Gyanis AI → Extra things Gyanis should know**. Visitors can also speak their question and tap **Listen** to hear the answer. It runs on Anthropic's Claude.
+
+To turn it on:
+1. Create an API key at <https://console.anthropic.com> → **API keys** (add a little credit under **Billing**; set a monthly spend limit there too).
+2. In Vercel, open the project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY` with the key, for **Production** (and Preview if you like), and redeploy.
+
+Without a key, or with **Use AI answers** switched off in Settings, the chat still works with quick answers that link to the right pages. The server limits each visitor to 30 questions per 10 minutes and only answers requests from this website. Optional: set `GYANIS_MODEL` to use a different Claude model.
 
 ### Visitor statistics
 

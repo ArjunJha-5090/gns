@@ -139,7 +139,7 @@ export default function RootLayout({
                 <SideTabs />
                 <AnnouncementBar />
                 <aside aria-label="Chat assistant">
-                  <ChatbotWidget />
+                  <ChatbotWidget aiEnabled={settings.ai?.enabled !== false} contact={{ phone: settings.phone, email: settings.email, whatsapp: settings.whatsapp }} />
                 </aside>
               </>
             }
