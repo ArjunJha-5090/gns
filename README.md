@@ -30,9 +30,35 @@ The static site is written to `out/`.
 
 Every push to the production branch redeploys automatically; other branches get preview URLs.
 
+## Admin panel (`/admin`)
+
+School staff can edit the site at **https://your-domain/admin** without touching code. Every save is a commit to this GitHub repository, and Vercel redeploys the site, so changes go live in about a minute.
+
+What can be edited: notice board, news & events, academic calendar, admissions (steps, documents, age rules), fees, transport routes, FAQs, results & toppers, gallery albums and YouTube videos, alumni stories, campus-tour map spots, "A day at Gyan Niketan", homepage slides and facts, and site settings (contact details, timings, announcement pop-up, admissions status, form delivery).
+
+### Give someone access
+
+1. They need a GitHub account with write access to this repository (**Settings → Collaborators** on GitHub).
+2. They create a **fine-grained personal access token** at <https://github.com/settings/personal-access-tokens/new>:
+   - *Repository access*: **Only select repositories** → this repository
+   - *Permissions → Repository permissions*: **Contents: Read and write** (optionally **Commit statuses: Read-only**, so the panel can show when a change is live)
+   - Choose an expiry date, then click **Generate token**.
+3. They open `/admin`, paste the token and sign in. The token is kept only in their browser and sent only to GitHub. Revoke it on GitHub at any time.
+
+By default the panel edits the repository's default branch (the one Vercel deploys to production). Another repository or branch can be chosen under **Repository settings** on the sign-in screen, or set `NEXT_PUBLIC_ADMIN_REPO` (e.g. `owner/name`) in Vercel.
+
+Uploaded photos are resized in the browser to at most 1600 px WebP and saved to `public/uploads/`.
+
+### Contact forms
+
+Forms (admissions enquiry, contact, FAQ, alumni, newsletter) send through [Web3Forms](https://web3forms.com). Create a free access key with the school email and paste it in **Admin → Settings → Form delivery**. Without a key, forms fall back to opening the visitor's email app.
+
 ## Where things live
 
-- `lib/site-data.ts` — contact details, social links and events (homepage and News & Events)
+- `content/*.json` — all editable content (what the admin panel edits); `lib/content.ts` loads and types it
+- `lib/i18n.ts` — English and Hindi interface text
+- `lib/admin/schema.ts` — which fields the admin panel shows for each content file
+- `public/sw.js`, `app/manifest.ts` — installable app and offline support
 - `app/page.tsx` and `components/home/` — homepage sections
 - `components/Navbar.tsx`, `components/Footer.tsx` — header, menu and footer
 - `app/globals.css` — theme colours, fonts and shared styles

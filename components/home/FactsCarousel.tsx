@@ -6,20 +6,20 @@ import { animate, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 
-type Fact = { value: number; prefix?: string; suffix?: string; label: string; bg: string; fg: string; shape: ShapeName; shapeColor: string; raw?: boolean };
+type Style = { bg: string; fg: string; shape: ShapeName; shapeColor: string };
 
-const years = new Date().getFullYear() - 1986;
-
-const facts: Fact[] = [
-  { value: 1986, label: 'Year of founding', bg: 'bg-purple', fg: 'text-white', shape: 'chevronUp', shapeColor: 'text-yellow', raw: true },
-  { value: years, suffix: '+', label: 'Years of legacy', bg: 'bg-green', fg: 'text-navy', shape: 'ring', shapeColor: 'text-yellow' },
-  { value: 5000, suffix: '+', label: 'GYANOBA alumni worldwide', bg: 'bg-pink', fg: 'text-navy', shape: 'steps', shapeColor: 'text-purple' },
-  { value: 15, label: 'Grades, Nursery to Class XII', bg: 'bg-blue', fg: 'text-white', shape: 'quarters', shapeColor: 'text-yellow' },
-  { value: 10000, suffix: '+', label: 'Books in our library', bg: 'bg-yellow', fg: 'text-navy', shape: 'book', shapeColor: 'text-coral' },
-  { value: 4, label: 'Senior Secondary streams', bg: 'bg-coral', fg: 'text-white', shape: 'clover', shapeColor: 'text-yellow' },
-  { value: 1990, label: 'First CBSE board batch', bg: 'bg-navy', fg: 'text-white', shape: 'chevrons', shapeColor: 'text-green', raw: true },
-  { value: 3, label: 'Languages taught — English, Hindi, Sanskrit', bg: 'bg-green', fg: 'text-white', shape: 'bowtie', shapeColor: 'text-blue' },
+const styles: Style[] = [
+  { bg: 'bg-purple', fg: 'text-white', shape: 'chevronUp', shapeColor: 'text-yellow' },
+  { bg: 'bg-green', fg: 'text-navy', shape: 'ring', shapeColor: 'text-yellow' },
+  { bg: 'bg-pink', fg: 'text-navy', shape: 'steps', shapeColor: 'text-purple' },
+  { bg: 'bg-blue', fg: 'text-white', shape: 'quarters', shapeColor: 'text-yellow' },
+  { bg: 'bg-yellow', fg: 'text-navy', shape: 'book', shapeColor: 'text-coral' },
+  { bg: 'bg-coral', fg: 'text-white', shape: 'clover', shapeColor: 'text-yellow' },
+  { bg: 'bg-navy', fg: 'text-white', shape: 'chevrons', shapeColor: 'text-green' },
+  { bg: 'bg-green', fg: 'text-white', shape: 'bowtie', shapeColor: 'text-blue' },
 ];
+
+export type FactInput = { value: number; suffix: string; label: string; plain: boolean };
 
 function Counter({ value, raw, suffix }: { value: number; raw?: boolean; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -40,7 +40,8 @@ function Counter({ value, raw, suffix }: { value: number; raw?: boolean; suffix?
   );
 }
 
-export default function FactsCarousel() {
+export default function FactsCarousel({ facts: input }: { facts: FactInput[] }) {
+  const facts = input.map((f, i) => ({ ...f, raw: f.plain, ...styles[i % styles.length] }));
   const track = useRef<HTMLUListElement>(null);
 
   const scroll = (d: number) => {

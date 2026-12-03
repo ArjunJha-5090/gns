@@ -4,21 +4,25 @@ import { ArrowUp, Home, Smartphone, Map, Mail, MapPin, PenSquare, UserRound } fr
 import Shape from '@/components/Shape';
 import NewsletterForm from '@/components/NewsletterForm';
 import { school } from '@/lib/site-data';
+import { T } from '@/components/i18n/LangProvider';
+import type { Key } from '@/lib/i18n';
 
-const useful = [
-  { name: 'Admissions 2026–27', href: '/admissions' },
-  { name: 'Academic Calendar', href: '/calendar' },
-  { name: 'Mandatory Disclosure', href: '/mandatory-disclosure' },
-  { name: 'Current Openings', href: '/careers' },
-  { name: 'Alumni (GYANOBA)', href: '/alumni' },
+const useful: { k: Key; href: string }[] = [
+  { k: 'nav.admissionsHub', href: '/admissions' },
+  { k: 'nav.notices', href: '/notices' },
+  { k: 'nav.calendar', href: '/calendar' },
+  { k: 'nav.fees', href: '/fees' },
+  { k: 'nav.disclosure', href: '/mandatory-disclosure' },
+  { k: 'nav.careers', href: '/careers' },
 ];
 
-const explore = [
-  { name: 'Our Story', href: '/about' },
-  { name: 'Academics', href: '/academics' },
-  { name: 'Facilities', href: '/facilities' },
-  { name: 'Hostel Life', href: '/hostel-life' },
-  { name: 'Gallery', href: '/gallery' },
+const explore: { k: Key; href: string }[] = [
+  { k: 'nav.story', href: '/about' },
+  { k: 'nav.tour', href: '/campus-tour' },
+  { k: 'nav.results', href: '/results' },
+  { k: 'nav.gallery', href: '/gallery' },
+  { k: 'nav.alumni', href: '/alumni' },
+  { k: 'nav.faq', href: '/faq' },
 ];
 
 const RING = 'BACK TO TOP · BACK TO TOP · BACK TO TOP · ';
@@ -60,7 +64,7 @@ export default function Footer() {
 
           <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1.05fr_0.85fr_1.3fr] lg:gap-10">
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]">Contact details</h2>
+              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.contact" /></h2>
               <ul className="space-y-5 text-[15px] text-white/90">
                 <li className="flex gap-4">
                   <Home size={19} className="mt-0.5 shrink-0 text-yellow" strokeWidth={1.6} />
@@ -89,22 +93,22 @@ export default function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]">Useful links</h2>
+              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.useful" /></h2>
               <ul className="space-y-3.5 text-[15px] text-white/90">
                 {useful.map((l) => (
-                  <li key={l.name}>
-                    <Link href={l.href} className="transition-colors hover:text-yellow">{l.name}</Link>
+                  <li key={l.k}>
+                    <Link href={l.href} className="transition-colors hover:text-yellow"><T k={l.k} /></Link>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]">Explore</h2>
+              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.explore" /></h2>
               <ul className="space-y-3.5 text-[15px] text-white/90">
                 {explore.map((l) => (
-                  <li key={l.name}>
-                    <Link href={l.href} className="transition-colors hover:text-yellow">{l.name}</Link>
+                  <li key={l.k}>
+                    <Link href={l.href} className="transition-colors hover:text-yellow"><T k={l.k} /></Link>
                   </li>
                 ))}
               </ul>
@@ -113,9 +117,9 @@ export default function Footer() {
             <div>
               <ul className="mb-9 space-y-4">
                 {[
-                  { name: 'Visit', href: '/contact', icon: MapPin },
-                  { name: 'Apply', href: '/admissions', icon: PenSquare },
-                  { name: 'ERP Login', href: 'https://student.schoolcanvas.com/', icon: UserRound, ext: true },
+                  { name: 'Visit', k: 'tab.visit' as Key, href: '/contact', icon: MapPin },
+                  { name: 'Apply', k: 'tab.apply' as Key, href: '/admissions', icon: PenSquare },
+                  { name: 'ERP Login', k: 'util.erp' as Key, href: school.erpUrl, icon: UserRound, ext: true },
                 ].map((l) => (
                   <li key={l.name}>
                     <Link
@@ -123,12 +127,12 @@ export default function Footer() {
                       {...(l.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className="inline-flex items-center gap-4 text-[14px] font-semibold uppercase tracking-[0.2em] hover:text-yellow"
                     >
-                      <l.icon size={22} strokeWidth={1.6} className="text-yellow" /> {l.name}
+                      <l.icon size={22} strokeWidth={1.6} className="text-yellow" /> <T k={l.k} />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className="mb-3 text-[13px] text-white/70">Subscribe to our newsletter</p>
+              <p className="mb-3 text-[13px] text-white/70"><T k="footer.newsletter" /></p>
               <NewsletterForm />
             </div>
           </div>
@@ -148,9 +152,9 @@ export default function Footer() {
         <div className="bg-navy-deep/80">
           <div className="mx-auto flex max-w-[1300px] flex-col items-center justify-between gap-6 px-6 py-7 text-center md:flex-row md:text-left">
             <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[12px] font-semibold uppercase tracking-[0.18em]">
-              <li><Link href="/sitemap.xml" className="hover:text-yellow">Site map</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-yellow">Privacy policy</Link></li>
-              <li><Link href="/terms" className="hover:text-yellow">Terms of service</Link></li>
+              <li><Link href="/sitemap.xml" className="hover:text-yellow"><T k="footer.sitemap" /></Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-yellow"><T k="footer.privacy" /></Link></li>
+              <li><Link href="/terms" className="hover:text-yellow"><T k="footer.terms" /></Link></li>
               <li className="font-normal normal-case tracking-normal text-white/60">© {new Date().getFullYear()} Gyan Niketan School</li>
             </ul>
             <div className="flex items-center gap-6 text-lg">

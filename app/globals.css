@@ -2247,3 +2247,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .page-hero, .page-hero::after, .page-hero::before, .page-hero .hero-shape { animation: none !important; }
 }
+
+@keyframes dash { to { stroke-dashoffset: -10; } }
+@media (prefers-reduced-motion: reduce) { .animate-\[dash_3s_linear_infinite\] { animation: none; } }

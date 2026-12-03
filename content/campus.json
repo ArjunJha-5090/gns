@@ -1,0 +1,85 @@
+{
+  "intro": "Explore our 5-acre campus. Tap a building to see what happens there.",
+  "spots": [
+    {
+      "id": "academic",
+      "label": "Academic Block",
+      "x": 36,
+      "y": 30,
+      "color": "blue",
+      "desc": "Smart classrooms with interactive digital boards and multimedia projectors in every classroom.",
+      "image": "/smart.webp",
+      "link": "/academics"
+    },
+    {
+      "id": "labs",
+      "label": "Science Labs",
+      "x": 60,
+      "y": 22,
+      "color": "green",
+      "desc": "Separate, fully equipped Physics, Chemistry and Biology labs for hands-on practical learning.",
+      "image": "/aryan-class.webp",
+      "link": "/facilities"
+    },
+    {
+      "id": "stem",
+      "label": "Robotics & STEM Lab",
+      "x": 80,
+      "y": 34,
+      "color": "purple",
+      "desc": "Robotics kits, coding workstations and AI tools for 21st-century skills.",
+      "image": "/3.webp",
+      "link": "/facilities"
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "x": 22,
+      "y": 56,
+      "color": "yellow",
+      "desc": "More than 10,000 books, digital resources and quiet study zones.",
+      "image": "/books.webp",
+      "link": "/facilities"
+    },
+    {
+      "id": "arts",
+      "label": "Art & Music Studios",
+      "x": 48,
+      "y": 54,
+      "color": "pink",
+      "desc": "Dedicated spaces for visual arts, music and cultural activities.",
+      "image": "/art.webp",
+      "link": "/activities"
+    },
+    {
+      "id": "ground",
+      "label": "Playground",
+      "x": 66,
+      "y": 70,
+      "color": "green",
+      "desc": "A spacious multi-discipline ground for cricket, football, basketball, volleyball and athletics.",
+      "image": "/gy.webp",
+      "link": "/activities"
+    },
+    {
+      "id": "hostel",
+      "label": "Hostel",
+      "x": 86,
+      "y": 72,
+      "color": "coral",
+      "desc": "Comfortable, secure hostel for Classes I–XII with supervised study hours and 24/7 security.",
+      "image": "/aryan-class.webp",
+      "link": "/hostel-life"
+    },
+    {
+      "id": "auditorium",
+      "label": "Auditorium",
+      "x": 30,
+      "y": 80,
+      "color": "purple",
+      "desc": "Home to assemblies, Annual Day and cultural celebrations.",
+      "image": "/gy.webp",
+      "link": "/activities"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "admissions-open",
+    "date": "2026-01-05",
+    "title": "Admissions open for session 2026–27",
+    "body": "Admissions are open from Nursery to Class XII. Collect the enquiry form from the school office or apply online. Last date: 30 April 2026.",
+    "category": "Admissions",
+    "pinned": true,
+    "link": "/admissions"
+  },
+  {
+    "id": "calendar-2026",
+    "date": "2026-03-25",
+    "title": "Academic calendar 2026–27 published",
+    "body": "Tentative dates for assessments, holidays and celebrations for the new session are now available. Official circulars will confirm each date.",
+    "category": "Academic",
+    "pinned": false,
+    "link": "/calendar"
+  }
+]

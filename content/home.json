@@ -1,0 +1,78 @@
+{
+  "slides": [
+    {
+      "image": "/3.webp",
+      "alt": "A smart classroom at Gyan Niketan School",
+      "line1": "Global Minds,",
+      "line2": "Indian Hearts"
+    },
+    {
+      "image": "/gy.webp",
+      "alt": "Gyan Niketan students on parade",
+      "line1": "To Be the Best in",
+      "line2": "Everything We Do"
+    },
+    {
+      "image": "/smart.webp",
+      "alt": "Students learning with interactive technology",
+      "line1": "Wisdom Matters",
+      "line2": "More Than Knowledge"
+    },
+    {
+      "image": "/aryan-class.webp",
+      "alt": "Students engaged in a classroom session",
+      "line1": "Nursery to Class XII,",
+      "line2": "Since 1986"
+    }
+  ],
+  "facts": [
+    {
+      "value": 1986,
+      "suffix": "",
+      "label": "Year of founding",
+      "plain": true
+    },
+    {
+      "value": 40,
+      "suffix": "+",
+      "label": "Years of legacy",
+      "plain": false
+    },
+    {
+      "value": 5000,
+      "suffix": "+",
+      "label": "GYANOBA alumni worldwide",
+      "plain": false
+    },
+    {
+      "value": 120,
+      "suffix": "+",
+      "label": "Qualified educators",
+      "plain": false
+    },
+    {
+      "value": 10000,
+      "suffix": "+",
+      "label": "Books in our library",
+      "plain": false
+    },
+    {
+      "value": 98,
+      "suffix": "%",
+      "label": "Board exam pass rate",
+      "plain": false
+    },
+    {
+      "value": 5,
+      "suffix": "",
+      "label": "Acre campus",
+      "plain": false
+    },
+    {
+      "value": 1990,
+      "suffix": "",
+      "label": "First CBSE board batch",
+      "plain": true
+    }
+  ]
+}

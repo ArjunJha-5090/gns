@@ -17,12 +17,9 @@ import Shape, { type ShapeName } from '@/components/Shape';
 import SplitText from '@/components/fx/SplitText';
 import Magnetic from '@/components/fx/Magnetic';
 
-const slides = [
-  { src: '/3.webp', alt: 'A smart classroom at Gyan Niketan School', title: ['Global Minds,', 'Indian Hearts'], wipe: 'bg-yellow' },
-  { src: '/gy.webp', alt: 'Gyan Niketan students on parade', title: ['To Be the Best in', 'Everything We Do'], wipe: 'bg-pink' },
-  { src: '/smart.webp', alt: 'Students learning with interactive technology', title: ['Wisdom Matters', 'More Than Knowledge'], wipe: 'bg-green' },
-  { src: '/aryan-class.webp', alt: 'Students engaged in a classroom session', title: ['Nursery to Class XII,', 'Since 1986'], wipe: 'bg-purple' },
-];
+const wipes = ['bg-yellow', 'bg-pink', 'bg-green', 'bg-purple', 'bg-coral', 'bg-blue'];
+
+export type Slide = { image: string; alt: string; line1: string; line2: string };
 
 const tiles = [
   { href: '/gallery', label: ['Explore', 'Our Campus'], bg: 'bg-blue', shape: 'chevrons' as const, shapeColor: 'text-yellow' },
@@ -55,12 +52,13 @@ function Floater({ f, mx, my, scroll }: { f: (typeof floaters)[number]; mx: Moti
   );
 }
 
-export default function HeroSlider() {
+export default function HeroSlider({ slides: input }: { slides: Slide[] }) {
+  const slides = input.length ? input : [{ image: '/3.webp', alt: '', line1: 'Global Minds,', line2: 'Indian Hearts' }];
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const section = useRef<HTMLElement>(null);
 
-  const go = useCallback((d: number) => setIndex((i) => (i + d + slides.length) % slides.length), []);
+  const go = useCallback((d: number) => setIndex((i) => (i + d + slides.length) % slides.length), [slides.length]);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,7 +88,8 @@ export default function HeroSlider() {
   const mx = useSpring(mxRaw, { stiffness: 60, damping: 18 });
   const my = useSpring(myRaw, { stiffness: 60, damping: 18 });
 
-  const s = slides[index];
+  const s = slides[index % slides.length];
+  const wipe = wipes[index % wipes.length];
 
   return (
     <section
@@ -128,7 +127,7 @@ export default function HeroSlider() {
         >
           <AnimatePresence initial={false}>
             <motion.div
-              key={s.src}
+              key={s.image + index}
               initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
               animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
               exit={{ opacity: 1, transition: { duration: 1.3 } }}
@@ -144,7 +143,7 @@ export default function HeroSlider() {
                   transition={{ duration: playing ? 8 : 1.2, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-0"
                 >
-                  <Image src={s.src} alt={s.alt} fill priority={index === 0} sizes="(min-width: 768px) 76vw, 100vw" className="object-cover" draggable={false} />
+                  <Image src={s.image} alt={s.alt} fill priority={index === 0} sizes="(min-width: 768px) 76vw, 100vw" className="object-cover" draggable={false} />
                 </motion.div>
               </motion.div>
             </motion.div>
@@ -157,7 +156,7 @@ export default function HeroSlider() {
               initial={{ left: '100%', width: '0%' }}
               animate={{ left: ['100%', '0%', '0%'], width: ['0%', '18%', '0%'] }}
               transition={{ duration: 1.25, ease: [0.77, 0, 0.175, 1], times: [0, 0.85, 1] }}
-              className={`pointer-events-none absolute inset-y-0 z-[1] ${s.wipe}`}
+              className={`pointer-events-none absolute inset-y-0 z-[1] ${wipe}`}
             />
           </AnimatePresence>
 
@@ -201,9 +200,9 @@ export default function HeroSlider() {
                 <span className="tabular-nums">{String(slides.length).padStart(2, '0')}</span>
               </p>
               <h1 key={index} className="text-[2.6rem] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[5.6rem]">
-                <SplitText text={s.title[0]} delay={0.35} />
+                <SplitText text={s.line1} delay={0.35} />
                 <br />
-                <SplitText text={s.title[1]} delay={0.35 + s.title[0].length * 0.028} />
+                <SplitText text={s.line2} delay={0.35 + s.line1.length * 0.028} />
               </h1>
             </div>
             <div className="flex shrink-0 items-center gap-3">

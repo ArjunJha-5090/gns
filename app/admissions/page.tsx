@@ -1,117 +1,175 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { CalendarClock, CheckCircle2, ExternalLink, MessageCircle, Phone } from 'lucide-react';
+import PageHero from '@/components/site/PageHero';
+import AgeCalculator from '@/components/site/AgeCalculator';
+import EnquiryForm from '@/components/site/EnquiryForm';
+import FaqList from '@/components/site/FaqList';
+import JsonLd from '@/components/site/JsonLd';
+import Reveal from '@/components/Reveal';
+import Shape, { type ShapeName } from '@/components/Shape';
+import { admissions, faqs, fees, formatDate, settings } from '@/lib/content';
+import { school } from '@/lib/site-data';
 
 export const metadata: Metadata = {
-  title: 'Admissions 2026-27 — Gyan Niketan School, Patna',
-  description: 'Apply for admissions at Gyan Niketan School Patna for session 2026-27. Classes LKG to Class XII. CBSE affiliated. Online application available.',
+  title: `Admissions ${settings.admissions.session} — Gyan Niketan School, Patna`,
+  description: `Admissions ${settings.admissions.session} at Gyan Niketan School, Patna — ${admissions.classesOpen}. Process, documents, age eligibility, fees and enquiry form.`,
 };
 
+const stepStyle: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
+  { bg: 'bg-blue', fg: 'text-white', shape: 'chevrons', sc: 'text-yellow' },
+  { bg: 'bg-pink', fg: 'text-navy', shape: 'circle', sc: 'text-purple' },
+  { bg: 'bg-green', fg: 'text-white', shape: 'steps', sc: 'text-yellow' },
+  { bg: 'bg-yellow', fg: 'text-navy', shape: 'bowtie', sc: 'text-coral' },
+  { bg: 'bg-purple', fg: 'text-white', shape: 'ring', sc: 'text-pink' },
+];
+
+const classList = ['Nursery', 'LKG', 'UKG', ...['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].map((c) => `Class ${c}`)];
+
 export default function AdmissionsPage() {
+  const s = settings.admissions;
+  const admissionFaqs = faqs.filter((f) => f.category === 'Admissions' || f.category === 'Fees');
   return (
     <>
-      <div className="page-hero">
-        <div className="hero-shapes"><div className="hero-shape"></div><div className="hero-shape"></div></div>
-        <div className="container">
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>
-            <i className="fas fa-chevron-right"></i>
-            <span>Admissions</span>
-          </div>
-          <h1>Admissions 2026-27</h1>
-          <p>Join Gyan Niketan School — where every student&apos;s potential is nurtured and celebrated.</p>
-        </div>
-      </div>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: admissionFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }}
+      />
+      <PageHero
+        title={`Admissions ${s.session}`}
+        eyebrow={s.open ? 'Now open' : 'Admissions'}
+        intro={admissions.intro}
+        bg="bg-pink"
+        fg="text-navy"
+        shapes={[
+          ['quarters', 'text-blue'],
+          ['chevrons', 'text-yellow'],
+        ]}
+      />
 
-      {/* Admission Notice */}
-      <section style={{ padding: '100px 0', background: '#fff' }}>
-        <div className="container">
-          <div style={{ background: 'linear-gradient(135deg, #eef4ff, #fff)', border: '2px solid rgba(0,100,236,0.2)', borderRadius: 20, padding: 40, marginBottom: 60, textAlign: 'center' }}>
-            <div style={{ display: 'inline-block', background: 'var(--red)', color: '#fff', padding: '6px 20px', borderRadius: 999, fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 16 }}>
-              <i className="fas fa-door-open" style={{ marginRight: 8 }}></i>Now Open
-            </div>
-            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 900, marginBottom: 12 }}>Admissions for 2026-27 are Open!</h2>
-            <p style={{ color: 'var(--gray)', fontSize: '1.05rem', marginBottom: 24 }}>Classes available: LKG to Class 9 and Class 11. Apply online or visit our office.</p>
-            <a href="https://app.schoolcanvas.com/Admission/gnss.patna" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: 'inline-flex' }}>
-              <i className="fas fa-external-link-alt"></i> Apply Online Now
-            </a>
-          </div>
-
-          {/* Fee Structure */}
-          <div className="section-header">
-            <span className="section-tag">Fee Structure</span>
-            <h2 className="section-title">Annual Fee Structure 2026-27</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-15">
-            {[
-              { class: 'Nursery – KG', fee: '₹45,000', color: '#fee2e2', icon: 'fa-baby' },
-              { class: 'Primary (I–V)', fee: '₹55,000', color: '#dbeafe', icon: 'fa-child' },
-              { class: 'Middle (VI–VIII)', fee: '₹65,000', color: '#d1fae5', icon: 'fa-user-graduate' },
-              { class: 'Senior Sec. (IX–XII)', fee: '₹75,000', color: '#fef3c7', icon: 'fa-graduation-cap' },
-            ].map((f, i) => (
-              <div key={i} style={{ background: f.color, borderRadius: 16, padding: 28, textAlign: 'center' }}>
-                <div style={{ fontSize: '1.8rem', marginBottom: 12 }}>
-                  <i className={`fas ${f.icon}`} style={{ color: 'var(--dark)' }}></i>
-                </div>
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.9rem', marginBottom: 8 }}>{f.class}</h3>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.6rem', fontWeight: 900, color: 'var(--dark)' }}>{f.fee}<span style={{ fontSize: '0.8rem', color: '#4b5563', fontWeight: 500 }}>/year</span></div>
-              </div>
-            ))}
-          </div>
-          <p style={{ color: 'var(--gray)', textAlign: 'center', fontSize: '0.88rem', marginBottom: 60 }}>
-            * Hostel fees are separate. Bus transport: ₹15,000/year. Contact school office for full details.
-          </p>
-
-          {/* Documents Required */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      {/* Key facts strip */}
+      <section className="mx-auto grid max-w-[1400px] gap-px bg-navy/10 px-0 sm:grid-cols-3 sm:px-12">
+        {[
+          { label: 'Classes open', value: admissions.classesOpen, icon: CheckCircle2 },
+          { label: 'Last date', value: s.deadline ? formatDate(s.deadline) : 'Rolling', icon: CalendarClock },
+          { label: 'Admissions office', value: school.phone, icon: Phone, href: school.phoneHref },
+        ].map((f) => (
+          <div key={f.label} className="flex items-center gap-5 bg-white px-6 py-8">
+            <f.icon className="shrink-0 text-blue" size={28} />
             <div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.3rem', marginBottom: 20 }}>Documents Required</h3>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {[
-                  'Birth Certificate',
-                  'Previous Academic Report Cards',
-                  'Address Proof (Aadhar Card)',
-                  'Passport-size Photographs (4)',
-                  'Transfer Certificate (if applicable)',
-                  'Character Certificate (for higher classes)',
-                ].map((doc, i) => (
-                  <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--gray)', fontSize: '0.92rem' }}>
-                    <i className="fas fa-check-circle" style={{ color: 'var(--red)', fontSize: '1rem' }}></i> {doc}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink">{f.label}</p>
+              {f.href ? (
+                <a href={f.href} className="text-[1.25rem] font-semibold text-navy hover:text-blue">{f.value}</a>
+              ) : (
+                <p className="text-[1.25rem] font-semibold text-navy">{f.value}</p>
+              )}
             </div>
-            <div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.3rem', marginBottom: 20 }}>Admission Process</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                {[
-                  { step: '01', title: 'Online Enquiry', desc: 'Submit the online enquiry form or visit the school office.' },
-                  { step: '02', title: 'Document Submission', desc: 'Bring required documents to the school office.' },
-                  { step: '03', title: 'Assessment', desc: 'Students appear for a simple aptitude assessment.' },
-                  { step: '04', title: 'Confirmation', desc: 'Fee payment and admission confirmation.' },
-                ].map((s, i) => (
-                  <div key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                    <div style={{ width: 40, height: 40, background: 'var(--red)', color: '#fff', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.8rem', flexShrink: 0 }}>{s.step}</div>
+          </div>
+        ))}
+      </section>
+
+      {/* Process timeline */}
+      <section aria-labelledby="process" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
+        <p className="eyebrow mb-5">How to apply</p>
+        <h2 id="process" className="mb-14 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl">
+          {admissions.steps.length} simple steps
+        </h2>
+        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+          {admissions.steps.map((step, i) => {
+            const st = stepStyle[i % stepStyle.length];
+            return (
+              <li key={step.title}>
+                <Reveal delay={i * 0.08} y={50} className="h-full">
+                  <div className={`group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden p-7 ${st.bg} ${st.fg}`}>
+                    <Shape name={st.shape} className={`absolute -right-4 -top-4 h-24 w-24 transition-transform duration-700 group-hover:rotate-45 ${st.sc}`} />
+                    <span className="text-[4rem] font-light leading-none tracking-[-0.05em]">{String(i + 1).padStart(2, '0')}</span>
                     <div>
-                      <h4 style={{ fontWeight: 700, marginBottom: 4 }}>{s.title}</h4>
-                      <p style={{ color: 'var(--gray)', fontSize: '0.88rem' }}>{s.desc}</p>
+                      <h3 className="text-[1.35rem] font-semibold leading-snug">{step.title}</h3>
+                      <p className="mt-2 text-[14px] leading-relaxed opacity-85">{step.desc}</p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+        {s.applyUrl && (
+          <div className="mt-12 flex flex-wrap gap-4">
+            <a href={s.applyUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <ExternalLink size={15} /> Apply online
+            </a>
+            <a href="#enquiry" className="btn-outline">Send an enquiry</a>
           </div>
+        )}
+      </section>
+
+      {/* Documents + age calculator */}
+      <section className="frame">
+        <div className="grid bg-mist lg:grid-cols-2">
+          <div className="px-6 py-20 sm:px-12 md:py-28 lg:pl-[8%]">
+            <p className="eyebrow mb-5">Checklist</p>
+            <h2 className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Documents required</h2>
+            <ul className="mt-10 space-y-4">
+              {admissions.documents.map((d, i) => (
+                <Reveal key={d} delay={i * 0.05} x={-20} y={0}>
+                  <li className="flex items-center gap-4 border-b border-navy/10 pb-4 text-[17px] text-navy">
+                    <CheckCircle2 className="shrink-0 text-green" size={22} /> {d}
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <AgeCalculator rules={admissions.ageRules} cutoff={admissions.ageCutoff} note={admissions.ageNote} />
         </div>
       </section>
 
-      {/* Contact for Admissions */}
-      <section style={{ padding: '80px 0', background: 'var(--light)' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <h2 className="section-title">Need Help with Admissions?</h2>
-          <p className="section-desc">Our admissions team is here to assist you. Reach out to us!</p>
-          <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', marginTop: 32 }}>
-            <a href="tel:061152351117" className="btn-primary"><i className="fas fa-phone"></i> 06115-235117</a>
-            <a href="mailto:gnspatna@rediffmail.com" className="btn-secondary" style={{ background: '#f0f0f0', color: 'var(--dark)' }}><i className="fas fa-envelope"></i> Email Us</a>
-            <a href="https://wa.me/916115235117" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ background: '#0f7a4a', color: '#fff' }}><i className="fab fa-whatsapp"></i> WhatsApp</a>
+      {/* Fees summary */}
+      <section aria-labelledby="fees" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow mb-5">Fee structure {fees.session}</p>
+            <h2 id="fees" className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Annual fees</h2>
+          </div>
+          <a href="/fees" className="btn-outline">Fees &amp; transport</a>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {fees.rows.map((r, i) => (
+            <Reveal key={r.level} delay={i * 0.08}>
+              <div className="border-t-4 border-blue bg-white p-7 shadow-[0_30px_60px_-40px_rgba(0,39,99,0.5)]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-blue">{r.classes}</p>
+                <p className="mt-2 text-[1.1rem] font-semibold text-navy">{r.level}</p>
+                <p className="mt-6 text-[2.6rem] font-light tracking-[-0.04em] text-navy">₹{r.annual.toLocaleString('en-IN')}</p>
+                <p className="text-[13px] text-ink">per year</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-[14px] text-ink">{fees.note}</p>
+      </section>
+
+      {/* Enquiry + FAQ */}
+      <section id="enquiry" className="frame scroll-mt-28">
+        <div className="grid gap-16 bg-white px-6 pb-28 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:px-[8%]">
+          <div>
+            <p className="eyebrow mb-5">Talk to us</p>
+            <h2 className="mb-10 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Admission enquiry</h2>
+            <EnquiryForm variant="admission" classes={classList} />
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={school.phoneHref} className="btn-outline"><Phone size={15} /> {school.phone}</a>
+              {settings.whatsapp && (
+                <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  <MessageCircle size={15} /> WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow mb-5">Good to know</p>
+            <h2 className="mb-10 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">FAQs</h2>
+            <FaqList items={admissionFaqs.length ? admissionFaqs : faqs} filter={false} />
+            <a href="/faq" className="mt-8 inline-block text-[13px] font-semibold uppercase tracking-[0.18em] text-blue hover:underline">All questions →</a>
           </div>
         </div>
       </section>

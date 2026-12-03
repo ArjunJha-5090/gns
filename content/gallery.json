@@ -1,0 +1,49 @@
+{
+  "albums": [
+    {
+      "id": "classrooms",
+      "title": "Classrooms & Labs",
+      "date": "2026-01-01",
+      "cover": "/3.webp",
+      "images": [
+        {
+          "src": "/3.webp",
+          "caption": "Our STEM and robotics lab"
+        },
+        {
+          "src": "/smart.webp",
+          "caption": "Smart classroom session"
+        },
+        {
+          "src": "/aryan-class.webp",
+          "caption": "Senior students in class"
+        },
+        {
+          "src": "/books.webp",
+          "caption": "The school library"
+        }
+      ]
+    },
+    {
+      "id": "school-life",
+      "title": "School Life",
+      "date": "2026-01-01",
+      "cover": "/gy.webp",
+      "images": [
+        {
+          "src": "/gy.webp",
+          "caption": "Students on parade"
+        },
+        {
+          "src": "/art.webp",
+          "caption": "Art and craft activity"
+        },
+        {
+          "src": "/toppers.jpeg",
+          "caption": "Our achievers"
+        }
+      ]
+    }
+  ],
+  "videos": []
+}

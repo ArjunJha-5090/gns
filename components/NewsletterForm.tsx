@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { settings } from '@/lib/content';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');
@@ -10,8 +11,17 @@ export default function NewsletterForm() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
-    // Open mailto — no backend required
-    window.location.href = `mailto:gnspatna@rediffmail.com?subject=Newsletter%20Subscription&body=Please%20subscribe%20me%20to%20the%20Gyan%20Niketan%20newsletter.%0A%0AEmail%3A%20${encodeURIComponent(email)}`;
+    const key = settings.forms?.web3formsKey?.trim();
+    if (key) {
+      // Web3Forms (key set in /admin → Settings) — no server needed
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: key, subject: 'Newsletter subscription', email }),
+      }).catch(() => {});
+    } else {
+      window.location.href = `mailto:${settings.email}?subject=Newsletter%20Subscription&body=Please%20subscribe%20me%20to%20the%20Gyan%20Niketan%20newsletter.%0A%0AEmail%3A%20${encodeURIComponent(email)}`;
+    }
     setSubmitted(true);
   }
 
@@ -21,7 +31,7 @@ export default function NewsletterForm() {
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-navy">
           <Check size={14} strokeWidth={3} />
         </span>
-        <p className="text-sm font-semibold text-gold">Your email client will open shortly — thank you!</p>
+        <p className="text-sm font-semibold text-gold">Thank you for subscribing!</p>
       </div>
     );
   }

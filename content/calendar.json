@@ -1,0 +1,94 @@
+{
+  "session": "2026–27",
+  "note": "Dates are tentative and subject to change. Official circulars will be sent for confirmation.",
+  "items": [
+    {
+      "id": "c1",
+      "date": "2026-04-05",
+      "end": "",
+      "label": "",
+      "title": "New session begins",
+      "category": "Academic"
+    },
+    {
+      "id": "c2",
+      "date": "2026-05-15",
+      "end": "2026-06-20",
+      "label": "",
+      "title": "Summer vacation",
+      "category": "Holiday"
+    },
+    {
+      "id": "c3",
+      "date": "2026-07-10",
+      "end": "",
+      "label": "",
+      "title": "Periodic Assessment I",
+      "category": "Exam"
+    },
+    {
+      "id": "c4",
+      "date": "2026-08-15",
+      "end": "",
+      "label": "",
+      "title": "Independence Day celebration",
+      "category": "Event"
+    },
+    {
+      "id": "c5",
+      "date": "2026-09-15",
+      "end": "",
+      "label": "",
+      "title": "Half-yearly examinations",
+      "category": "Exam"
+    },
+    {
+      "id": "c6",
+      "date": "2026-10-01",
+      "end": "",
+      "label": "October",
+      "title": "Dussehra / Diwali holidays",
+      "category": "Holiday"
+    },
+    {
+      "id": "c7",
+      "date": "2026-12-10",
+      "end": "",
+      "label": "",
+      "title": "Periodic Assessment II",
+      "category": "Exam"
+    },
+    {
+      "id": "c8",
+      "date": "2026-12-25",
+      "end": "2027-01-02",
+      "label": "",
+      "title": "Winter vacation",
+      "category": "Holiday"
+    },
+    {
+      "id": "c9",
+      "date": "2027-01-26",
+      "end": "",
+      "label": "",
+      "title": "Republic Day celebration",
+      "category": "Event"
+    },
+    {
+      "id": "c10",
+      "date": "2027-02-01",
+      "end": "",
+      "label": "February",
+      "title": "Pre-board examinations (Classes X & XII)",
+      "category": "Exam"
+    },
+    {
+      "id": "c11",
+      "date": "2027-03-01",
+      "end": "",
+      "label": "March",
+      "title": "Annual examinations",
+      "category": "Exam"
+    }
+  ]
+}

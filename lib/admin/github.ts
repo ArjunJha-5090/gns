@@ -1,0 +1,118 @@
+/** Minimal GitHub REST client used by the admin panel (runs in the browser). */
+export type Repo = { owner: string; repo: string; branch: string; token: string };
+
+const API = 'https://api.github.com';
+
+export class GitHubError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+async function gh<T>(cfg: Repo, path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${API}${path}`, {
+    ...init,
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${cfg.token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+      ...init.headers,
+    },
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    let msg = res.statusText;
+    try {
+      msg = (await res.json()).message || msg;
+    } catch {}
+    throw new GitHubError(res.status, msg);
+  }
+  return res.json() as Promise<T>;
+}
+
+export function toBase64(bytes: Uint8Array) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+const fromBase64 = (b64: string) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
+
+export async function checkAccess(cfg: Repo) {
+  const r = await gh<{ default_branch: string; full_name: string; permissions?: { push?: boolean } }>(cfg, `/repos/${cfg.owner}/${cfg.repo}`);
+  return { defaultBranch: r.default_branch, fullName: r.full_name, canPush: !!r.permissions?.push };
+}
+
+export async function readJson(cfg: Repo, path: string) {
+  const r = await gh<{ content: string; sha: string }>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(path)}?ref=${encodeURIComponent(cfg.branch)}`);
+  return { data: JSON.parse(fromBase64(r.content)) as unknown, sha: r.sha };
+}
+
+type PutResult = { content: { sha: string; path: string }; commit: { sha: string; html_url: string } };
+
+export async function writeFile(cfg: Repo, path: string, base64: string, message: string, sha?: string) {
+  return gh<PutResult>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(path)}`, {
+    method: 'PUT',
+    body: JSON.stringify({ message, content: base64, branch: cfg.branch, ...(sha ? { sha } : {}) }),
+  });
+}
+
+export function writeJson(cfg: Repo, path: string, data: unknown, message: string, sha?: string) {
+  const text = JSON.stringify(data, null, 2) + '\n';
+  return writeFile(cfg, path, toBase64(new TextEncoder().encode(text)), message, sha);
+}
+
+export async function listImages(cfg: Repo) {
+  const dirs = ['public', 'public/uploads', 'public/images'];
+  const out: string[] = [];
+  for (const d of dirs) {
+    try {
+      const items = await gh<{ name: string; path: string; type: string }[]>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(d)}?ref=${encodeURIComponent(cfg.branch)}`);
+      for (const it of items) if (it.type === 'file' && /\.(webp|png|jpe?g|gif|svg)$/i.test(it.name)) out.push('/' + it.path.replace(/^public\//, ''));
+    } catch {}
+  }
+  return out;
+}
+
+/** Combined commit status (Vercel reports deployments here). Null if not readable. */
+export async function commitState(cfg: Repo, sha: string): Promise<'pending' | 'success' | 'failure' | 'error' | null> {
+  try {
+    const r = await gh<{ state: string; total_count: number }>(cfg, `/repos/${cfg.owner}/${cfg.repo}/commits/${sha}/status`);
+    if (!r.total_count) return 'pending';
+    return r.state as 'pending' | 'success' | 'failure' | 'error';
+  } catch {
+    return null;
+  }
+}
+
+/** Resizes an image in the browser and returns WebP bytes (keeps the repo light). */
+export async function compressImage(file: File, max = 1600, quality = 0.82): Promise<{ bytes: Uint8Array; previewUrl: string }> {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * scale);
+  const h = Math.round(bmp.height * scale);
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext('2d')!.drawImage(bmp, 0, 0, w, h);
+  const blob: Blob = await new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error('Could not process image'))), 'image/webp', quality));
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), previewUrl: URL.createObjectURL(blob) };
+}
+
+export function slugify(name: string) {
+  return (
+    name
+      .toLowerCase()
+      .replace(/\.[a-z0-9]+$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 40) || 'image'
+  );
+}
+
+export function youtubeId(input: string) {
+  const s = input.trim();
+  const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : s;
+}

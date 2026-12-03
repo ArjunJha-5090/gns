@@ -8,82 +8,95 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { school } from '@/lib/site-data';
+import { useLang, LangToggle } from '@/components/i18n/LangProvider';
+import type { Key } from '@/lib/i18n';
 
-type NavChild = { name: string; href: string };
-type NavGroup = { name: string; href: string; shape: ShapeName; color: string; children: NavChild[] };
+type NavChild = { k: Key; href: string };
+type NavGroup = { k: Key; href: string; shape: ShapeName; color: string; children: NavChild[] };
 
 const groups: NavGroup[] = [
   {
-    name: 'About Us',
+    k: 'nav.about',
     href: '/about',
     shape: 'bowtie',
     color: 'text-blue',
     children: [
-      { name: 'Our Story', href: '/about' },
-      { name: 'Vision & Mission', href: '/vision' },
-      { name: 'Desk Messages', href: '/desk-messages' },
-      { name: 'Student Council', href: '/council' },
-      { name: 'Our Faculty', href: '/faculty' },
+      { k: 'nav.story', href: '/about' },
+      { k: 'nav.vision', href: '/vision' },
+      { k: 'nav.desk', href: '/desk-messages' },
+      { k: 'nav.council', href: '/council' },
+      { k: 'nav.faculty', href: '/faculty' },
     ],
   },
   {
-    name: 'Academics',
+    k: 'nav.academics',
     href: '/academics',
     shape: 'book',
     color: 'text-green',
     children: [
-      { name: 'Academic Programmes', href: '/academics' },
-      { name: 'Senior Secondary Streams', href: '/academics#curriculum' },
-      { name: 'Academic Calendar', href: '/calendar' },
-      { name: 'Mandatory Disclosure', href: '/mandatory-disclosure' },
+      { k: 'nav.programmes', href: '/academics' },
+      { k: 'nav.results', href: '/results' },
+      { k: 'nav.calendar', href: '/calendar' },
+      { k: 'nav.disclosure', href: '/mandatory-disclosure' },
     ],
   },
   {
-    name: 'Admissions',
+    k: 'nav.admissions',
     href: '/admissions',
     shape: 'chevrons',
     color: 'text-pink',
     children: [
-      { name: 'Admissions 2026–27', href: '/admissions' },
-      { name: 'Visit the Campus', href: '/contact' },
-      { name: 'Careers at GNS', href: '/careers' },
+      { k: 'nav.admissionsHub', href: '/admissions' },
+      { k: 'nav.fees', href: '/fees' },
+      { k: 'nav.faq', href: '/faq' },
+      { k: 'nav.careers', href: '/careers' },
     ],
   },
   {
-    name: 'Campus Life',
-    href: '/facilities',
+    k: 'nav.campus',
+    href: '/campus-tour',
     shape: 'pyramid',
     color: 'text-yellow',
     children: [
-      { name: 'Facilities', href: '/facilities' },
-      { name: 'Activities', href: '/activities' },
-      { name: 'Hostel Life', href: '/hostel-life' },
-      { name: 'Gallery', href: '/gallery' },
+      { k: 'nav.tour', href: '/campus-tour' },
+      { k: 'nav.day', href: '/a-day-at-gyan-niketan' },
+      { k: 'nav.facilities', href: '/facilities' },
+      { k: 'nav.activities', href: '/activities' },
+      { k: 'nav.hostel', href: '/hostel-life' },
+      { k: 'nav.gallery', href: '/gallery' },
     ],
   },
   {
-    name: 'Community',
-    href: '/news-events',
+    k: 'nav.community',
+    href: '/notices',
     shape: 'clover',
     color: 'text-coral',
     children: [
-      { name: 'News & Events', href: '/news-events' },
-      { name: 'Alumni (GYANOBA)', href: '/alumni' },
-      { name: 'Contact Us', href: '/contact' },
+      { k: 'nav.notices', href: '/notices' },
+      { k: 'nav.news', href: '/news-events' },
+      { k: 'nav.alumni', href: '/alumni' },
+      { k: 'nav.contact', href: '/contact' },
     ],
   },
 ];
 
-const utility = [
-  { name: 'ERP Login', href: 'https://student.schoolcanvas.com/', icon: UserRound },
-  { name: 'Pay Fees', href: 'https://student.schoolcanvas.com/', icon: CreditCard },
+const utility: { k: Key; href: string; icon: typeof UserRound }[] = [
+  { k: 'util.erp', href: school.erpUrl, icon: UserRound },
+  { k: 'util.fees', href: school.feesUrl, icon: CreditCard },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Pages without a dark full-bleed hero need dark brand text before scrolling.
+  const [lightTop, setLightTop] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLightTop(pathname !== '/' && !document.querySelector('.page-hero')), 0);
+    return () => clearTimeout(t);
+  }, [pathname]);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -135,7 +148,7 @@ export default function Navbar() {
           />
           <span
             className={`font-semibold leading-[1.15] transition-colors duration-500 ${
-              scrolled ? 'text-navy' : 'text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]'
+              scrolled || lightTop ? 'text-navy' : 'text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]'
             } text-[15px] md:text-[19px]`}
           >
             Gyan Niketan
@@ -151,7 +164,7 @@ export default function Navbar() {
           }`}
         >
           {utility.map((u) => (
-            <span key={u.name} className="hidden items-center lg:flex">
+            <span key={u.k} className="hidden items-center lg:flex">
               <a
                 href={u.href}
                 target="_blank"
@@ -159,11 +172,12 @@ export default function Navbar() {
                 className="inline-flex items-center gap-2 px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-blue"
               >
                 <u.icon size={17} strokeWidth={1.8} />
-                {u.name}
+                {t(u.k)}
               </a>
               <span aria-hidden className="mx-2 h-5 w-px bg-ink/30" />
             </span>
           ))}
+          <LangToggle className="rounded-full bg-mist px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-blue hover:text-white" />
           <a
             href={school.phoneHref}
             aria-label={`Call ${school.phone}`}
@@ -182,7 +196,7 @@ export default function Navbar() {
               <span className="h-[2px] w-full bg-current transition-all group-hover:w-2/3" />
               <span className="h-[2px] w-full bg-current" />
             </span>
-            Menu
+            {t('util.menu')}
           </button>
         </div>
       </div>
@@ -223,7 +237,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="group inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-white/80 hover:text-yellow"
                 >
-                  Close
+                  {t('util.close')}
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 transition-colors group-hover:border-yellow">
                     <X size={20} />
                   </span>
@@ -234,7 +248,7 @@ export default function Navbar() {
                 <nav aria-label="Primary" className="grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
                   {groups.map((g, gi) => (
                     <motion.div
-                      key={g.name}
+                      key={g.k}
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.25 + gi * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -242,19 +256,19 @@ export default function Navbar() {
                       <Link href={g.href} className="group mb-5 inline-flex items-center gap-3">
                         <Shape name={g.shape} className={`h-7 w-7 ${g.color}`} />
                         <span className="text-[28px] font-medium leading-none tracking-tight transition-colors group-hover:text-yellow md:text-[34px]">
-                          {g.name}
+                          {t(g.k)}
                         </span>
                       </Link>
                       <ul className="space-y-2.5 border-l border-white/15 pl-10">
                         {g.children.map((c) => (
-                          <li key={c.href + c.name}>
+                          <li key={c.href + c.k}>
                             <Link
                               href={c.href}
                               className={`text-[15px] transition-colors hover:text-yellow ${
                                 pathname === c.href ? 'text-yellow' : 'text-white/75'
                               }`}
                             >
-                              {c.name}
+                              {t(c.k)}
                             </Link>
                           </li>
                         ))}
@@ -270,18 +284,19 @@ export default function Navbar() {
                   className="space-y-8 border-t border-white/15 pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
                 >
                   <div className="flex flex-wrap gap-3">
-                    <Link href="/admissions" className="btn-primary">Apply Now</Link>
+                    <Link href="/admissions" className="btn-primary">{t('util.apply')}</Link>
+                    <LangToggle className="rounded-full border-2 border-white/40 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:border-yellow hover:text-yellow" />
                   </div>
                   <ul className="space-y-3">
                     {utility.map((u) => (
-                      <li key={u.name}>
+                      <li key={u.k}>
                         <a
                           href={u.href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-white/85 hover:text-yellow"
                         >
-                          <u.icon size={16} /> {u.name} <ArrowUpRight size={13} />
+                          <u.icon size={16} /> {t(u.k)} <ArrowUpRight size={13} />
                         </a>
                       </li>
                     ))}

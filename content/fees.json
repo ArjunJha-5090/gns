@@ -1,0 +1,27 @@
+{
+  "session": "2026–27",
+  "note": "Annual tuition fees. Hostel fees are separate — please contact the school office for details.",
+  "paymentNote": "Pay online through the parent portal or at the school office.",
+  "rows": [
+    {
+      "level": "Pre-primary",
+      "classes": "Nursery – KG",
+      "annual": 45000
+    },
+    {
+      "level": "Primary",
+      "classes": "Classes I – V",
+      "annual": 55000
+    },
+    {
+      "level": "Middle",
+      "classes": "Classes VI – VIII",
+      "annual": 65000
+    },
+    {
+      "level": "Secondary & Senior Secondary",
+      "classes": "Classes IX – XII",
+      "annual": 75000
+    }
+  ]
+}

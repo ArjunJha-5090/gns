@@ -15,7 +15,11 @@ import ScrollProgress from "@/components/fx/ScrollProgress";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import Preloader from "@/components/Preloader";
 import Providers from "@/components/Providers";
+import Chrome from "@/components/site/Chrome";
+import AnnouncementBar from "@/components/site/AnnouncementBar";
+import RegisterSW from "@/components/site/RegisterSW";
 import { siteUrl } from "@/lib/site-data";
+import { settings } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -83,13 +87,13 @@ export default function RootLayout({
               "@type": "School",
               name: "Gyan Niketan School",
               alternateName: "Gyan Niketan, Patna",
-              url: "https://gyanniketan.in/",
-              logo: "https://gyanniketan.in/logo.png",
+              url: siteUrl + "/",
+              logo: siteUrl + "/logo.png",
               description:
                 "Gyan Niketan School, Patna is a leading CBSE-affiliated senior secondary school offering holistic, value-based education from Kindergarten to Class XII.",
               foundingDate: "1986",
-              telephone: "+91-6115-235117",
-              email: "gnspatna@rediffmail.com",
+              telephone: "+91-" + settings.phone.replace(/^0/, ""),
+              email: settings.email,
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Vitthal Vihar Complex, Ranjan Path, Gola Road (Danapur Cantt.)",
@@ -103,11 +107,7 @@ export default function RootLayout({
                 latitude: 25.6198848,
                 longitude: 85.0500403,
               },
-              sameAs: [
-                "https://www.facebook.com/gyanniketanpatna/",
-                "https://www.instagram.com/apna_gyan_niketan/",
-                "https://www.youtube.com/@gyanniketanonline6940/featured",
-              ],
+              sameAs: Object.values(settings.social).filter(Boolean),
             }),
           }}
         />
@@ -116,17 +116,30 @@ export default function RootLayout({
       <body>
         <Providers>
           <a href="#main" className="skip-link">Skip to content</a>
-          <Preloader />
-          <SmoothScroll />
-          <ScrollProgress />
-          <Cursor />
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-          <SideTabs />
-          <aside aria-label="Chat assistant">
-            <ChatbotWidget />
-          </aside>
+          <RegisterSW />
+          <Chrome
+            before={
+              <>
+                <Preloader />
+                <SmoothScroll />
+                <ScrollProgress />
+                <Cursor />
+                <Navbar />
+              </>
+            }
+            after={
+              <>
+                <Footer />
+                <SideTabs />
+                <AnnouncementBar />
+                <aside aria-label="Chat assistant">
+                  <ChatbotWidget />
+                </aside>
+              </>
+            }
+          >
+            {children}
+          </Chrome>
         </Providers>
       </body>
     </html>

@@ -1,0 +1,54 @@
+{
+  "intro": "Admissions are open from Nursery to Class XII. Our admissions team will guide you through every step — from your first enquiry to your child's first day.",
+  "classesOpen": "Nursery to Class XII",
+  "steps": [
+    {
+      "title": "Online enquiry",
+      "desc": "Fill in the enquiry form on this page or visit the school office."
+    },
+    {
+      "title": "Document submission",
+      "desc": "Submit the required documents at the school office."
+    },
+    {
+      "title": "Aptitude assessment",
+      "desc": "Your child takes a simple, age-appropriate aptitude assessment."
+    },
+    {
+      "title": "Parent orientation",
+      "desc": "Meet our team and learn how we work with families."
+    },
+    {
+      "title": "Admission confirmation",
+      "desc": "Pay the fee to confirm your child's seat."
+    }
+  ],
+  "documents": [
+    "Birth certificate",
+    "Previous academic report cards",
+    "Address proof (Aadhaar card)",
+    "Passport-size photographs (4)",
+    "Transfer certificate (if applicable)",
+    "Character certificate (for higher classes)"
+  ],
+  "ageCutoff": "03-31",
+  "ageNote": "Indicative minimum ages as on 31 March of the admission year. Please confirm eligibility with the admissions office.",
+  "ageRules": [
+    {
+      "className": "Nursery",
+      "minAge": 3
+    },
+    {
+      "className": "LKG",
+      "minAge": 4
+    },
+    {
+      "className": "UKG",
+      "minAge": 5
+    },
+    {
+      "className": "Class I",
+      "minAge": 6
+    }
+  ]
+}

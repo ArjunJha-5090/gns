@@ -16,6 +16,9 @@ import Magnetic from '@/components/fx/Magnetic';
 import TiltCard from '@/components/fx/TiltCard';
 import SplitOnView from '@/components/fx/SplitOnView';
 import { events, school } from '@/lib/site-data';
+import { home, dateParts, notices, settings } from '@/lib/content';
+import NoticeBoard from '@/components/site/NoticeBoard';
+import { T } from '@/components/i18n/LangProvider';
 
 const typeStyle: Record<string, { bg: string; fg: string; shape: ShapeName }> = {
   Event: { bg: 'bg-purple', fg: 'text-white', shape: 'quarters' },
@@ -54,9 +57,13 @@ const marqueeB = [
 ];
 
 export default function Home() {
+  // Built at deploy time; every admin save triggers a rebuild, so this stays current.
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events.filter((e) => e.date >= today).slice(0, 4);
+  const newsItems = upcoming.length ? upcoming : events.slice(-4);
   return (
     <div className="bg-white">
-      <HeroSlider />
+      <HeroSlider slides={home.slides} />
 
       {/* Giant velocity marquee */}
       <section aria-label="Our motto" className="pt-16 md:pt-24">
@@ -103,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FactsCarousel />
+      <FactsCarousel facts={home.facts} />
 
       {/* Outline marquee, reverse direction */}
       <section aria-hidden className="pb-20 md:pb-28">
@@ -118,7 +125,7 @@ export default function Home() {
       <section aria-labelledby="discover-heading" className="frame">
         <div className="relative overflow-hidden bg-mist px-6 py-24 sm:px-12 md:py-32 lg:px-[8%]">
           <ScrollShape name="checker" className="absolute right-0 top-0 h-28 w-28 text-coral md:h-48 md:w-48" rotate={90} y={40} scale={[1, 1]} />
-          <p className="eyebrow mb-5">Life at Gyan Niketan</p>
+          <p className="eyebrow mb-5"><T k="home.discoverEyebrow" /></p>
           <h2 id="discover-heading" className="mb-12 text-[2.7rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl lg:text-[4.6rem]">
             <SplitOnView text="Discover & Experience" />
           </h2>
@@ -126,23 +133,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Notice board */}
+      {notices.length > 0 && (
+        <section aria-labelledby="notices-heading" className="mx-auto max-w-[1400px] px-6 pt-24 sm:px-12 md:pt-32">
+          <div className="grid gap-12 lg:grid-cols-[32%_1fr]">
+            <div>
+              <p className="eyebrow mb-5"><T k="home.noticesEyebrow" /></p>
+              <h2 id="notices-heading" className="text-[2.7rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl">
+                <T k="home.noticesTitle" />
+              </h2>
+              <Link href="/notices" className="btn-outline mt-10"><T k="home.allNotices" /></Link>
+            </div>
+            <NoticeBoard items={notices} limit={3} />
+          </div>
+        </section>
+      )}
+
       {/* News & events */}
       <section aria-labelledby="news-heading" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
         <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow mb-5">Stay up to date</p>
+            <p className="eyebrow mb-5"><T k="home.newsEyebrow" /></p>
             <h2 id="news-heading" className="text-[2.7rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl lg:text-[4.6rem]">
               <SplitOnView text="News & Events" />
             </h2>
           </div>
           <Magnetic>
-            <Link href="/news-events" className="btn-outline">All news &amp; events</Link>
+            <Link href="/news-events" className="btn-outline"><T k="home.allNews" /></Link>
           </Magnetic>
         </div>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {events.map((e, k) => {
-            const d = new Date(e.date);
+          {newsItems.map((e, k) => {
+            const d = dateParts(e.date);
             const st = typeStyle[e.type] ?? typeStyle.Event;
             return (
               <li key={e.title}>
@@ -159,9 +182,9 @@ export default function Home() {
                           className="absolute -right-6 -top-6 h-36 w-36 opacity-30 transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-x-6 group-hover:translate-y-6 group-hover:rotate-[30deg] group-hover:opacity-60"
                         />
                         <p className="leading-none [transform:translateZ(40px)]">
-                          <span className="block text-[4.4rem] font-light tracking-[-0.05em]">{String(d.getDate()).padStart(2, '0')}</span>
+                          <span className="block text-[4.4rem] font-light tracking-[-0.05em]">{d.day}</span>
                           <span className="mt-2 block text-[12px] font-semibold uppercase tracking-[0.2em]">
-                            {d.toLocaleString('en', { month: 'long' })} {d.getFullYear()}
+                            {d.month} {d.year}
                           </span>
                         </p>
                       </div>
@@ -190,18 +213,18 @@ export default function Home() {
           <ScrollShape name="ring" className="absolute -bottom-24 left-[46%] -z-10 h-52 w-52 text-coral/80" rotate={-240} y={80} />
           <ScrollShape name="triangle" className="absolute right-[14%] top-[58%] -z-10 hidden h-16 w-16 text-green md:block" rotate={360} y={200} />
           <div className="max-w-3xl">
-            <p className="eyebrow mb-6">Admissions 2026–27</p>
+            <p className="eyebrow mb-6">Admissions {settings.admissions.session}</p>
             <h2 id="cta-heading" className="text-[2.9rem] font-semibold leading-[1.02] tracking-[-0.035em] text-navy sm:text-6xl lg:text-[5rem]">
               <SplitOnView text="Begin Your Child’s Journey With Us" />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-xl text-[17px] leading-[1.8] text-navy/80">
-                Speak to our admissions team, visit the campus, and see why families have trusted Gyan Niketan for four decades.
+                <T k="home.ctaText" />
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Magnetic>
                   <Link href="/admissions" className="btn-primary !border-navy !bg-navy !text-white hover:!border-blue hover:!bg-blue">
-                    Apply now
+                    <T k="common.apply" />
                   </Link>
                 </Magnetic>
                 <Magnetic>
