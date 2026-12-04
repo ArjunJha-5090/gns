@@ -42,14 +42,14 @@
           "title": "Secondary",
           "subtitle": "Classes IX – X",
           "text": "CBSE board preparation, comprehensive coverage, and exam-readiness training.",
-          "image": "/books.webp"
+          "image": "/images/campus/senior-class-3.webp"
         },
         {
           "id": "senior",
           "title": "Senior Secondary",
           "subtitle": "Classes XI – XII",
           "text": "Stream-specific depth, competitive exam coaching, and career guidance.",
-          "image": "/aryan-class.webp"
+          "image": "/images/campus/senior-class.webp"
         }
       ]
     },
@@ -199,14 +199,14 @@
             "title": "माध्यमिक",
             "subtitle": "कक्षा IX – X",
             "text": "CBSE बोर्ड की तैयारी, संपूर्ण पाठ्यक्रम और परीक्षा की तैयारी।",
-            "image": "/books.webp"
+            "image": "/images/campus/senior-class-3.webp"
           },
           {
             "id": "senior",
             "title": "वरिष्ठ माध्यमिक",
             "subtitle": "कक्षा XI – XII",
             "text": "संकाय-विशेष गहराई, प्रतियोगी परीक्षा की तैयारी और करियर मार्गदर्शन।",
-            "image": "/aryan-class.webp"
+            "image": "/images/campus/senior-class.webp"
           }
         ]
       },

@@ -85,6 +85,26 @@
       ]
     },
     {
+      "id": "senior-classes",
+      "title": "Senior Classes",
+      "date": "2026-12-04",
+      "cover": "/images/campus/senior-class.webp",
+      "images": [
+        {
+          "src": "/images/campus/senior-class.webp",
+          "caption": "A senior class lesson"
+        },
+        {
+          "src": "/images/campus/senior-class-2.webp",
+          "caption": "Discussion in class"
+        },
+        {
+          "src": "/images/campus/senior-class-3.webp",
+          "caption": "Senior students with their teacher"
+        }
+      ]
+    },
+    {
       "id": "stem-lab",
       "title": "Robotics, AI & STEM Lab",
       "date": "2026-12-04",

@@ -154,7 +154,7 @@
         "grades": "Class IX – X",
         "text": "CBSE board preparation, comprehensive coverage and exam-readiness training.",
         "textHi": "CBSE बोर्ड की तैयारी, संपूर्ण पाठ्यक्रम और परीक्षा की तैयारी।",
-        "image": "/books.webp",
+        "image": "/images/campus/senior-class-3.webp",
         "link": "/academics#secondary",
         "color": "coral"
       },
@@ -164,7 +164,7 @@
         "grades": "Class XI – XII",
         "text": "Science, Commerce, Humanities and Vocational streams, competitive exam coaching and career guidance.",
         "textHi": "विज्ञान, वाणिज्य, मानविकी और व्यावसायिक संकाय, प्रतियोगी परीक्षा की तैयारी और करियर मार्गदर्शन।",
-        "image": "/aryan-class.webp",
+        "image": "/images/campus/senior-class.webp",
         "link": "/academics#senior",
         "color": "purple"
       }
