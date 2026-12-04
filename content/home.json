@@ -22,8 +22,8 @@
       "line2Hi": "1986 से"
     },
     {
-      "image": "/3.webp",
-      "alt": "A smart classroom at Gyan Niketan School",
+      "image": "/images/campus/stem-3d-printer.webp",
+      "alt": "Students in the robotics and STEM lab at Gyan Niketan School",
       "line1": "Global Minds,",
       "line2": "Indian Hearts",
       "line1Hi": "वैश्विक सोच,",
@@ -124,7 +124,7 @@
         "grades": "Nursery – UKG",
         "text": "Play-based learning, language development, motor skills and social interaction.",
         "textHi": "खेल-आधारित शिक्षा, भाषा विकास, गतिक कौशल और सामाजिक मेलजोल।",
-        "image": "/art.webp",
+        "image": "/images/campus/ukg-class-2.webp",
         "link": "/academics#preschool",
         "color": "yellow"
       },
@@ -144,7 +144,7 @@
         "grades": "Class VI – VIII",
         "text": "Subject specialisation, STEM lab work, critical thinking and leadership activities.",
         "textHi": "विषय विशेषज्ञता, STEM प्रयोगशाला कार्य, तार्किक सोच और नेतृत्व गतिविधियाँ।",
-        "image": "/3.webp",
+        "image": "/images/campus/stem-ai-lab.webp",
         "link": "/academics#middle",
         "color": "green"
       },

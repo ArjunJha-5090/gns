@@ -57,6 +57,30 @@
       ]
     },
     {
+      "id": "stem-lab",
+      "title": "Robotics, AI & STEM Lab",
+      "date": "2026-12-04",
+      "cover": "/images/campus/stem-3d-printer.webp",
+      "images": [
+        {
+          "src": "/images/campus/stem-3d-printer.webp",
+          "caption": "Watching the 3D printer at work"
+        },
+        {
+          "src": "/images/campus/stem-ai-lab.webp",
+          "caption": "Coding and AI in the STEM lab"
+        },
+        {
+          "src": "/images/campus/stem-smart-panel.webp",
+          "caption": "Lessons on the interactive panel"
+        },
+        {
+          "src": "/images/campus/stem-3d-printing-class.webp",
+          "caption": "Learning how 3D printing works"
+        }
+      ]
+    },
+    {
       "id": "classrooms",
       "title": "Classrooms & Labs",
       "date": "2026-01-01",
