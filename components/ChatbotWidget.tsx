@@ -16,8 +16,8 @@ const copy = {
     hello: 'Namaste! 🙏 I’m **Gyanis**, the Gyan Niketan School assistant. Ask me anything about admissions, fees, classes, timings, transport or school life — in English or Hindi.',
     placeholder: 'Ask me anything…',
     suggestions: ['Which class can my child join?', 'What are the fees?', 'Book a campus visit', 'School bus routes', 'School timings', 'Upcoming holidays'],
-    online: 'Answers from the school’s website',
-    offline: 'Quick answers',
+    online: 'AI answers',
+    offline: 'Instant answers',
     listen: 'Listen',
     stopListen: 'Stop reading',
     speak: 'Speak your question',
@@ -34,8 +34,8 @@ const copy = {
     hello: 'नमस्ते! 🙏 मैं **ज्ञानिस** हूँ, ज्ञान निकेतन स्कूल का सहायक। प्रवेश, फीस, कक्षाएँ, समय, बस या स्कूल जीवन के बारे में कुछ भी पूछें — हिंदी या अंग्रेज़ी में।',
     placeholder: 'कुछ भी पूछें…',
     suggestions: ['मेरा बच्चा किस कक्षा में प्रवेश ले सकता है?', 'फीस कितनी है?', 'स्कूल देखने आना है', 'स्कूल बस के रूट', 'स्कूल का समय', 'आने वाली छुट्टियाँ'],
-    online: 'स्कूल की वेबसाइट से जवाब',
-    offline: 'त्वरित जवाब',
+    online: 'AI जवाब',
+    offline: 'तुरंत जवाब',
     listen: 'सुनें',
     stopListen: 'पढ़ना बंद करें',
     speak: 'बोलकर पूछें',
@@ -129,6 +129,7 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<'ai' | 'offline'>(aiEnabled ? 'ai' : 'offline');
+  // 'offline' = answers come straight from the website (free mode), not from an AI service.
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [listening, setListening] = useState(false);
   const [canTalk, setCanTalk] = useState({ mic: false, voice: false });
@@ -197,14 +198,6 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
     const answerOffline = (prefix = '') =>
       setMsgs([...history, { role: 'assistant', content: prefix + offlineReply(q, lang, contact), offline: true }]);
 
-    if (mode === 'offline') {
-      setTimeout(() => {
-        answerOffline();
-        setBusy(false);
-      }, 350);
-      return;
-    }
-
     const ctrl = new AbortController();
     abort.current = ctrl;
     try {
@@ -220,10 +213,10 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
         return;
       }
       if (!res.ok || !res.body) {
-        if (res.status === 503 || res.status === 404 || res.status === 405) setMode('offline');
         answerOffline();
         return;
       }
+      setMode(res.headers.get('x-gyanis-mode') === 'local' ? 'offline' : 'ai');
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let acc = '';

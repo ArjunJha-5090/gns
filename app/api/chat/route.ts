@@ -1,11 +1,12 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { settings } from '@/lib/content';
 import { buildKnowledge } from '@/lib/ai/knowledge';
+import { localAnswer } from '@/lib/ai/local';
 
 /**
- * Gyanis AI — answers visitors' questions from the school's own website content.
- * Needs ANTHROPIC_API_KEY in the Vercel project's environment variables.
- * Conversations are not stored anywhere by the school.
+ * Gyanis — answers visitors' questions from the school's own website content.
+ * With ANTHROPIC_API_KEY set in Vercel it uses Claude; without one (free) it answers
+ * directly from the content (lib/ai/local.ts). Conversations are not stored anywhere.
  */
 
 export const runtime = 'nodejs';
@@ -59,13 +60,16 @@ function validate(body: unknown): { messages: Turn[]; lang: 'en' | 'hi' } | null
   if (!body || typeof body !== 'object') return null;
   const { messages, lang } = body as { messages?: unknown; lang?: unknown };
   if (!Array.isArray(messages) || messages.length === 0) return null;
-  const turns = messages.slice(-MAX_TURNS) as Turn[];
+  const turns: Turn[] = [];
   let total = 0;
-  for (const [i, m] of turns.entries()) {
+  for (const m of messages.slice(-MAX_TURNS) as Turn[]) {
     if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string') return null;
     if (!m.content.trim() || m.content.length > (m.role === 'user' ? MAX_CHARS_PER_MESSAGE : 6000)) return null;
-    if (i > 0 && turns[i - 1].role === m.role) return null;
     total += m.content.length;
+    // Merge back-to-back messages from the same side (e.g. after a reply that failed to load).
+    const prev = turns[turns.length - 1];
+    if (prev && prev.role === m.role) prev.content += `\n\n${m.content}`;
+    else turns.push({ role: m.role, content: m.content });
   }
   if (total > MAX_TOTAL_CHARS * 2) return null;
   // The conversation must start and end with the visitor.
@@ -77,9 +81,19 @@ function validate(body: unknown): { messages: Turn[]; lang: 'en' | 'hi' } | null
 const json = (status: number, error: string) =>
   new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
-export async function POST(req: Request) {
-  if (settings.ai?.enabled === false || !process.env.ANTHROPIC_API_KEY) return json(503, 'unavailable');
+function aiStatus(): 'ready' | 'no_key' | 'switched_off' {
+  if (settings.ai?.enabled === false) return 'switched_off';
+  return process.env.ANTHROPIC_API_KEY?.trim() ? 'ready' : 'no_key';
+}
 
+const textHeaders = (mode: 'ai' | 'local') => ({
+  'content-type': 'text/plain; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'x-gyanis-mode': mode,
+});
+
+export async function POST(req: Request) {
   // Only this website may use the assistant.
   const origin = req.headers.get('origin');
   const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
@@ -95,6 +109,9 @@ export async function POST(req: Request) {
     parsed = null;
   }
   if (!parsed) return json(400, 'bad_request');
+
+  const question = parsed.messages[parsed.messages.length - 1].content;
+  if (aiStatus() !== 'ready') return new Response(localAnswer(question, parsed.lang), { headers: textHeaders('local') });
 
   const today = new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const client = new Anthropic();
@@ -134,7 +151,8 @@ export async function POST(req: Request) {
         else if (err instanceof Anthropic.AuthenticationError) console.error('Gyanis: ANTHROPIC_API_KEY is not valid');
         else if (err instanceof Anthropic.APIError) console.error(`Gyanis: AI service error ${err.status}`, err.message);
         else console.error('Gyanis: stream failed', err);
-        controller.enqueue(enc.encode(`${sent ? '\n\n' : ''}[[error]]`));
+        // Nothing sent yet (no credit, bad key, service down): answer from the website instead.
+        controller.enqueue(enc.encode(sent ? '\n\n[[error]]' : localAnswer(question, parsed.lang)));
       } finally {
         controller.close();
       }
@@ -144,11 +162,18 @@ export async function POST(req: Request) {
     },
   });
 
-  return new Response(body, {
-    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
-  });
+  return new Response(body, { headers: textHeaders('ai') });
 }
 
+/** Open /api/chat/ in a browser to see whether AI answers are switched on. */
 export function GET() {
-  return json(405, 'method_not_allowed');
+  const status = aiStatus();
+  const explain = {
+    ready: 'AI answers are on (Claude).',
+    no_key: 'Free mode: answers come straight from the website. Add ANTHROPIC_API_KEY in Vercel to switch on AI answers.',
+    switched_off: 'AI answers are switched off in Admin → Settings → Gyanis AI. Answers come straight from the website.',
+  }[status];
+  return new Response(JSON.stringify({ status, model: status === 'ready' ? MODEL : null, explain }, null, 2), {
+    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+  });
 }

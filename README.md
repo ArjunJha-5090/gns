@@ -79,7 +79,9 @@ To turn it on:
 1. Create an API key at <https://console.anthropic.com> → **API keys** (add a little credit under **Billing**; set a monthly spend limit there too).
 2. In Vercel, open the project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY` with the key, for **Production** (and Preview if you like), and redeploy.
 
-Without a key, or with **Use AI answers** switched off in Settings, the chat still works with quick answers that link to the right pages. The server limits each visitor to 30 questions per 10 minutes and only answers requests from this website. Optional: set `GYANIS_MODEL` to use a different Claude model.
+**Free mode (no key).** Without a key, or with **Use AI answers** switched off in Settings, Gyanis still answers instantly and for free, straight from the website's content: fees for a given class, which class a child can join from the date of birth or age, upcoming holidays and exams, timings, bus routes, documents, notices, contact details and anything in the FAQ list, in English or Hindi. Nothing is sent to an outside service in this mode. If the AI service fails (for example, no credit left), Gyanis falls back to free mode automatically.
+
+To check which mode the live site is in, open `/api/chat/` in a browser: it shows `"status": "ready"` (AI on), `"no_key"` or `"switched_off"`. The server limits each visitor to 30 questions per 10 minutes and only answers requests from this website. Optional: set `GYANIS_MODEL` to use a different Claude model.
 
 ### Visitor statistics
 
