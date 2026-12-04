@@ -14,6 +14,14 @@
   },
   "slides": [
     {
+      "image": "/images/campus/main-building.webp",
+      "alt": "The main building of Gyan Niketan School, Patna",
+      "line1": "Nursery to Class XII,",
+      "line2": "Since 1986",
+      "line1Hi": "नर्सरी से कक्षा XII,",
+      "line2Hi": "1986 से"
+    },
+    {
       "image": "/3.webp",
       "alt": "A smart classroom at Gyan Niketan School",
       "line1": "Global Minds,",
@@ -36,14 +44,6 @@
       "line2": "More Than Knowledge",
       "line1Hi": "ज्ञान से बढ़कर",
       "line2Hi": "है विवेक"
-    },
-    {
-      "image": "/aryan-class.webp",
-      "alt": "Students engaged in a classroom session",
-      "line1": "Nursery to Class XII,",
-      "line2": "Since 1986",
-      "line1Hi": "नर्सरी से कक्षा XII,",
-      "line2Hi": "1986 से"
     }
   ],
   "intro": {

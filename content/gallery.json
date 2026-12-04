@@ -1,6 +1,34 @@
 {
   "albums": [
     {
+      "id": "our-campus",
+      "title": "Our Campus",
+      "date": "2026-12-04",
+      "cover": "/images/campus/main-building.webp",
+      "images": [
+        {
+          "src": "/images/campus/main-building.webp",
+          "caption": "The main building"
+        },
+        {
+          "src": "/images/campus/courtyard.webp",
+          "caption": "The courtyard and shrine"
+        },
+        {
+          "src": "/images/campus/entrance-walk.webp",
+          "caption": "The tree-lined walk inside the campus"
+        },
+        {
+          "src": "/images/campus/school-bus.webp",
+          "caption": "A school bus at the main gate"
+        },
+        {
+          "src": "/images/campus/school-bus-side.webp",
+          "caption": "Gyan Niketan school bus"
+        }
+      ]
+    },
+    {
       "id": "classrooms",
       "title": "Classrooms & Labs",
       "date": "2026-01-01",
