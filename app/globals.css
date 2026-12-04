@@ -2092,3 +2092,16 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes hero-rise { from { opacity: 0.01; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 .hero-rise { animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
+
+/* Flashing CBSE Mandatory Disclosure link (header + footer). Slow pulse, under 3 flashes a second. */
+@keyframes cbse-flash {
+  0%, 100% { background-color: var(--color-yellow); color: var(--color-navy); box-shadow: 0 0 0 0 rgba(255, 197, 72, 0.7); }
+  50% { background-color: var(--color-coral); color: #ffffff; box-shadow: 0 0 0 8px rgba(255, 61, 55, 0); }
+}
+@keyframes cbse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.cbse-flash { animation: cbse-flash 1.4s ease-in-out infinite; }
+.cbse-flash .cbse-dot { animation: cbse-dot 0.7s steps(2, jump-none) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cbse-flash { animation: none; background-color: var(--color-yellow); color: var(--color-navy); }
+  .cbse-flash .cbse-dot { animation: none; }
+}

@@ -69,7 +69,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className={`fixed inset-x-0 top-0 ${open ? 'z-[130]' : 'z-50'}`}>
       <div
         className={`flex items-stretch justify-between transition-all duration-500 ${
           scrolled ? 'bg-white shadow-[0_10px_40px_-18px_rgba(0,39,99,0.45)]' : 'bg-transparent md:px-[15px] md:pt-[15px]'
@@ -108,6 +108,14 @@ export default function Navbar() {
             scrolled ? '' : 'md:h-[92px] md:self-start'
           }`}
         >
+          <Link
+            href="/mandatory-disclosure"
+            className="cbse-flash mr-1 hidden items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] md:inline-flex"
+          >
+            <span aria-hidden className="cbse-dot h-2 w-2 rounded-full bg-current" />
+            <span className="xl:hidden">{t('nav.cbseDisclosureShort')}</span>
+            <span className="hidden xl:inline">{t('nav.cbseDisclosure')}</span>
+          </Link>
           {utility.map((u) => (
             <span key={u.k} className="hidden items-center lg:flex">
               <a
@@ -188,6 +196,16 @@ export default function Navbar() {
                   </span>
                 </button>
               </div>
+
+              <Link
+                href="/mandatory-disclosure"
+                onClick={() => setOpen(false)}
+                className="cbse-flash mt-2 inline-flex items-center gap-2.5 self-start rounded-full px-5 py-3 text-[13px] font-bold uppercase tracking-[0.12em]"
+              >
+                <span aria-hidden className="cbse-dot h-2 w-2 rounded-full bg-current" />
+                {t('nav.cbseDisclosure')}
+                <ArrowUpRight size={16} strokeWidth={2.2} />
+              </Link>
 
               <div className="grid flex-1 gap-12 pt-6 lg:grid-cols-[1fr_320px] lg:gap-20 lg:pt-12">
                 <nav aria-label="Primary" className="grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">

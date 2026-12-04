@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUp, Home, Smartphone, Map, Mail, MapPin, PenSquare, UserRound } from 'lucide-react';
+import { ArrowRight, ArrowUp, Home, Smartphone, Map, Mail, MapPin, PenSquare, UserRound } from 'lucide-react';
 import Shape from '@/components/Shape';
 import NewsletterForm from '@/components/NewsletterForm';
 import { school } from '@/lib/site-data';
@@ -14,7 +14,6 @@ const useful: { k: Key; href: string }[] = [
   { k: 'nav.calendar', href: '/calendar' },
   { k: 'nav.fees', href: '/fees' },
   { k: 'nav.visit', href: '/visit' },
-  { k: 'nav.disclosure', href: '/mandatory-disclosure' },
   { k: 'nav.careers', href: '/careers' },
 ];
 
@@ -66,7 +65,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1.05fr_0.85fr_1.3fr] lg:gap-10">
+          <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.85fr_1fr_1.25fr] lg:gap-10">
             <div>
               <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.contact" /></h2>
               <ul className="space-y-5 text-[15px] text-white/90">
@@ -116,6 +115,19 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div>
+              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="nav.cbseDisclosure" /></h2>
+              <p className="mb-5 text-[14px] leading-relaxed text-white/75"><T k="footer.cbseNote" /></p>
+              <Link
+                href="/mandatory-disclosure"
+                className="cbse-flash inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-[13px] font-bold uppercase tracking-[0.12em]"
+              >
+                <span aria-hidden className="cbse-dot h-2 w-2 rounded-full bg-current" />
+                <T k="footer.cbseView" />
+                <ArrowRight size={16} strokeWidth={2.2} />
+              </Link>
             </div>
 
             <div>
