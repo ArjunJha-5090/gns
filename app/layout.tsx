@@ -28,11 +28,11 @@ import { settings } from "@/lib/content";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions 2026-27",
+    default: `Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions ${settings.admissions.session}`,
     template: "%s",
   },
   description:
-    "Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary. Holistic learning, smart classrooms, and future-ready skills. Admissions open 2026-27.",
+    `Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary. Holistic learning, smart classrooms, and future-ready skills. Admissions open ${settings.admissions.session}.`,
   keywords: "Gyan Niketan School, Patna, CBSE School, Best School in Patna, Admissions, Education",
   authors: [{ name: "Gyan Niketan School, Patna" }],
   openGraph: {
@@ -40,16 +40,16 @@ export const metadata: Metadata = {
     siteName: "Gyan Niketan School, Patna",
     locale: "en_IN",
     url: "/",
-    title: "Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions 2026-27",
+    title: `Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions ${settings.admissions.session}`,
     description:
-      "Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary. Holistic learning, smart classrooms, and future-ready skills. Admissions open 2026-27.",
+      `Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary. Holistic learning, smart classrooms, and future-ready skills. Admissions open ${settings.admissions.session}.`,
     images: [{ url: "/logo.png", width: 512, height: 512, alt: "Gyan Niketan School Logo" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions 2026-27",
+    title: `Gyan Niketan School, Patna | Best CBSE School in Patna | Admissions ${settings.admissions.session}`,
     description:
-      "Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary.",
+      `Gyan Niketan School Patna offers world-class education from Kindergarten to Senior Secondary.`,
     images: ["/logo.png"],
   },
   robots: {

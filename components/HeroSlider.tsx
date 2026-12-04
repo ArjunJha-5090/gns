@@ -25,7 +25,7 @@ export type Slide = { image: string; alt: string; line1: string; line2: string; 
 const tiles = [
   { href: '/gallery', label: ['Explore', 'Our Campus'], bg: 'bg-blue', shape: 'chevrons' as const, shapeColor: 'text-yellow' },
   { href: '/news-events', label: ['Latest News', '& Events'], bg: 'bg-purple', shape: 'quarters' as const, shapeColor: 'text-pink' },
-  { href: '/admissions', label: ['Admissions', '2026–27 Open'], bg: 'bg-green', shape: 'leaf' as const, shapeColor: 'text-yellow' },
+  { href: '/admissions', label: ['Admissions', 'Open'], bg: 'bg-green', shape: 'leaf' as const, shapeColor: 'text-yellow' },
 ];
 
 const floaters: { name: ShapeName; color: string; cls: string; depth: number; spin: number }[] = [
@@ -53,7 +53,7 @@ function Floater({ f, mx, my, scroll }: { f: (typeof floaters)[number]; mx: Moti
   );
 }
 
-export default function HeroSlider({ slides: input }: { slides: Slide[] }) {
+export default function HeroSlider({ slides: input, session }: { slides: Slide[]; session?: string }) {
   const pick = usePick();
   const slides: Slide[] = input.length ? input : [{ image: '/3.webp', alt: '', line1: 'Global Minds,', line2: 'Indian Hearts' }];
   const [index, setIndex] = useState(0);
@@ -251,7 +251,7 @@ export default function HeroSlider({ slides: input }: { slides: Slide[] }) {
                   <span className="text-[13px] font-normal leading-[1.25] sm:text-lg lg:text-[26px]">
                     {t.label[0]}
                     <br />
-                    {t.label[1]}
+                    {t.href === '/admissions' && session ? `${session} ${t.label[1]}` : t.label[1]}
                   </span>
                   <ArrowRight className="hidden shrink-0 transition-transform duration-300 group-hover:translate-x-1.5 sm:block" size={30} strokeWidth={1.5} />
                 </span>

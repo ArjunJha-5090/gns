@@ -54,7 +54,7 @@ export default function AdmissionsPage() {
       <section className="mx-auto grid max-w-[1400px] gap-px bg-navy/10 px-0 sm:grid-cols-3 sm:px-12">
         {[
           { label: 'Classes open', value: admissions.classesOpen, icon: CheckCircle2 },
-          { label: 'Last date', value: s.deadline ? formatDate(s.deadline) : 'Rolling', icon: CalendarClock },
+          { label: 'Last date', value: s.deadline ? formatDate(s.deadline) : 'To be announced', icon: CalendarClock },
           { label: 'Admissions office', value: school.phone, icon: Phone, href: school.phoneHref },
         ].map((f) => (
           <div key={f.label} className="flex items-center gap-5 bg-white px-6 py-8">

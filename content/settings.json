@@ -33,14 +33,14 @@
   ],
   "announcement": {
     "enabled": true,
-    "text": "Admissions for 2026–27 are open — Nursery to Class XII.",
+    "text": "Admissions for 2027–28 are open — Nursery to Class XII.",
     "link": "/admissions",
     "linkLabel": "Apply now"
   },
   "admissions": {
     "open": true,
-    "session": "2026–27",
-    "deadline": "2026-04-30",
+    "session": "2027–28",
+    "deadline": "",
     "applyUrl": "https://app.schoolcanvas.com/Admission/gnss.patna"
   },
   "forms": {

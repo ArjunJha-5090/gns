@@ -58,7 +58,7 @@ export default function Home() {
   const stories = allStories().slice(0, 3);
   return (
     <div className="bg-white">
-      <HeroSlider slides={home.slides} />
+      <HeroSlider slides={home.slides} session={settings.admissions.open ? settings.admissions.session : undefined} />
 
       {/* Giant velocity marquee */}
       <section aria-label="Our motto" className="pt-16 md:pt-24">
