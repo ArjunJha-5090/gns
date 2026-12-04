@@ -29,6 +29,34 @@
       ]
     },
     {
+      "id": "early-years",
+      "title": "Early Years: UKG",
+      "date": "2026-12-04",
+      "cover": "/images/campus/ukg-class.webp",
+      "images": [
+        {
+          "src": "/images/campus/ukg-class.webp",
+          "caption": "Our UKG classroom"
+        },
+        {
+          "src": "/images/campus/ukg-teacher.webp",
+          "caption": "A colourful, cheerful room for our youngest learners"
+        },
+        {
+          "src": "/images/campus/ukg-class-2.webp",
+          "caption": "Every child gets attention"
+        },
+        {
+          "src": "/images/campus/ukg-class-3.webp",
+          "caption": "\"Hands of Future\" — the class display"
+        },
+        {
+          "src": "/images/campus/ukg-children.webp",
+          "caption": "Ready to learn"
+        }
+      ]
+    },
+    {
       "id": "classrooms",
       "title": "Classrooms & Labs",
       "date": "2026-01-01",
