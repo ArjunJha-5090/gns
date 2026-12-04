@@ -29,6 +29,34 @@
       ]
     },
     {
+      "id": "morning-assembly",
+      "title": "Morning Assembly",
+      "date": "2026-12-04",
+      "cover": "/images/campus/assembly-wide.webp",
+      "images": [
+        {
+          "src": "/images/campus/assembly-wide.webp",
+          "caption": "The whole school at morning assembly"
+        },
+        {
+          "src": "/images/campus/assembly-1.webp",
+          "caption": "Morning prayer"
+        },
+        {
+          "src": "/images/campus/assembly-2.webp",
+          "caption": "Starting the day together"
+        },
+        {
+          "src": "/images/campus/assembly-3.webp",
+          "caption": "Students and teachers at prayer"
+        },
+        {
+          "src": "/images/campus/assembly-prayer.webp",
+          "caption": "A quiet moment of prayer"
+        }
+      ]
+    },
+    {
       "id": "early-years",
       "title": "Early Years: UKG",
       "date": "2026-12-04",
