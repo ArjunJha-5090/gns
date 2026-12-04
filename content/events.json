@@ -26,5 +26,13 @@
     "title": "New Academic Session Begins",
     "desc": "Welcoming students for the 2026-27 academic year with an orientation program.",
     "type": "Notice"
+  },
+  {
+    "id": "foundation-day-2026",
+    "date": "2026-02-13",
+    "title": "41st Foundation Day Celebration",
+    "desc": "Gyan Niketan celebrated its 41st Foundation Day with the lighting of the lamp, cultural performances by our students and awards from the Gyan Niketan Alumni Association (GNAA) for outstanding students. The celebration was dedicated to Padma Shree Acharya Kishore Kunal.",
+    "type": "Event",
+    "image": "/images/campus/foundation-day-lamp.webp"
   }
 ]

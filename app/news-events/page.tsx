@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Shape, { type ShapeName } from '@/components/Shape';
 import PageHero from '@/components/site/PageHero';
 import AddToCalendar from '@/components/site/AddToCalendar';
@@ -31,9 +32,16 @@ export default function NewsEventsPage() {
     return (
       <Reveal delay={(i % 3) * 0.08} y={50} className="h-full">
         <article className="group flex h-full flex-col border border-navy/10 bg-white">
-          <div className={`relative flex h-44 items-end overflow-hidden p-6 ${st.bg} ${st.fg}`}>
-            <Shape name={st.shape} className="absolute -right-6 -top-6 h-36 w-36 opacity-30 transition-transform duration-700 group-hover:rotate-[30deg] group-hover:opacity-60" />
-            <p className="leading-none">
+          <div className={`relative flex items-end overflow-hidden p-6 ${e.image ? 'h-56 text-white' : `h-44 ${st.bg} ${st.fg}`}`}>
+            {e.image ? (
+              <>
+                <Image src={e.image} alt={e.title} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent" />
+              </>
+            ) : (
+              <Shape name={st.shape} className="absolute -right-6 -top-6 h-36 w-36 opacity-30 transition-transform duration-700 group-hover:rotate-[30deg] group-hover:opacity-60" />
+            )}
+            <p className="relative leading-none">
               <span className="block text-[4rem] font-light tracking-[-0.05em]">{d.day}</span>
               <span className="mt-2 block text-[12px] font-semibold uppercase tracking-[0.2em]">{d.month} {d.year}</span>
             </p>

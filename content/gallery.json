@@ -1,6 +1,26 @@
 {
   "albums": [
     {
+      "id": "foundation-day-2026",
+      "title": "41st Foundation Day",
+      "date": "2026-02-13",
+      "cover": "/images/campus/foundation-day-dance.webp",
+      "images": [
+        {
+          "src": "/images/campus/foundation-day-dance.webp",
+          "caption": "A dance performance at the 41st Foundation Day celebration"
+        },
+        {
+          "src": "/images/campus/foundation-day-lamp.webp",
+          "caption": "Lighting the lamp to open the celebration"
+        },
+        {
+          "src": "/images/campus/foundation-day-awards.webp",
+          "caption": "Students honoured with GNAA awards"
+        }
+      ]
+    },
+    {
       "id": "our-campus",
       "title": "Our Campus",
       "date": "2026-12-04",
