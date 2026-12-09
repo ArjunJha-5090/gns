@@ -1,5 +1,6 @@
 /** Minimal GitHub REST client used by the admin panel (runs in the browser). */
-export type Repo = { owner: string; repo: string; branch: string; token: string };
+/** `proxy: true` = signed in with the admin password; requests go through /api/admin/gh with the server's token. */
+export type Repo = { owner: string; repo: string; branch: string; token: string; proxy?: boolean };
 
 const API = 'https://api.github.com';
 
@@ -10,11 +11,13 @@ export class GitHubError extends Error {
 }
 
 async function gh<T>(cfg: Repo, path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}${path}`, {
+  const url = cfg.proxy ? `/api/admin/gh/?p=${encodeURIComponent(path)}` : `${API}${path}`;
+  const res = await fetch(url, {
     ...init,
+    ...(cfg.proxy ? { credentials: 'same-origin' as const } : {}),
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${cfg.token}`,
+      ...(cfg.proxy ? {} : { Authorization: `Bearer ${cfg.token}` }),
       'X-GitHub-Api-Version': '2022-11-28',
       ...(init.body ? { 'Content-Type': 'application/json' } : {}),
       ...init.headers,
@@ -63,16 +66,26 @@ export function writeJson(cfg: Repo, path: string, data: unknown, message: strin
   return writeFile(cfg, path, toBase64(new TextEncoder().encode(text)), message, sha);
 }
 
+const IMAGE = /\.(webp|png|jpe?g|gif|svg|avif)$/i;
+
+/** Every image under public/ (newest uploads first), for the image picker. */
 export async function listImages(cfg: Repo) {
-  const dirs = ['public', 'public/uploads', 'public/images'];
-  const out: string[] = [];
-  for (const d of dirs) {
-    try {
-      const items = await gh<{ name: string; path: string; type: string }[]>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(d)}?ref=${encodeURIComponent(cfg.branch)}`);
-      for (const it of items) if (it.type === 'file' && /\.(webp|png|jpe?g|gif|svg)$/i.test(it.name)) out.push('/' + it.path.replace(/^public\//, ''));
-    } catch {}
+  try {
+    const t = await gh<{ tree: { path: string; type: string }[]; truncated: boolean }>(cfg, `/repos/${cfg.owner}/${cfg.repo}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`);
+    const all = t.tree.filter((it) => it.type === 'blob' && it.path.startsWith('public/') && IMAGE.test(it.path)).map((it) => '/' + it.path.slice('public/'.length));
+    const rank = (p: string) => (p.startsWith('/uploads/') ? 0 : p.startsWith('/images/') ? 1 : 2);
+    return all.sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? b.localeCompare(a) : a.localeCompare(b)));
+  } catch {
+    // Fallback: a few known folders.
+    const out: string[] = [];
+    for (const d of ['public/uploads', 'public/images', 'public/images/campus', 'public']) {
+      try {
+        const items = await gh<{ name: string; path: string; type: string }[]>(cfg, `/repos/${cfg.owner}/${cfg.repo}/contents/${enc(d)}?ref=${encodeURIComponent(cfg.branch)}`);
+        for (const it of items) if (it.type === 'file' && IMAGE.test(it.name)) out.push('/' + it.path.replace(/^public\//, ''));
+      } catch {}
+    }
+    return out;
   }
-  return out;
 }
 
 /** Combined commit status (Vercel reports deployments here). Null if not readable. */

@@ -24,30 +24,97 @@ type Deploy = { sha: string; url: string; section: string; at: number; state: 'p
 
 /* ---------------------------------------------------------------- login */
 
+type ServerLogin = { enabled: boolean; signedIn: boolean; owner: string; repo: string };
+
+async function serverLogin(): Promise<ServerLogin | null> {
+  try {
+    const r = await fetch('/api/admin/session/', { cache: 'no-store' });
+    return r.ok ? ((await r.json()) as ServerLogin) : null;
+  } catch {
+    return null;
+  }
+}
+
 function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void }) {
+  const [server, setServer] = useState<ServerLogin | null | undefined>(undefined);
+  const [password, setPassword] = useState('');
   const [repo, setRepo] = useState(DEFAULT_REPO);
   const [branch, setBranch] = useState('');
   const [token, setToken] = useState('');
+  const [useToken, setUseToken] = useState(false);
   const [remember, setRemember] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
+  useEffect(() => {
+    serverLogin().then(setServer);
+  }, []);
+
+  const passwordMode = !!server?.enabled && !useToken;
+
+  async function finish(cfg: Repo) {
+    const info = await checkAccess(cfg);
+    if (!info.canPush) {
+      throw new Error(
+        cfg.proxy
+          ? 'The website’s GitHub token can read the repository but cannot save changes. In Vercel, replace GITHUB_TOKEN with a token that has “Contents: Read and write” on this repository.'
+          : 'This token can read the repository but cannot save changes. Give it “Contents: Read and write” access.',
+      );
+    }
+    onLogin({ ...cfg, branch: cfg.branch || info.defaultBranch }, remember);
+  }
+
+  async function submitPassword() {
+    const r = await fetch('/api/admin/session/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password, remember }),
+    });
+    const j = (await r.json().catch(() => ({}))) as { error?: string; owner?: string; repo?: string };
+    if (!r.ok) throw new Error(j.error || 'Could not sign in.');
+    try {
+      await finish({ owner: j.owner!, repo: j.repo!, branch: '', token: '', proxy: true });
+    } catch (e) {
+      await fetch('/api/admin/session/', { method: 'DELETE' }).catch(() => {});
+      if (e instanceof GitHubError && (e.status === 401 || e.status === 404 || e.status === 403)) {
+        throw new Error('Your password is right, but the website’s GitHub token (GITHUB_TOKEN in Vercel) was not accepted by GitHub or cannot see this repository. Ask whoever manages the website to replace it.');
+      }
+      throw e;
+    }
+  }
+
+  async function submitToken() {
+    const [owner, name] = repo.trim().replace(/^https:\/\/github\.com\//, '').split('/');
+    if (!owner || !name) throw new Error('Enter the repository as owner/name.');
+    try {
+      await finish({ owner, repo: name, branch: branch.trim(), token: token.trim() });
+    } catch (e) {
+      if (e instanceof GitHubError && e.status === 401) throw new Error('That token was not accepted. Check it and try again.');
+      if (e instanceof GitHubError && e.status === 404) throw new Error('Repository not found, or the token has no access to it.');
+      if (e instanceof GitHubError && e.status === 403) throw new Error('GitHub refused this token for this repository. A fine-grained token must be created with the repository owner as “Resource owner”; otherwise use a classic token with the “repo” box ticked.');
+      throw e;
+    }
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const [owner, name] = repo.trim().replace(/^https:\/\/github\.com\//, '').split('/');
-    if (!owner || !name) return setErr('Enter the repository as owner/name.');
     setBusy(true);
     setErr('');
     try {
-      const cfg: Repo = { owner, repo: name, branch: branch.trim(), token: token.trim() };
-      const info = await checkAccess(cfg);
-      if (!info.canPush) throw new Error('This token can read the repository but cannot save changes. Give it “Contents: Read and write” access.');
-      onLogin({ ...cfg, branch: cfg.branch || info.defaultBranch }, remember);
+      await (passwordMode ? submitPassword() : submitToken());
     } catch (e) {
-      setErr(e instanceof GitHubError && e.status === 401 ? 'That token was not accepted. Check it and try again.' : e instanceof GitHubError && e.status === 404 ? 'Repository not found, or the token has no access to it.' : (e as Error).message);
+      setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
+  }
+
+  if (server === undefined) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-navy via-[#003a85] to-blue">
+        <Loader2 className="animate-spin text-white" />
+      </div>
+    );
   }
 
   return (
@@ -58,27 +125,41 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
         <h1 className="mt-5 text-2xl font-semibold text-slate-900">Website admin</h1>
         <p className="mt-1 text-[14px] text-slate-500">Sign in to edit notices, events, admissions, gallery and more.</p>
         <div className="mt-7 space-y-4">
-          <div>
-            <label htmlFor="tok" className="mb-1.5 block text-[13px] font-semibold text-slate-700">GitHub access token</label>
-            <input id="tok" type="password" required autoComplete="off" className={inputCls} value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" />
-            <p className="mt-1.5 text-[12px] text-slate-500">
-              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue hover:underline">Create a fine-grained token</a>{' '}
-              for this repository with <b>Contents: Read and write</b>.
-            </p>
-          </div>
-          <details className="rounded-lg bg-slate-50 p-3 text-[13px]">
-            <summary className="cursor-pointer font-semibold text-slate-600">Repository settings</summary>
-            <div className="mt-3 space-y-3">
-              <div>
-                <label htmlFor="repo" className="mb-1 block text-[12px] font-semibold text-slate-600">Repository (owner/name)</label>
-                <input id="repo" className={inputCls} value={repo} onChange={(e) => setRepo(e.target.value)} />
-              </div>
-              <div>
-                <label htmlFor="br" className="mb-1 block text-[12px] font-semibold text-slate-600">Branch (empty = the live/default branch)</label>
-                <input id="br" className={inputCls} value={branch} onChange={(e) => setBranch(e.target.value)} placeholder="main" />
-              </div>
+          {passwordMode ? (
+            <div>
+              <label htmlFor="pw" className="mb-1.5 block text-[13px] font-semibold text-slate-700">Admin password</label>
+              <input id="pw" type="password" required autoFocus autoComplete="current-password" className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
-          </details>
+          ) : (
+            <>
+              <div>
+                <label htmlFor="tok" className="mb-1.5 block text-[13px] font-semibold text-slate-700">GitHub access token</label>
+                <input id="tok" type="password" required autoComplete="off" className={inputCls} value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_… or ghp_…" />
+                <p className="mt-1.5 text-[12px] text-slate-500">
+                  <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue hover:underline">Create a fine-grained token</a>{' '}
+                  for this repository with <b>Contents: Read and write</b>.
+                </p>
+                {!server?.enabled && (
+                  <p className="mt-2 rounded-lg bg-amber-50 p-2.5 text-[12px] text-amber-800">
+                    Tip: set <b>ADMIN_PASSWORD</b> and <b>GITHUB_TOKEN</b> in Vercel to let staff sign in with a password instead (see README).
+                  </p>
+                )}
+              </div>
+              <details className="rounded-lg bg-slate-50 p-3 text-[13px]">
+                <summary className="cursor-pointer font-semibold text-slate-600">Repository settings</summary>
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <label htmlFor="repo" className="mb-1 block text-[12px] font-semibold text-slate-600">Repository (owner/name)</label>
+                    <input id="repo" className={inputCls} value={repo} onChange={(e) => setRepo(e.target.value)} />
+                  </div>
+                  <div>
+                    <label htmlFor="br" className="mb-1 block text-[12px] font-semibold text-slate-600">Branch (empty = the live/default branch)</label>
+                    <input id="br" className={inputCls} value={branch} onChange={(e) => setBranch(e.target.value)} placeholder="main" />
+                  </div>
+                </div>
+              </details>
+            </>
+          )}
           <label className="flex items-center gap-2 text-[14px] text-slate-600">
             <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Keep me signed in on this device
           </label>
@@ -86,8 +167,17 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
           <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy py-3 font-semibold text-white hover:bg-blue disabled:opacity-60">
             {busy ? <Loader2 size={18} className="animate-spin" /> : <KeyRound size={18} />} {busy ? 'Checking…' : 'Sign in'}
           </button>
+          {server?.enabled && (
+            <button type="button" onClick={() => { setUseToken(!useToken); setErr(''); }} className="w-full text-center text-[13px] font-semibold text-blue hover:underline">
+              {useToken ? 'Sign in with the admin password' : 'Sign in with a GitHub token instead'}
+            </button>
+          )}
         </div>
-        <p className="mt-6 text-[12px] leading-relaxed text-slate-400">The token stays in this browser and is sent only to GitHub. Changes go live about a minute after you publish.</p>
+        <p className="mt-6 text-[12px] leading-relaxed text-slate-400">
+          {passwordMode
+            ? 'Changes are saved to the website’s GitHub repository and go live about a minute after you publish.'
+            : 'The token stays in this browser and is sent only to GitHub. Changes go live about a minute after you publish.'}
+        </p>
       </form>
     </div>
   );
@@ -202,6 +292,8 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
       setMsg(
         e instanceof GitHubError && e.status === 409
           ? 'Someone else changed this page since you opened it. Click “Discard” to load the latest version, then make your change again.'
+          : e instanceof GitHubError && e.status === 403 && cfg.proxy
+            ? `Could not publish: ${e.message} If this keeps happening, the website’s GITHUB_TOKEN in Vercel needs “Contents: Read and write”.`
           : e instanceof GitHubError && e.status === 403
             ? 'Could not publish: your GitHub token can read the website but not save changes. On GitHub, edit the token and set Repository permissions → Contents to “Read and write”, with this repository selected. If the token was made on a different GitHub account than the repository owner’s, use a classic token with the “repo” box ticked instead (see README → Give someone access).'
             : `Could not publish: ${(e as Error).message}`,
@@ -679,17 +771,31 @@ export default function AdminApp() {
     try {
       saved = sessionStorage.getItem(STORE) || localStorage.getItem(STORE);
     } catch {}
-    const t = setTimeout(() => {
+    let cancelled = false;
+    (async () => {
+      let restored: Repo | null = null;
       if (saved) {
         try {
-          setCfg(JSON.parse(saved));
+          restored = JSON.parse(saved) as Repo;
         } catch {}
       }
+      // A password session lives in an HttpOnly cookie: keep the saved settings only if it is still valid.
+      if (restored?.proxy && !(await serverLogin())?.signedIn) {
+        restored = null;
+        try {
+          sessionStorage.removeItem(STORE);
+          localStorage.removeItem(STORE);
+        } catch {}
+      }
+      if (cancelled) return;
+      setCfg(restored);
       const hash = window.location.hash.slice(1);
       if (validView(hash)) setView(hash);
       setReady(true);
-    }, 0);
-    return () => clearTimeout(t);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -790,6 +896,7 @@ export default function AdminApp() {
       sessionStorage.removeItem(STORE);
       localStorage.removeItem(STORE);
     } catch {}
+    if (cfg?.proxy) fetch('/api/admin/session/', { method: 'DELETE' }).catch(() => {});
     setCfg(null);
   };
 

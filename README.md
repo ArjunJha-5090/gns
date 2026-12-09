@@ -1,6 +1,6 @@
 # Gyan Niketan School, Patna — website
 
-Next.js site. Every page is pre-rendered to static HTML at build time; the only server code is `/api/chat`, which runs the Gyanis AI assistant. There is no database: content lives in `content/` and is edited through `/admin`.
+Next.js site. Every page is pre-rendered to static HTML at build time; the only server code is `/api/chat` (the Gyanis AI assistant) and `/api/admin/*` (password sign-in for the admin panel). There is no database: content lives in `content/` and is edited through `/admin`.
 
 ## Run locally
 
@@ -40,7 +40,21 @@ What can be edited: notice board, news & events, academic calendar, admissions (
 
 The dashboard's **Website health** card lists what is still missing (real photos, form key, Google review link, fees for the calculator and so on) and links straight to each fix.
 
-### Give someone access
+### Sign in with a password (recommended)
+
+Staff can sign in with one shared password; nobody needs a GitHub account or token. Set these once in **Vercel → Project → Settings → Environment Variables** (Production), then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `ADMIN_PASSWORD` | The password staff type at `/admin`. Use a long one (four or more random words). |
+| `GITHUB_TOKEN` | A token from the **repository owner's** GitHub account: a fine-grained token at <https://github.com/settings/personal-access-tokens/new>, *Only select repositories* → this repository, *Repository permissions* → **Contents: Read and write** and **Commit statuses: Read-only**. |
+| `ADMIN_SESSION_SECRET` | Optional. Any long random text; changing it signs everyone out. |
+
+The token stays on the server: the panel saves through `/api/admin/gh`, which only allows this repository's content files, the preview branch and deploy statuses. Wrong passwords are slowed down and locked out for 15 minutes after 10 tries. To remove someone's access, change `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` and redeploy. If the panel says the website's token was not accepted, the `GITHUB_TOKEN` has expired or lacks access; create a new one and replace it.
+
+### Sign in with a GitHub token (alternative)
+
+Without those variables, or via **Sign in with a GitHub token instead**, each person uses their own token:
 
 1. They need a GitHub account with write access to this repository (**Settings → Collaborators** on GitHub).
 2. They create a token:

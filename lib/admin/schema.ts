@@ -79,6 +79,7 @@ export const sections: Section[] = [
         { type: 'date', key: 'date', label: 'Date', required: true },
         { type: 'select', key: 'type', label: 'Type', options: ['Event', 'Academic', 'Sports', 'Notice'] },
         ta('desc', 'Short description'),
+        { type: 'image', key: 'image', label: 'Photo (optional)', help: 'Shown on the event card' },
       ],
     },
   },
