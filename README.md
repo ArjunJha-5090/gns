@@ -52,6 +52,22 @@ Staff can sign in with one shared password; nobody needs a GitHub account or tok
 
 The token stays on the server: the panel saves through `/api/admin/gh`, which only allows this repository's content files, the preview branch and deploy statuses. Wrong passwords are slowed down and locked out for 15 minutes after 10 tries. To remove someone's access, change `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` and redeploy. If the panel says the website's token was not accepted, the `GITHUB_TOKEN` has expired or lacks access; create a new one and replace it.
 
+### Save content in Neon and photos in Vercel Blob (no GitHub for editing)
+
+With a database connected, the panel saves content to **Neon** (Postgres) and uploads to **Vercel Blob** instead of GitHub, keeps every earlier version (**Versions** button in each editor) and rebuilds the site after each save. Setup, all in Vercel:
+
+1. **Storage → Create → Neon**, connect it to this project (Production and Preview). Vercel adds `DATABASE_URL`.
+2. **Storage → Create → Blob**, connect it to this project. Vercel adds `BLOB_READ_WRITE_TOKEN`.
+3. **Settings → Git → Deploy Hooks**: create a hook for the production branch (`main`), copy its URL and add it as the environment variable `VERCEL_DEPLOY_HOOK_URL`.
+4. Add `ADMIN_PASSWORD` (see above). `GITHUB_TOKEN` is not needed in this mode.
+5. Redeploy.
+
+How it works: before every build, `scripts/pull-content.mjs` copies the saved content from the database into `content/`, then the site is built as usual. A file that was never edited in the panel comes from the repository. If the database can't be reached the build stops, and Vercel keeps the previous version live. Notes:
+
+- Once a file has been saved in the panel, the database copy wins. A developer changing that file in Git should also save the change through the panel, or the database copy will override it.
+- Preview before publishing is not available in this mode. Use **Versions** to undo a change.
+- The panel shows a change as live once the rebuilt site reports the new content version (`/content-version.json`).
+
 ### Sign in with a GitHub token (alternative)
 
 Without those variables, or via **Sign in with a GitHub token instead**, each person uses their own token:

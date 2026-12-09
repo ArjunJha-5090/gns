@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { checkPassword, COOKIE, makeSession, passwordLoginEnabled, REPO, validSession } from '@/lib/admin/server';
+import { checkPassword, COOKIE, makeSession, passwordLoginEnabled, REPO, storeKind, validSession } from '@/lib/admin/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,15 @@ function ip(req: Request) {
 export async function GET() {
   const store = await cookies();
   return Response.json(
-    { enabled: passwordLoginEnabled(), signedIn: validSession(store.get(COOKIE)?.value), owner: REPO.owner, repo: REPO.repo },
+    {
+      enabled: passwordLoginEnabled(),
+      signedIn: validSession(store.get(COOKIE)?.value),
+      owner: REPO.owner,
+      repo: REPO.repo,
+      store: storeKind(),
+      blob: !!process.env.BLOB_READ_WRITE_TOKEN,
+      rebuild: !!process.env.VERCEL_DEPLOY_HOOK_URL,
+    },
     { headers: { 'Cache-Control': 'no-store' } },
   );
 }
@@ -50,7 +58,7 @@ export async function POST(req: Request) {
     path: '/api/admin',
     ...(remember ? { maxAge } : {}),
   });
-  return Response.json({ ok: true, owner: REPO.owner, repo: REPO.repo });
+  return Response.json({ ok: true, owner: REPO.owner, repo: REPO.repo, store: storeKind() });
 }
 
 /** Sign out. */

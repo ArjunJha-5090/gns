@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, Bell, Braces, CalendarDays, CheckCircle2, ExternalLink, GraduationCap, HelpCircle, Home, Image as ImageIcon,
   FilePlus2, FileText, KeyRound, LayoutDashboard, Loader2, LogOut, Map, Menu, Megaphone, Newspaper, RotateCcw, Save, Settings, Sun, Trophy, Users, Wallet, Bus, X,
-  Eye, Languages, PenSquare, Cake, Star, CalendarCheck2, ListTree, HeartPulse, Circle,
+  Eye, Languages, PenSquare, Cake, Star, CalendarCheck2, ListTree, HeartPulse, Circle, History,
 } from 'lucide-react';
 import { newPage, newStory, pageFields, reservedSlugs, sections, storyFields, validate, type Field, type Section } from '@/lib/admin/schema';
-import { checkAccess, commitDeploy, commitState, compressImage, deleteFile, GitHubError, listDir, listImages, PREVIEW_BRANCH, readJson, resetPreviewBranch, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
+import { checkAccess, commitDeploy, commitState, compressImage, deleteFile, fileHistory, fileVersion, GitHubError, listDir, listImages, PREVIEW_BRANCH, readJson, resetPreviewBranch, slugify, toBase64, writeFile, writeJson, type Repo } from '@/lib/admin/github';
+import { upload as blobUpload } from '@vercel/blob/client';
 import { FieldsEditor, ListEditor, MediaContext, inputCls, type Media } from './Fields';
 
 type Obj = Record<string, unknown>;
@@ -24,7 +25,7 @@ type Deploy = { sha: string; url: string; section: string; at: number; state: 'p
 
 /* ---------------------------------------------------------------- login */
 
-type ServerLogin = { enabled: boolean; signedIn: boolean; owner: string; repo: string };
+type ServerLogin = { enabled: boolean; signedIn: boolean; owner: string; repo: string; store?: 'db' | 'github'; blob?: boolean; rebuild?: boolean };
 
 async function serverLogin(): Promise<ServerLogin | null> {
   try {
@@ -61,7 +62,8 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
           : 'This token can read the repository but cannot save changes. Give it “Contents: Read and write” access.',
       );
     }
-    onLogin({ ...cfg, branch: cfg.branch || info.defaultBranch }, remember);
+    const extra = 'rebuild' in info ? { rebuild: info.rebuild, blob: info.blob } : {};
+    onLogin({ ...cfg, ...extra, branch: cfg.branch || info.defaultBranch }, remember);
   }
 
   async function submitPassword() {
@@ -70,12 +72,17 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password, remember }),
     });
-    const j = (await r.json().catch(() => ({}))) as { error?: string; owner?: string; repo?: string };
+    const j = (await r.json().catch(() => ({}))) as { error?: string; owner?: string; repo?: string; store?: string };
     if (!r.ok) throw new Error(j.error || 'Could not sign in.');
     try {
-      await finish({ owner: j.owner!, repo: j.repo!, branch: '', token: '', proxy: true });
+      await finish(
+        j.store === 'db'
+          ? { owner: j.owner!, repo: j.repo!, branch: '', token: '', store: 'db' }
+          : { owner: j.owner!, repo: j.repo!, branch: '', token: '', proxy: true },
+      );
     } catch (e) {
       await fetch('/api/admin/session/', { method: 'DELETE' }).catch(() => {});
+      if (j.store === 'db' && e instanceof GitHubError) throw new Error(`Your password is right, but the content database could not be reached: ${e.message}`);
       if (e instanceof GitHubError && (e.status === 401 || e.status === 404 || e.status === 403)) {
         throw new Error('Your password is right, but the website’s GitHub token (GITHUB_TOKEN in Vercel) was not accepted by GitHub or cannot see this repository. Ask whoever manages the website to replace it.');
       }
@@ -167,7 +174,7 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
           <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy py-3 font-semibold text-white hover:bg-blue disabled:opacity-60">
             {busy ? <Loader2 size={18} className="animate-spin" /> : <KeyRound size={18} />} {busy ? 'Checking…' : 'Sign in'}
           </button>
-          {server?.enabled && (
+          {server?.enabled && server.store !== 'db' && (
             <button type="button" onClick={() => { setUseToken(!useToken); setErr(''); }} className="w-full text-center text-[13px] font-semibold text-blue hover:underline">
               {useToken ? 'Sign in with the admin password' : 'Sign in with a GitHub token instead'}
             </button>
@@ -175,7 +182,7 @@ function Login({ onLogin }: { onLogin: (cfg: Repo, remember: boolean) => void })
         </div>
         <p className="mt-6 text-[12px] leading-relaxed text-slate-400">
           {passwordMode
-            ? 'Changes are saved to the website’s GitHub repository and go live about a minute after you publish.'
+            ? 'Changes go live about a minute after you publish.'
             : 'The token stays in this browser and is sent only to GitHub. Changes go live about a minute after you publish.'}
         </p>
       </form>
@@ -193,6 +200,28 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
   const [msg, setMsg] = useState('');
   const [raw, setRaw] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ state: 'building' | 'ready' | 'failed'; url: string } | null>(null);
+  const [versions, setVersions] = useState<{ id: string; at: string; deleted: boolean }[] | null>(null);
+
+  async function toggleVersions() {
+    if (versions) return setVersions(null);
+    try {
+      setVersions(await fileHistory(section.file));
+    } catch (e) {
+      setMsg(`Could not load earlier versions: ${(e as Error).message}`);
+    }
+  }
+
+  async function restore(id: string) {
+    try {
+      const v = await fileVersion(section.file, id);
+      setRaw(null);
+      setData(v);
+      setVersions(null);
+      setMsg('');
+    } catch (e) {
+      setMsg(`Could not load that version: ${(e as Error).message}`);
+    }
+  }
 
   const [nonce, setNonce] = useState(0);
   const load = useCallback(() => {
@@ -335,6 +364,16 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
           <a href={section.preview} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold text-slate-700 hover:bg-white">
             <ExternalLink size={14} /> View page
           </a>
+          {cfg.store === 'db' && (
+            <button
+              type="button"
+              onClick={toggleVersions}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-semibold ${versions ? 'border-navy bg-navy text-white' : 'border-slate-300 text-slate-700 hover:bg-white'}`}
+              title="See and restore earlier versions"
+            >
+              <History size={14} /> Versions
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setRaw(raw === null ? JSON.stringify(data, null, 2) : null)}
@@ -345,6 +384,33 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
           </button>
         </div>
       </header>
+
+      {versions && (
+        <div className="mb-6 rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-[14px] font-semibold text-slate-800">Earlier versions</p>
+          <p className="mt-0.5 text-[13px] text-slate-500">Load one into the editor, check it, then press Publish to put it back on the website.</p>
+          {versions.length === 0 ? (
+            <p className="mt-3 text-[13px] text-slate-500">No saved versions yet. The first one is kept when you publish.</p>
+          ) : (
+            <ul className="mt-3 max-h-72 divide-y divide-slate-100 overflow-auto">
+              {versions.map((v, i) => (
+                <li key={v.id} className="flex items-center gap-3 py-2 text-[14px]">
+                  <span className="flex-1 text-slate-700">
+                    {new Date(v.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                    {i === 0 && <span className="ml-2 rounded bg-green/10 px-1.5 py-0.5 text-[11px] font-semibold text-green">current</span>}
+                    {v.deleted && <span className="ml-2 text-[12px] text-slate-400">(deleted)</span>}
+                  </span>
+                  {i > 0 && !v.deleted && (
+                    <button type="button" onClick={() => restore(v.id)} className="rounded-md border border-slate-300 px-3 py-1 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+                      Load
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {state === 'loading' && (
         <div className="flex items-center gap-3 rounded-xl bg-white p-8 text-slate-500">
@@ -414,6 +480,7 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
             >
               <RotateCcw size={15} /> Discard
             </button>
+            {cfg.store !== 'db' && (
             <button
               type="button"
               onClick={previewChanges}
@@ -423,6 +490,7 @@ function Editor({ cfg, section, onPublished, setDirty }: { cfg: Repo; section: S
             >
               <Eye size={15} /> Preview
             </button>
+            )}
             <button type="button" onClick={publish} disabled={state === 'saving'} className="inline-flex items-center gap-2 rounded-lg bg-[#008a59] px-5 py-2.5 text-[14px] font-semibold text-white hover:brightness-95 disabled:opacity-60">
               {state === 'saving' ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} {state === 'saving' ? 'Publishing…' : 'Publish'}
             </button>
@@ -620,6 +688,16 @@ function Dashboard({ go, deploys, cfg }: { go: (id: string) => void; deploys: De
         ))}
       </div>
 
+      {cfg.store === 'db' && (!cfg.rebuild || !cfg.blob) && (
+        <div role="status" className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-4 text-[14px] text-amber-900">
+          <p className="flex items-center gap-2 font-semibold"><AlertTriangle size={16} /> Setup not finished</p>
+          <ul className="mt-2 list-disc space-y-1 pl-6">
+            {!cfg.rebuild && <li>Changes are saved, but they appear on the website only after the next deployment. Add a Vercel deploy hook as <b>VERCEL_DEPLOY_HOOK_URL</b> (see README).</li>}
+            {!cfg.blob && <li>Photo and file uploads need Vercel Blob. Connect a Blob store to this project in Vercel → Storage.</li>}
+          </ul>
+        </div>
+      )}
+
       <SiteHealth cfg={cfg} go={go} />
 
       {deploys.length > 0 && (
@@ -745,11 +823,21 @@ function DeployList({ deploys }: { deploys: Deploy[] }) {
             </span>
           </span>
           <span className="text-[12px] text-slate-400">{new Date(d.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-          <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-[12px] font-semibold text-blue hover:underline">Commit</a>
+          {d.url && <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-[12px] font-semibold text-blue hover:underline">Commit</a>}
         </li>
       ))}
     </ul>
   );
+}
+
+/** Uploads a photo or file to Vercel Blob (database mode) and returns its public URL. */
+async function toBlob(pathname: string, body: Blob) {
+  try {
+    const r = await blobUpload(pathname, body, { access: 'public', handleUploadUrl: '/api/admin/upload/', contentType: body.type || undefined });
+    return r.url;
+  } catch (e) {
+    throw new Error((e as Error).message.replace(/^Vercel Blob:\s*/, '') || 'Upload failed.');
+  }
 }
 
 /* ----------------------------------------------------------------- app */
@@ -780,7 +868,7 @@ export default function AdminApp() {
         } catch {}
       }
       // A password session lives in an HttpOnly cookie: keep the saved settings only if it is still valid.
-      if (restored?.proxy && !(await serverLogin())?.signedIn) {
+      if ((restored?.proxy || restored?.store === 'db') && !(await serverLogin())?.signedIn) {
         restored = null;
         try {
           sessionStorage.removeItem(STORE);
@@ -856,6 +944,12 @@ export default function AdminApp() {
         if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');
         const { bytes, previewUrl } = await compressImage(file);
         const stamp = new Date().toISOString().slice(0, 10);
+        if (cfg.store === 'db') {
+          const url = await toBlob(`uploads/${stamp}-${slugify(file.name)}.webp`, new Blob([bytes as BlobPart], { type: 'image/webp' }));
+          setPreviews((p) => ({ ...p, [url]: previewUrl }));
+          setImages((im) => [url, ...im]);
+          return url;
+        }
         const path = `public/uploads/${stamp}-${slugify(file.name)}-${Math.random().toString(36).slice(2, 6)}.webp`;
         await writeFile(cfg, path, toBase64(bytes), `Upload image ${file.name} via admin panel`);
         const url = '/' + path.replace(/^public\//, '');
@@ -867,6 +961,7 @@ export default function AdminApp() {
         if (!cfg) throw new Error('Not signed in');
         if (file.size > 15 * 1024 * 1024) throw new Error('Files must be under 15 MB.');
         const ext = (file.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'bin').toLowerCase();
+        if (cfg.store === 'db') return toBlob(`uploads/${new Date().toISOString().slice(0, 10)}-${slugify(file.name)}.${ext}`, file);
         const path = `public/uploads/${new Date().toISOString().slice(0, 10)}-${slugify(file.name)}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
         await writeFile(cfg, path, toBase64(new Uint8Array(await file.arrayBuffer())), `Upload ${file.name} via admin panel`);
         return '/' + path.replace(/^public\//, '');
@@ -896,7 +991,7 @@ export default function AdminApp() {
       sessionStorage.removeItem(STORE);
       localStorage.removeItem(STORE);
     } catch {}
-    if (cfg?.proxy) fetch('/api/admin/session/', { method: 'DELETE' }).catch(() => {});
+    if (cfg?.proxy || cfg?.store === 'db') fetch('/api/admin/session/', { method: 'DELETE' }).catch(() => {});
     setCfg(null);
   };
 

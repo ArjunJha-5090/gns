@@ -1,4 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { cookies } from 'next/headers';
+import { dbEnabled } from './db';
 
 /**
  * Password sign-in for /admin. Staff type one shared password; the server holds the GitHub
@@ -6,6 +8,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
  * Set in Vercel → Project → Settings → Environment Variables:
  *   ADMIN_PASSWORD        the password staff type at /admin
  *   GITHUB_TOKEN          a GitHub token with Contents: Read and write on this repository
+ *                         (not needed when DATABASE_URL is set: then content is saved in Neon)
  *   ADMIN_SESSION_SECRET  optional; any long random text (changing it signs everyone out)
  *   ADMIN_REPO            optional; owner/name, defaults to ArjunJha-5090/gns
  */
@@ -15,7 +18,15 @@ const [OWNER, NAME] = (process.env.ADMIN_REPO?.trim() || process.env.NEXT_PUBLIC
 export const REPO = { owner: OWNER, repo: NAME };
 
 export function passwordLoginEnabled() {
-  return !!(process.env.ADMIN_PASSWORD && process.env.GITHUB_TOKEN);
+  return !!(process.env.ADMIN_PASSWORD && (process.env.GITHUB_TOKEN || dbEnabled()));
+}
+
+/** Where password sign-in saves: Neon when DATABASE_URL is set, otherwise GitHub. */
+export const storeKind = () => (dbEnabled() ? 'db' : 'github');
+
+export async function signedIn() {
+  const store = await cookies();
+  return validSession(store.get(COOKIE)?.value);
 }
 
 function secret() {
