@@ -267,7 +267,7 @@
     {
       "title": "Library",
       "titleHi": "पुस्तकालय",
-      "sub": "10,000+ books · Digital resources",
+      "sub": "2,600+ books · Digital resources",
       "text": "More than ten thousand books, digital resources and quiet study zones that foster a lifelong love of reading, research and independent enquiry.",
       "textHi": "दस हज़ार से अधिक पुस्तकें, डिजिटल संसाधन और शांत अध्ययन क्षेत्र जो पढ़ने और खोज की आजीवन रुचि जगाते हैं।",
       "image": "/3.webp",
@@ -312,7 +312,7 @@
       "labelHi": "योग्य शिक्षक"
     },
     {
-      "value": 10000,
+      "value": 2600,
       "suffix": "+",
       "label": "Books in our library",
       "plain": false,
