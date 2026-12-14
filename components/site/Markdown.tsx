@@ -23,10 +23,10 @@ function inline(text: string, key: string): ReactNode[] {
       const [, label, href] = tok.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)!;
       const safe = /^(https?:|mailto:|tel:|\/|#)/.test(href) ? href : '#';
       out.push(
-        safe.startsWith('/') && !safe.startsWith('//') ? (
+        safe.startsWith('/') && !safe.startsWith('//') && !/\.(pdf|docx?|xlsx?|pptx?)$/i.test(safe) ? (
           <Link key={k} href={safe} className="font-semibold text-blue underline-offset-4 hover:underline">{label}</Link>
         ) : (
-          <a key={k} href={safe} {...(safe.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="font-semibold text-blue underline-offset-4 hover:underline">{label}</a>
+          <a key={k} href={safe} {...(safe.startsWith('http') || /\.(pdf|docx?|xlsx?|pptx?)$/i.test(safe) ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="font-semibold text-blue underline-offset-4 hover:underline">{label}</a>
         ),
       );
     }

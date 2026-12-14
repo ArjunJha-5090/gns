@@ -12,23 +12,23 @@
   "blocks": [
     {
       "type": "table",
-      "heading": "General information",
+      "heading": "A. General information",
       "rows": [
         {
           "label": "Name of the school",
-          "value": "Gyan Niketan School"
+          "value": "Gyan Niketan (Senior Secondary School)"
         },
         {
           "label": "Affiliation no.",
-          "value": "330018"
+          "value": "330010"
         },
         {
           "label": "School code",
-          "value": "65016"
+          "value": "65009"
         },
         {
-          "label": "Complete address",
-          "value": "Vitthal Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna – 801503"
+          "label": "Complete address with pin code",
+          "value": "Vitthal Vihar Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna, Bihar – 801503"
         },
         {
           "label": "Principal name & qualification",
@@ -40,20 +40,189 @@
         },
         {
           "label": "Contact details",
-          "value": "06115 – 235117, 235525"
+          "value": "06115-235117, 06115-235525"
         }
       ],
       "note": ""
     },
     {
-      "type": "text",
-      "eyebrow": "",
-      "heading": "Documents & certificates",
-      "body": "Copies of Affiliation/Upgradation Letter, Trust Deed, NOC, Recognition Certificate, Building Safety Certificate, Fire Safety Certificate, and Water/Health Certificates are maintained in the school office and are available for inspection.",
-      "image": "",
-      "imageSide": "right",
-      "buttons": [],
-      "tone": "mist"
+      "type": "table",
+      "heading": "B. Documents and information",
+      "rows": [
+        {
+          "label": "Affiliation / upgradation letter and recent extension of affiliation",
+          "value": "Extension of general affiliation up to Senior Secondary level, valid 01.04.2024 – 31.03.2029. [View document (PDF)](/docs/cbse/cbse-affiliation-extension-2024-2029.pdf)"
+        },
+        {
+          "label": "Societies / Trust / Company registration and renewal certificate",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "No Objection Certificate (NOC) issued by the State Government",
+          "value": "Issued by the Human Resource Development Department, Government of Bihar. [View document (PDF)](/docs/cbse/noc-government-of-bihar.pdf)"
+        },
+        {
+          "label": "Recognition certificate under the RTE Act, 2009",
+          "value": "Issued by the District Education Officer, Patna, valid 12.09.2026 – 12.09.2029. [View document (PDF)](/docs/cbse/rte-recognition-certificate-2026-2029.pdf)"
+        },
+        {
+          "label": "Land certificate",
+          "value": "Issued by the Circle Officer, Danapur. [View document (PDF)](/docs/cbse/land-certificate.pdf)"
+        },
+        {
+          "label": "Building safety certificate (as per the National Building Code)",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "Fire safety certificate issued by the competent authority",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "DEO certificate submitted by the school for affiliation / upgradation / extension of affiliation, or self-certification by the school",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "Water, health and sanitation certificates",
+          "value": "Water test report, State Level Water Testing Laboratory, PHED, Patna (issued 01.10.2026). [View document (PDF)](/docs/cbse/water-test-report-2026.pdf)"
+        }
+      ],
+      "note": "The school is responsible for the genuineness of the documents uploaded on this page."
+    },
+    {
+      "type": "table",
+      "heading": "C. Result and academics",
+      "rows": [
+        {
+          "label": "Fee structure of the school",
+          "value": "[See the fee structure](/fees)"
+        },
+        {
+          "label": "Annual academic calendar",
+          "value": "Session 2026–27. [View document (PDF)](/docs/cbse/academic-calendar-2026-27.pdf)"
+        },
+        {
+          "label": "List of School Management Committee (SMC)",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "List of Parent Teacher Association (PTA) members",
+          "value": "Session 2026–27. [View document (PDF)](/docs/cbse/pta-members-2026-27.pdf)"
+        },
+        {
+          "label": "Last three years' result of the board examination",
+          "value": "[See our results](/results)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "type": "table",
+      "heading": "D. Staff (teaching)",
+      "rows": [
+        {
+          "label": "Principal",
+          "value": "Mr Shailendra Mohan Jha"
+        },
+        {
+          "label": "Total no. of teachers",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "PGT / TGT / PRT",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "Teachers–section ratio",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "Details of special educator",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "Details of counsellor and wellness teacher",
+          "value": "To be uploaded"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "type": "table",
+      "heading": "E. School infrastructure",
+      "rows": [
+        {
+          "label": "Total campus area of the school (in square metres)",
+          "value": "26,314.12 sq m (as per the land certificate)"
+        },
+        {
+          "label": "No. and size of the classrooms",
+          "value": "110 classrooms (as per the RTE recognition certificate)"
+        },
+        {
+          "label": "No. and size of laboratories including computer labs",
+          "value": "Science, computer and mathematics laboratories (as per the RTE recognition certificate)"
+        },
+        {
+          "label": "Internet facility",
+          "value": "To be uploaded"
+        },
+        {
+          "label": "No. of girls' toilets",
+          "value": "40 (as per the RTE recognition certificate)"
+        },
+        {
+          "label": "No. of boys' toilets",
+          "value": "55 (as per the RTE recognition certificate)"
+        },
+        {
+          "label": "Link of YouTube video of the inspection of school covering the infrastructure",
+          "value": "To be uploaded"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "type": "table",
+      "heading": "Managing trust: M. V. V. Nyas (Manaviya Vaibhav Vikash Nyas)",
+      "rows": [
+        {
+          "label": "Shri Jiya Lal Arya",
+          "value": "President"
+        },
+        {
+          "label": "Dr Imtiaz Ahmed",
+          "value": "Secretary"
+        },
+        {
+          "label": "Mrs Anita Kunal",
+          "value": "Treasurer"
+        },
+        {
+          "label": "Mr Mithilesh Kumar",
+          "value": "Member"
+        },
+        {
+          "label": "Shri A. K. Chaudhary",
+          "value": "Member"
+        },
+        {
+          "label": "Shri Saayan Kunal",
+          "value": "Member"
+        },
+        {
+          "label": "Prof. (Dr) Ramesh Pd",
+          "value": "Member"
+        },
+        {
+          "label": "Mr Amrendra Pratap Singh",
+          "value": "Member"
+        },
+        {
+          "label": "Mr Anmol Chandan",
+          "value": "Member"
+        }
+      ],
+      "note": ""
     }
   ]
 }
