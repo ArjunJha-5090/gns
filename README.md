@@ -27,7 +27,7 @@ To try Gyanis AI locally, put `ANTHROPIC_API_KEY=...` in a `.env.local` file (ne
 1. Push this repository to GitHub.
 2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
 3. Leave the detected settings as they are (framework **Next.js**; install, build and headers come from `vercel.json`) and click **Deploy**.
-4. Optional: under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to your live domain (for example `https://gyanniketan.in`) so the sitemap, robots.txt and social previews use it. It defaults to `https://gyanniketan.in`.
+4. Optional: under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to your live domain (for example `https://www.gyanniketan.in`) so the sitemap, robots.txt and social previews use it. It defaults to `https://www.gyanniketan.in`.
 5. Optional: add `ANTHROPIC_API_KEY` to turn on Gyanis AI answers (see below).
 
 Every push to the production branch redeploys automatically; other branches get preview URLs.
