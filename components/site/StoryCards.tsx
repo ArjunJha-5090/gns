@@ -57,7 +57,7 @@ export default function StoryCards({ stories, filters = false }: { stories: Stor
           <Card s={lead} k={0} big />
         </motion.div>
       )}
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${filters ? '' : 'm-swipe'}`}>
         <AnimatePresence initial={false}>
           {grid.map((s, k) => (
             <motion.li key={s.slug} layout initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} exit={{ opacity: 0 }} transition={{ duration: 0.6, delay: (k % 3) * 0.08 }}>

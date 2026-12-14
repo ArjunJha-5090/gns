@@ -2105,3 +2105,35 @@ html.lenis, html.lenis body { height: auto; }
   .cbse-flash { animation: none; background-color: var(--color-yellow); color: var(--color-navy); }
   .cbse-flash .cbse-dot { animation: none; }
 }
+
+/* Phones: turn a stack of cards into one swipeable row, with the next card peeking in.
+   Bleeds to the screen edges; --swipe-pad should match the section's side padding. */
+@media (max-width: 639.98px) {
+  .m-swipe {
+    --swipe-pad: 24px;
+    display: flex !important;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--swipe-pad);
+    margin-inline: calc(var(--swipe-pad) * -1);
+    padding-inline: var(--swipe-pad);
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .m-swipe::-webkit-scrollbar { display: none; }
+  .m-swipe > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    margin-top: 0 !important;
+  }
+}
+
+/* Phones: the bottom bar (MobileDock) holds Call / WhatsApp / Apply / Ask AI,
+   so the floating chat button goes and the page leaves room for the bar. */
+@media (max-width: 639.98px) {
+  #chatLauncher { display: none !important; }
+  body { padding-bottom: calc(59px + env(safe-area-inset-bottom)); }
+}
+@media print { .mobile-dock { display: none !important; } }

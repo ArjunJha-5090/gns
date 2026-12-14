@@ -11,6 +11,7 @@ import SideTabs from "@/components/SideTabs";
 import SmoothScroll from "@/components/fx/SmoothScroll";
 import ScrollProgress from "@/components/fx/ScrollProgress";
 import ChatbotWidget from "@/components/ChatbotWidget";
+import MobileDock from "@/components/MobileDock";
 import Preloader from "@/components/Preloader";
 import Providers from "@/components/Providers";
 import Chrome from "@/components/site/Chrome";
@@ -19,7 +20,7 @@ import RegisterSW from "@/components/site/RegisterSW";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import NoticeWatcher from "@/components/site/NoticeWatcher";
-import { siteUrl } from "@/lib/site-data";
+import { siteUrl, school } from "@/lib/site-data";
 import { settings } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -135,6 +136,7 @@ export default function RootLayout({
                 <Footer />
                 <SideTabs />
                 <AnnouncementBar />
+                <MobileDock phoneHref={school.phoneHref} whatsapp={settings.whatsapp} />
                 <aside aria-label="Chat assistant">
                   <ChatbotWidget aiEnabled={settings.ai?.enabled !== false} contact={{ phone: settings.phone, email: settings.email, whatsapp: settings.whatsapp }} />
                 </aside>

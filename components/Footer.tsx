@@ -41,11 +41,11 @@ export default function Footer() {
           <div className="mt-3 flex-1 rounded-tr-[100%] bg-green" />
         </div>
 
-        <div className="mx-auto max-w-[1340px] px-6 pb-16 pt-20 sm:px-12 md:pl-[19%] md:pr-12 lg:pl-[17%]">
+        <div className="mx-auto max-w-[1340px] px-6 pb-12 pt-14 sm:px-12 sm:pb-16 sm:pt-20 md:pl-[19%] md:pr-12 lg:pl-[17%]">
           <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
             <Link href="/" className="flex items-center gap-5">
-              <Image src="/logo.png" alt="" width={84} height={84} className="h-20 w-20 rounded-full bg-white p-1.5" />
-              <span className="text-[1.9rem] font-semibold leading-[1.1] md:text-[2.2rem]">
+              <Image src="/logo.png" alt="" width={84} height={84} className="h-16 w-16 rounded-full bg-white p-1.5 sm:h-20 sm:w-20" />
+              <span className="text-[1.6rem] font-semibold leading-[1.1] sm:text-[1.9rem] md:text-[2.2rem]">
                 Gyan Niketan
                 <br />
                 School, Patna
@@ -66,9 +66,9 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.85fr_1fr_1.25fr] lg:gap-10">
+          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-14 sm:gap-12 lg:grid-cols-[1.5fr_1fr_0.85fr_1fr_1.25fr] lg:gap-10 [&>div:nth-child(1)]:col-span-2 [&>div:nth-child(4)]:col-span-2 [&>div:nth-child(5)]:col-span-2 sm:[&>div]:!col-span-1">
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.contact" /></h2>
+              <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] sm:mb-7"><T k="footer.contact" /></h2>
               <ul className="space-y-5 text-[15px] text-white/90">
                 <li className="flex gap-4">
                   <Home size={19} className="mt-0.5 shrink-0 text-yellow" strokeWidth={1.6} />
@@ -97,7 +97,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.useful" /></h2>
+              <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] sm:mb-7"><T k="footer.useful" /></h2>
               <ul className="space-y-0 text-[15px] text-white/90 sm:space-y-3.5">
                 {useful.map((l) => (
                   <li key={l.k}>
@@ -108,7 +108,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.explore" /></h2>
+              <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] sm:mb-7"><T k="footer.explore" /></h2>
               <ul className="space-y-0 text-[15px] text-white/90 sm:space-y-3.5">
                 {explore.map((l) => (
                   <li key={l.k}>
@@ -119,7 +119,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="nav.cbseDisclosure" /></h2>
+              <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] sm:mb-7"><T k="nav.cbseDisclosure" /></h2>
               <p className="mb-5 text-[14px] leading-relaxed text-white/75"><T k="footer.cbseNote" /></p>
               <Link
                 href="/mandatory-disclosure"

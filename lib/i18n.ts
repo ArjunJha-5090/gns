@@ -11,6 +11,10 @@ const en = {
   'util.apply': 'Apply Now',
   'tab.visit': 'Visit',
   'tab.apply': 'Apply',
+  'dock.call': 'Call',
+  'dock.whatsapp': 'WhatsApp',
+  'dock.ask': 'Ask AI',
+  'dock.label': 'Quick contact',
 
   'nav.about': 'About Us',
   'nav.story': 'Our Story',
@@ -217,6 +221,10 @@ const hi: Record<Key, string> = {
   'util.apply': 'अभी आवेदन करें',
   'tab.visit': 'मिलें',
   'tab.apply': 'आवेदन',
+  'dock.call': 'कॉल करें',
+  'dock.whatsapp': 'व्हाट्सऐप',
+  'dock.ask': 'AI से पूछें',
+  'dock.label': 'त्वरित संपर्क',
 
   'nav.about': 'हमारे बारे में',
   'nav.story': 'हमारी कहानी',

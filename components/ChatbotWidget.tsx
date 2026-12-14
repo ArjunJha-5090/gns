@@ -125,6 +125,12 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
   const { lang } = useLang();
   const c = copy[lang];
   const [open, setOpen] = useState(false);
+  // The phone bottom bar (MobileDock) opens the chat with this event.
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener('gyanis:open', show);
+    return () => window.removeEventListener('gyanis:open', show);
+  }, []);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -297,7 +303,7 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
         role="dialog"
         aria-label="Gyanis AI"
         hidden={!open}
-        className="fixed bottom-[96px] right-3 z-[61] flex max-h-[min(640px,calc(100svh-120px))] w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_24px_70px_-20px_rgba(0,26,69,0.45)] ring-1 ring-navy/10 sm:right-7 sm:w-[400px]"
+        className="fixed bottom-[calc(72px+env(safe-area-inset-bottom))] right-3 z-[61] flex max-h-[min(640px,calc(100svh-150px))] sm:bottom-[96px] sm:max-h-[min(640px,calc(100svh-120px))] w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_24px_70px_-20px_rgba(0,26,69,0.45)] ring-1 ring-navy/10 sm:right-7 sm:w-[400px]"
       >
         <header className="flex items-center gap-3 bg-navy px-5 py-4 text-white">
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">

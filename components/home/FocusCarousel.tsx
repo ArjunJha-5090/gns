@@ -224,9 +224,9 @@ function PinnedPillars({ pillars, heading, eyebrow }: { pillars: Pillar[]; headi
 function StackedPillars({ pillars }: { pillars: Pillar[] }) {
   const pick = usePick();
   return (
-    <ol className="space-y-4 px-[15px] lg:hidden">
+    <ol className="m-swipe space-y-4 px-[15px] [--swipe-pad:15px] lg:hidden">
       {pillars.map((p, k) => (
-        <li key={p.title} className="overflow-hidden">
+        <li key={p.title} className="flex flex-col overflow-hidden">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
             <motion.div
               className={`relative aspect-[16/10] overflow-hidden ${p.bg}`}
@@ -243,7 +243,7 @@ function StackedPillars({ pillars }: { pillars: Pillar[] }) {
             </motion.div>
           </motion.div>
           <motion.div
-            className="bg-mist px-6 py-8"
+            className="flex-1 bg-mist px-6 py-8"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}

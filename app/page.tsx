@@ -190,7 +190,7 @@ export default function Home() {
           </Magnetic>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="m-swipe grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {newsItems.map((e, k) => {
             const d = dateParts(e.date);
             const st = typeStyle[e.type] ?? typeStyle.Event;
