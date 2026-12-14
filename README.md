@@ -1,3 +1,9 @@
+<p align="center"><img src=".github/banner.svg" alt="Gyan Niketan school website" width="100%"/></p>
+
+<p align="center">
+<a href="https://gns-iota.vercel.app"><img src="https://img.shields.io/badge/Live_site-ff7ab0?style=for-the-badge&logo=vercel&logoColor=140b22" alt="Live site"/></a> <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/> <img src="https://img.shields.io/badge/Claude_API-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude_API"/>
+</p>
+
 # Gyan Niketan School, Patna — website
 
 Next.js site. Every page is pre-rendered to static HTML at build time; the only server code is `/api/chat` (the Gyanis AI assistant) and `/api/admin/*` (password sign-in for the admin panel). There is no database: content lives in `content/` and is edited through `/admin`.
@@ -117,3 +123,7 @@ Forms (admissions enquiry, contact, FAQ, alumni, newsletter, visit booking, memo
 - `components/Navbar.tsx`, `components/Footer.tsx` — header, menu (data in `content/menu.json`) and footer
 - `app/globals.css` — theme colours, fonts and shared styles
 - `public/` — images
+
+---
+
+<p align="center"><sub>Built by <a href="https://github.com/ArjunJha-5090">Arjun Jha</a> · pixel banner from my <a href="https://github.com/ArjunJha-5090/ArjunJha-5090">profile</a></sub></p>
