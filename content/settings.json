@@ -1,8 +1,8 @@
 {
   "name": "Gyan Niketan School",
   "tagline": "Global Minds, Indian Hearts",
-  "phone": "06115-235117",
-  "phoneAlt": "06115-235525",
+  "phone": "92636 36362",
+  "phoneAlt": "06115-235117, 06115-235525",
   "email": "gyanniketan08@gmail.com",
   "address": "Vitthal Vihar Complex, Ranjan Path, Gola Road (Danapur Cantt.), Patna, Bihar 801503",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gyan+Niketan+School+Patna",
@@ -46,7 +46,7 @@
   "forms": {
     "web3formsKey": "15bf191d-cc6d-4914-9c65-404788e5d017"
   },
-  "whatsapp": "916115235117",
+  "whatsapp": "919263636362",
   "ai": {
     "enabled": true,
     "extraInfo": ""
