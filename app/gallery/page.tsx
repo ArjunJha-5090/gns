@@ -23,7 +23,7 @@ export default function GalleryPage() {
           ['bowtie', 'text-blue'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <GalleryAlbums gallery={gallery} />
         <p className="mt-16 text-[15px] text-ink">
           More on{' '}

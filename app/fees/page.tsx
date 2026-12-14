@@ -35,7 +35,7 @@ export default function FeesPage() {
           ['triangle', 'text-pink'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <h2 className="mb-12 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Annual fees</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {fees.rows.map((r, i) => {
@@ -61,14 +61,14 @@ export default function FeesPage() {
         </div>
       </section>
 
-      <section id="calculator" aria-labelledby="calc-heading" className="mx-auto max-w-[1400px] scroll-mt-28 px-6 pb-24 sm:px-12 md:pb-32">
+      <section id="calculator" aria-labelledby="calc-heading" className="mx-auto max-w-[1400px] scroll-mt-28 px-6 pb-16 sm:pb-24 sm:px-12 md:pb-32">
         <p className="eyebrow mb-5">Plan ahead</p>
         <h2 id="calc-heading" className="mb-12 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl"><T k="calc.title" /></h2>
         <FeeCalculator fees={fees} transport={transport} />
       </section>
 
       <section aria-labelledby="transport" className="frame">
-        <div className="relative isolate overflow-hidden bg-navy px-6 py-24 text-white sm:px-12 md:py-32 lg:px-[8%]">
+        <div className="relative isolate overflow-hidden bg-navy px-6 py-16 sm:py-24 text-white sm:px-12 md:py-32 lg:px-[8%]">
           <Shape name="chevrons" className="absolute right-[6%] top-14 -z-10 h-24 w-24 text-yellow" />
           <p className="eyebrow eyebrow--light mb-5">School transport</p>
           <h2 id="transport" className="max-w-3xl text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
@@ -113,14 +113,14 @@ export default function FeesPage() {
                 return (
                   <span
                     key={r.name}
-                    className="absolute -translate-x-1/2 -translate-y-[160%] whitespace-nowrap rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-navy md:text-[13px]"
+                    className="absolute -translate-x-1/2 -translate-y-[160%] whitespace-nowrap rounded-full bg-white px-3 py-1 text-[12px] sm:text-[11px] font-semibold text-navy md:text-[13px]"
                     style={{ left: `${((80 - Math.cos(angle) * 70) / 160) * 100}%`, top: `${((88 - Math.sin(angle) * 72) / 100) * 100}%` }}
                   >
                     {r.name}
                   </span>
                 );
               })}
-              <span className="absolute bottom-[4%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-yellow md:text-[13px]">
+              <span className="absolute bottom-[4%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-yellow md:text-[13px]">
                 Gyan Niketan
               </span>
             </div>

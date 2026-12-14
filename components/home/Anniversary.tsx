@@ -49,7 +49,7 @@ export default function Anniversary() {
             </motion.span>
           </motion.p>
         </div>
-        <div className="px-6 pb-20 pt-6 sm:px-12 lg:py-28 lg:pr-[12%]">
+        <div className="px-6 pb-14 sm:pb-20 pt-6 sm:px-12 lg:py-28 lg:pr-[12%]">
           <p className="eyebrow eyebrow--light mb-6"><T k="anniv.eyebrow" /></p>
           <h2 id="anniv-heading" className="text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
             <T k="anniv.title" />

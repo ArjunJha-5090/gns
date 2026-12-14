@@ -108,7 +108,7 @@ export default function Home() {
       )}
 
       {show('anniversary') && (
-        <div className="pt-24 md:pt-32">
+        <div className="pt-16 sm:pt-24 md:pt-32">
           <Anniversary />
         </div>
       )}
@@ -116,7 +116,7 @@ export default function Home() {
       {show('facts') && <FactsCarousel facts={home.facts} />}
 
       {/* Outline marquee, reverse direction */}
-      <section aria-hidden className="pb-20 md:pb-28">
+      <section aria-hidden className="pb-14 sm:pb-20 md:pb-28">
         <Marquee
           items={marqueeB}
           baseVelocity={2.5}
@@ -127,7 +127,7 @@ export default function Home() {
       {/* Discover & Experience */}
       {show('discover') && home.discover.length > 0 && (
       <section aria-labelledby="discover-heading" className="frame">
-        <div className="relative overflow-hidden bg-mist px-6 py-24 sm:px-12 md:py-32 lg:px-[8%]">
+        <div className="relative overflow-hidden bg-mist px-6 py-16 sm:py-24 sm:px-12 md:py-32 lg:px-[8%]">
           <ScrollShape name="checker" className="absolute right-0 top-0 h-28 w-28 text-coral md:h-48 md:w-48" rotate={90} y={40} scale={[1, 1]} />
           <p className="eyebrow mb-5"><T k="home.discoverEyebrow" /></p>
           <h2 id="discover-heading" className="mb-12 text-[2.7rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl lg:text-[4.6rem]">
@@ -160,7 +160,7 @@ export default function Home() {
 
       {/* Notice board */}
       {show('notices') && notices.length > 0 && (
-        <section aria-labelledby="notices-heading" className="mx-auto max-w-[1400px] px-6 pt-24 sm:px-12 md:pt-32">
+        <section aria-labelledby="notices-heading" className="mx-auto max-w-[1400px] px-6 pt-16 sm:pt-24 sm:px-12 md:pt-32">
           <div className="grid gap-12 lg:grid-cols-[32%_1fr]">
             <div>
               <p className="eyebrow mb-5"><T k="home.noticesEyebrow" /></p>
@@ -177,7 +177,7 @@ export default function Home() {
 
       {/* News & events */}
       {show('news') && (
-      <section aria-labelledby="news-heading" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
+      <section aria-labelledby="news-heading" className="mx-auto max-w-[1400px] px-6 py-16 sm:py-24 sm:px-12 md:py-32">
         <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-5"><T k="home.newsEyebrow" /></p>
@@ -215,7 +215,7 @@ export default function Home() {
                         </p>
                       </div>
                       <div className="flex flex-1 flex-col p-6">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">{e.type}</p>
+                        <p className="text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">{e.type}</p>
                         <h3 className="mt-3 text-[1.3rem] font-semibold leading-snug text-navy">{e.title}</h3>
                         <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink">{e.desc}</p>
                         <span className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-navy">
@@ -236,7 +236,7 @@ export default function Home() {
       {/* Admissions band */}
       {show('cta') && (
       <section aria-labelledby="cta-heading" className="frame">
-        <div className="relative isolate overflow-hidden bg-yellow px-6 py-28 sm:px-12 md:py-36 lg:px-[8%]">
+        <div className="relative isolate overflow-hidden bg-yellow px-6 py-16 sm:py-28 sm:px-12 md:py-36 lg:px-[8%]">
           <ScrollShape name="quarters" className="absolute -right-24 -top-24 -z-10 h-72 w-72 text-pink md:h-[460px] md:w-[460px]" rotate={180} y={60} />
           <ScrollShape name="chevrons" className="absolute bottom-16 right-[32%] -z-10 hidden h-24 w-24 text-blue lg:block" rotate={0} y={140} />
           <ScrollShape name="ring" className="absolute -bottom-24 left-[46%] -z-10 h-52 w-52 text-coral/80" rotate={-240} y={80} />

@@ -63,7 +63,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
               <span className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-left text-white">
                 <span>
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{item.category}</span>
+                  <span className="block text-[12px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{item.category}</span>
                   <span className="mt-1 block font-[family-name:var(--font-display)] text-lg font-bold">{item.title}</span>
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-red">
@@ -114,7 +114,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
               <Image src={current.src} alt={current.title} fill sizes="100vw" className="object-contain" preload />
             </div>
             <figcaption className="mt-4 text-center text-white">
-              <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{current.category}</span>
+              <span className="block text-[12px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{current.category}</span>
               <span className="mt-1 block font-[family-name:var(--font-display)] text-xl font-bold">{current.title}</span>
               <span className="mt-1 block text-xs text-white/60">{(open ?? 0) + 1} / {items.length}</span>
             </figcaption>

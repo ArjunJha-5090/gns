@@ -26,7 +26,7 @@ export default function StoriesPage() {
           ['triangle', 'text-coral'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         {stories.length ? <StoryCards stories={stories.map(toCard)} filters /> : <p className="text-ink">No stories yet.</p>}
         <a href="/stories/rss.xml" className="mt-14 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink hover:text-blue">
           <Rss size={15} /> RSS feed

@@ -25,10 +25,10 @@ export default function FortyYearsPage() {
           ['ring', 'text-yellow'],
         ]}
       />
-      <section aria-label="Timeline" className="overflow-hidden px-6 py-24 sm:px-12 md:py-36">
+      <section aria-label="Timeline" className="overflow-hidden px-6 py-16 sm:py-24 sm:px-12 md:py-36">
         <Timeline items={timeline.milestones} />
       </section>
-      <section id="memories" aria-labelledby="memories-heading" className="mx-auto max-w-[1400px] scroll-mt-28 px-6 pb-28 sm:px-12">
+      <section id="memories" aria-labelledby="memories-heading" className="mx-auto max-w-[1400px] scroll-mt-28 px-6 pb-16 sm:pb-28 sm:px-12">
         <p className="eyebrow mb-5">GYANOBA · Parents · Teachers</p>
         <h2 id="memories-heading" className="text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.03em] text-navy sm:text-6xl">
           <T k="memories.title" />

@@ -7,6 +7,7 @@ import { school } from '@/lib/site-data';
 import { footerPages } from '@/lib/pages';
 import { T } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
+import BrandIcon from '@/components/BrandIcon';
 
 const useful: { k: Key; href: string }[] = [
   { k: 'nav.admissionsHub', href: '/admissions' },
@@ -97,10 +98,10 @@ export default function Footer() {
 
             <div>
               <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.useful" /></h2>
-              <ul className="space-y-3.5 text-[15px] text-white/90">
+              <ul className="space-y-0 text-[15px] text-white/90 sm:space-y-3.5">
                 {useful.map((l) => (
                   <li key={l.k}>
-                    <Link href={l.href} className="transition-colors hover:text-yellow"><T k={l.k} /></Link>
+                    <Link href={l.href} className="inline-block py-2 transition-colors hover:text-yellow sm:py-0"><T k={l.k} /></Link>
                   </li>
                 ))}
               </ul>
@@ -108,10 +109,10 @@ export default function Footer() {
 
             <div>
               <h2 className="mb-7 text-[13px] font-semibold uppercase tracking-[0.2em]"><T k="footer.explore" /></h2>
-              <ul className="space-y-3.5 text-[15px] text-white/90">
+              <ul className="space-y-0 text-[15px] text-white/90 sm:space-y-3.5">
                 {explore.map((l) => (
                   <li key={l.k}>
-                    <Link href={l.href} className="transition-colors hover:text-yellow"><T k={l.k} /></Link>
+                    <Link href={l.href} className="inline-block py-2 transition-colors hover:text-yellow sm:py-0"><T k={l.k} /></Link>
                   </li>
                 ))}
               </ul>
@@ -167,26 +168,26 @@ export default function Footer() {
         {/* bottom bar */}
         <div className="bg-navy-deep/80">
           <div className="mx-auto flex max-w-[1300px] flex-col items-center justify-between gap-6 px-6 py-7 text-center md:flex-row md:text-left">
-            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[12px] font-semibold uppercase tracking-[0.18em]">
-              <li><Link href="/sitemap.xml" className="hover:text-yellow"><T k="footer.sitemap" /></Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-yellow"><T k="footer.privacy" /></Link></li>
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-0 text-[12px] sm:gap-x-8 sm:gap-y-3 font-semibold uppercase tracking-[0.18em]">
+              <li><Link href="/sitemap.xml" className="inline-block py-3 hover:text-yellow sm:py-0"><T k="footer.sitemap" /></Link></li>
+              <li><Link href="/privacy-policy" className="inline-block py-3 hover:text-yellow sm:py-0"><T k="footer.privacy" /></Link></li>
               {footerPages()
                 .filter((p) => p.slug !== 'privacy-policy' && p.slug !== 'terms')
                 .map((p) => (
-                  <li key={p.slug}><Link href={`/${p.slug}`} className="hover:text-yellow">{p.title}</Link></li>
+                  <li key={p.slug}><Link href={`/${p.slug}`} className="inline-block py-3 hover:text-yellow sm:py-0">{p.title}</Link></li>
                 ))}
-              <li><Link href="/terms" className="hover:text-yellow"><T k="footer.terms" /></Link></li>
+              <li><Link href="/terms" className="inline-block py-3 hover:text-yellow sm:py-0"><T k="footer.terms" /></Link></li>
               <li className="font-normal normal-case tracking-normal text-white/60">© {new Date().getFullYear()} Gyan Niketan School</li>
             </ul>
-            <div className="flex items-center gap-6 text-lg">
-              <a href={school.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-yellow">
-                <i className="fa-brands fa-instagram" />
+            <div className="flex items-center gap-2 text-lg sm:gap-6">
+              <a href={school.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center hover:text-yellow sm:h-auto sm:w-auto">
+                <BrandIcon name="instagram" />
               </a>
-              <a href={school.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-yellow">
-                <i className="fa-brands fa-facebook-f" />
+              <a href={school.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center hover:text-yellow sm:h-auto sm:w-auto">
+                <BrandIcon name="facebook-f" />
               </a>
-              <a href={school.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-yellow">
-                <i className="fa-brands fa-youtube" />
+              <a href={school.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="flex h-11 w-11 items-center justify-center hover:text-yellow sm:h-auto sm:w-auto">
+                <BrandIcon name="youtube" />
               </a>
             </div>
           </div>

@@ -264,7 +264,7 @@ export default function FocusCarousel({ values, pillars: input, showPillars = tr
   const heading = pick(values.pillarsHeading, values.pillarsHeadingHi);
   const hasPillars = showPillars && pillars.length > 0;
   return (
-    <section aria-labelledby="values-heading" className="pt-24 md:pt-32">
+    <section aria-labelledby="values-heading" className="pt-16 sm:pt-24 md:pt-32">
       {/* Intro */}
       <div className="frame">
         <div className="grid bg-mist lg:grid-cols-[48%_1fr]">

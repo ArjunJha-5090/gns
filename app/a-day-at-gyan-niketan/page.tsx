@@ -28,7 +28,7 @@ export default function DayPage() {
         <DayStory day={dayInLife} />
       </section>
       <section className="frame">
-        <div className="bg-yellow px-6 py-24 text-center sm:px-12">
+        <div className="bg-yellow px-6 py-16 sm:py-24 text-center sm:px-12">
           <h2 className="text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Come and see it for yourself</h2>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link href="/admissions" className="btn-primary !border-navy !bg-navy">Apply now</Link>

@@ -31,7 +31,7 @@ export default function ContactPage() {
           ['circle', 'text-pink'],
         ]}
       />
-      <section className="mx-auto grid max-w-[1400px] gap-16 px-6 py-20 sm:px-12 md:py-28 lg:grid-cols-[1fr_1.15fr]">
+      <section className="mx-auto grid max-w-[1400px] gap-16 px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <ul className="space-y-8">
             {items.map((c, i) => (

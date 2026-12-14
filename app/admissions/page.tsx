@@ -72,7 +72,7 @@ export default function AdmissionsPage() {
       </section>
 
       {/* Process timeline */}
-      <section aria-labelledby="process" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
+      <section aria-labelledby="process" className="mx-auto max-w-[1400px] px-6 py-16 sm:py-24 sm:px-12 md:py-32">
         <p className="eyebrow mb-5">How to apply</p>
         <h2 id="process" className="mb-14 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-6xl">
           {admissions.steps.length} simple steps
@@ -109,7 +109,7 @@ export default function AdmissionsPage() {
       {/* Documents + age calculator */}
       <section className="frame">
         <div className="grid bg-mist lg:grid-cols-2">
-          <div className="px-6 py-20 sm:px-12 md:py-28 lg:pl-[8%]">
+          <div className="px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:pl-[8%]">
             <p className="eyebrow mb-5">Checklist</p>
             <h2 className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Documents required</h2>
             <ul className="mt-10 space-y-4">
@@ -125,7 +125,7 @@ export default function AdmissionsPage() {
       </section>
 
       {/* Fees summary */}
-      <section aria-labelledby="fees" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-12 md:py-32">
+      <section aria-labelledby="fees" className="mx-auto max-w-[1400px] px-6 py-16 sm:py-24 sm:px-12 md:py-32">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-5">Fee structure {fees.session}</p>
@@ -150,7 +150,7 @@ export default function AdmissionsPage() {
 
       {/* Enquiry + FAQ */}
       <section id="enquiry" className="frame scroll-mt-28">
-        <div className="grid gap-16 bg-white px-6 pb-28 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:px-[8%]">
+        <div className="grid gap-16 bg-white px-6 pb-16 sm:pb-28 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:px-[8%]">
           <div>
             <p className="eyebrow mb-5">Talk to us</p>
             <h2 className="mb-10 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Admission enquiry</h2>

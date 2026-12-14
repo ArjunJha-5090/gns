@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
+import BrandIcon from '@/components/BrandIcon';
 
 /** WhatsApp / Facebook / copy-link, plus the phone's own share sheet where available. */
 export default function ShareButtons({ title, path }: { title: string; path: string }) {
@@ -12,10 +13,10 @@ export default function ShareButtons({ title, path }: { title: string; path: str
     <div className="mt-16 flex flex-wrap items-center gap-3 border-t border-navy/10 pt-8">
       <span className="mr-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">Share</span>
       <button type="button" className={btn} onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(`${title} ${url()}`)}`, '_blank', 'noopener')}>
-        <i className="fa-brands fa-whatsapp" aria-hidden /> WhatsApp
+        <BrandIcon name="whatsapp" /> WhatsApp
       </button>
       <button type="button" className={btn} onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url())}`, '_blank', 'noopener')}>
-        <i className="fa-brands fa-facebook-f" aria-hidden /> Facebook
+        <BrandIcon name="facebook-f" /> Facebook
       </button>
       <button
         type="button"

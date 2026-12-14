@@ -54,7 +54,7 @@ export default function FactsCarousel({ facts: input }: { facts: FactInput[] }) 
   };
 
   return (
-    <section aria-labelledby="facts-heading" className="overflow-hidden py-24 md:py-32">
+    <section aria-labelledby="facts-heading" className="overflow-hidden py-16 sm:py-24 md:py-32">
       <div className="grid gap-12 lg:grid-cols-[32%_1fr] lg:gap-0">
         <div className="px-6 sm:px-12 lg:pl-[max(3rem,calc((100vw-1400px)/2+3rem))] lg:pr-12 lg:pt-10">
           <p className="eyebrow mb-6 !text-ink">Facts &amp; Figures</p>

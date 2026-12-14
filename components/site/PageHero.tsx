@@ -42,7 +42,7 @@ export default function PageHero({
   const light = fg === 'text-white';
   return (
     <section className="frame pt-[88px] md:pt-[120px]">
-      <div className={`relative isolate overflow-hidden px-6 pb-20 pt-16 sm:px-12 md:pb-28 md:pt-24 lg:px-[8%] ${bg} ${fg}`}>
+      <div className={`relative isolate overflow-hidden px-6 pb-14 sm:pb-20 pt-16 sm:px-12 md:pb-28 md:pt-24 lg:px-[8%] ${bg} ${fg}`}>
         <motion.div
           aria-hidden
           initial={{ rotate: -90, scale: 0.4, opacity: 0 }}

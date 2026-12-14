@@ -70,19 +70,19 @@ export default function NoticeBoard({ items: all, limit, builtOn }: { items: Not
               >
                 <div className="text-center text-navy">
                   <span className="block text-[2.8rem] font-light leading-none tracking-[-0.05em] md:text-[3.4rem]">{d.day}</span>
-                  <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
+                  <span className="mt-1 block text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
                     {d.monthShort} {d.year}
                   </span>
                 </div>
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     {n.pinned && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#c8241f] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#c8241f] px-3 py-1 text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                         <Pin size={11} /> {t('common.pinned')}
                       </span>
                     )}
                     {n.category && (
-                      <span className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${catColor[n.category] ?? 'bg-mist text-navy'}`}>
+                      <span className={`rounded-full px-3 py-1 text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] ${catColor[n.category] ?? 'bg-mist text-navy'}`}>
                         {n.category}
                       </span>
                     )}

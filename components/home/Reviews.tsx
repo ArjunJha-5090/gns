@@ -3,6 +3,7 @@ import Reveal from '@/components/Reveal';
 import Shape from '@/components/Shape';
 import { L, T } from '@/components/i18n/LangProvider';
 import type { Reviews as R } from '@/lib/content';
+import BrandIcon from '@/components/BrandIcon';
 
 const tones = ['bg-blue text-white', 'bg-yellow text-navy', 'bg-green text-navy', 'bg-pink text-navy', 'bg-purple text-white', 'bg-coral text-navy-deep'];
 
@@ -23,7 +24,7 @@ export default function Reviews({ data }: { data: R }) {
     <div className="flex flex-wrap gap-3">
       {data.writeReviewUrl && (
         <a href={data.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-          <i className="fa-brands fa-google" aria-hidden /> <T k="reviews.write" />
+          <BrandIcon name="google" /> <T k="reviews.write" />
         </a>
       )}
       {data.googleUrl && (
@@ -34,7 +35,7 @@ export default function Reviews({ data }: { data: R }) {
     </div>
   );
   return (
-    <section aria-labelledby="reviews-heading" className={`mx-auto max-w-[1400px] px-6 sm:px-12 ${hasItems ? 'py-24 md:py-32' : 'py-20 md:py-24'}`}>
+    <section aria-labelledby="reviews-heading" className={`mx-auto max-w-[1400px] px-6 sm:px-12 ${hasItems ? 'py-16 sm:py-24 md:py-32' : 'py-14 sm:py-20 md:py-24'}`}>
       <div className={`${hasItems ? 'mb-14' : ''} flex flex-col items-start justify-between gap-8 md:flex-row md:items-end`}>
         <div>
           <p className="eyebrow mb-5"><T k="reviews.eyebrow" /></p>

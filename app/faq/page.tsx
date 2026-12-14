@@ -31,11 +31,11 @@ export default function FaqPage() {
           ['circle', 'text-navy'],
         ]}
       />
-      <section className="mx-auto max-w-[1100px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1100px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <FaqList items={faqs} />
       </section>
       <section className="frame">
-        <div className="bg-mist px-6 py-20 sm:px-12 md:py-28 lg:px-[8%]">
+        <div className="bg-mist px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:px-[8%]">
           <div className="mx-auto max-w-[900px]">
             <h2 className="mb-10 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Still have a question?</h2>
             <EnquiryForm />

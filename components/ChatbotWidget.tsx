@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Mic, MicOff, RotateCcw, Send, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { Bot, Mic, MicOff, RotateCcw, Send, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { useLang } from '@/components/i18n/LangProvider';
 import { track } from '@/lib/track';
 
@@ -286,7 +286,7 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
     <>
       <div id="chatLauncher">
         <button className="chat-fab" onClick={() => (open ? close() : setOpen(true))} aria-label={open ? c.close : c.open} aria-expanded={open} aria-controls="gyanis">
-          <i className={`fas fa-${open ? 'times' : 'robot'}`} aria-hidden />
+          {open ? <X size={24} aria-hidden /> : <Bot size={26} aria-hidden />}
           {!open && <span className="chat-fab-badge">AI</span>}
         </button>
         {!open && <div className="chat-fab-tooltip">{c.open}</div>}
@@ -301,7 +301,7 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
       >
         <header className="flex items-center gap-3 bg-navy px-5 py-4 text-white">
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">
-            <i className="fas fa-robot" aria-hidden />
+            <Bot size={22} aria-hidden />
             <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-navy ${mode === 'ai' ? 'bg-green' : 'bg-white/60'}`} aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
@@ -402,7 +402,7 @@ export default function ChatbotWidget({ aiEnabled = true, contact }: { aiEnabled
               </button>
             )}
           </div>
-          <p className="px-1 pt-2 text-center text-[11px] leading-snug text-ink/70">{c.note}</p>
+          <p className="px-1 pt-2 text-center text-[12px] sm:text-[11px] leading-snug text-ink/70">{c.note}</p>
         </form>
       </section>
     </>

@@ -58,7 +58,7 @@ function Head({ eyebrow, heading, intro, light, center }: { eyebrow?: string; he
   );
 }
 
-const wrap = 'mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28 lg:px-[8%]';
+const wrap = 'mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:px-[8%]';
 
 function Section({ t = 'white', children }: { t?: string; children: React.ReactNode }) {
   if (t === 'white' || !tone[t]) return <section className={wrap}>{children}</section>;
@@ -165,7 +165,7 @@ function render(b: Block, i: number) {
     }
     case 'stats':
       return (
-        <section key={i} className="mx-auto max-w-[1400px] px-6 pb-20 sm:px-12 md:pb-28 lg:px-[8%]">
+        <section key={i} className="mx-auto max-w-[1400px] px-6 pb-14 sm:pb-20 sm:px-12 md:pb-28 lg:px-[8%]">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {b.items.map((s, k) => {
               const c = cycle[k % cycle.length];
@@ -203,7 +203,7 @@ function render(b: Block, i: number) {
       const f = fill[b.color] ?? fill.navy;
       return (
         <section key={i} className="frame">
-          <div className={`relative isolate overflow-hidden px-6 py-20 sm:px-12 md:py-28 lg:px-[8%] ${f.bg} ${f.fg}`}>
+          <div className={`relative isolate overflow-hidden px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:px-[8%] ${f.bg} ${f.fg}`}>
             <Shape name="quarters" className={`absolute -right-16 -top-16 -z-10 h-56 w-56 ${f.accent}`} />
             <div className={`mx-auto grid max-w-[1400px] items-center gap-12 ${b.image ? 'lg:grid-cols-[1fr_2fr]' : ''}`}>
               {b.image && (
@@ -303,7 +303,7 @@ function render(b: Block, i: number) {
       const f = fill[b.color] ?? fill.yellow;
       return (
         <section key={i} className="frame">
-          <div className={`relative isolate overflow-hidden px-6 py-24 sm:px-12 md:py-28 lg:px-[8%] ${f.bg} ${f.fg}`}>
+          <div className={`relative isolate overflow-hidden px-6 py-16 sm:py-24 sm:px-12 md:py-28 lg:px-[8%] ${f.bg} ${f.fg}`}>
             <Shape name="quarters" className={`absolute -right-20 -top-20 -z-10 h-64 w-64 ${f.accent}`} />
             <Shape name="ring" className={`absolute -bottom-16 left-[45%] -z-10 h-40 w-40 opacity-70 ${f.accent}`} />
             <div className="mx-auto max-w-[1400px]">

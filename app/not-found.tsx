@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { House, Mail } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -10,8 +11,8 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/" className="btn-primary"><i className="fas fa-home"></i> Go Home</Link>
-          <Link href="/contact" className="btn-secondary" style={{ background: '#f5f5f5', color: 'var(--dark)' }}><i className="fas fa-envelope"></i> Contact Us</Link>
+          <Link href="/" className="btn-primary"><House size={16} aria-hidden /> Go Home</Link>
+          <Link href="/contact" className="btn-secondary" style={{ background: '#f5f5f5', color: 'var(--dark)' }}><Mail size={16} aria-hidden /> Contact Us</Link>
         </div>
       </div>
     </div>

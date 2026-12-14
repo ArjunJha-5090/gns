@@ -52,7 +52,7 @@ export default function CalendarPage() {
           ['circle', 'text-blue'],
         ]}
       />
-      <section className="mx-auto max-w-[1100px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1100px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <div className="mb-12 flex flex-wrap items-center justify-between gap-6">
           <ul className="flex flex-wrap gap-4 text-[13px] text-ink">
             {Object.entries(catStyle).map(([c, bg]) => (

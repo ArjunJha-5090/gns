@@ -42,7 +42,7 @@ export default function VisitPage() {
           ['circle', 'text-blue'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <VisitBooking visit={visit} closed={holidayDates()} classes={admissions.ageRules.map((r) => r.className)} />
         <div className="mt-20 grid gap-6 border-t border-navy/10 pt-10 text-[15px] text-ink md:grid-cols-3">
           <p>{visit.note}</p>

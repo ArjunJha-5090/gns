@@ -76,7 +76,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         <ShareButtons title={s.title} path={`/stories/${s.slug}/`} />
       </div>
       {more.length > 0 && (
-        <section aria-labelledby="more-heading" className="bg-mist px-6 py-20 sm:px-12 md:py-28">
+        <section aria-labelledby="more-heading" className="bg-mist px-6 py-14 sm:py-20 sm:px-12 md:py-28">
           <div className="mx-auto max-w-[1400px]">
             <h2 id="more-heading" className="mb-10 text-[2.2rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">More stories</h2>
             <StoryCards stories={more.map(toCard)} />

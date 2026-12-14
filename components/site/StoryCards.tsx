@@ -19,7 +19,7 @@ function Card({ s, k, big = false }: { s: StoryCard; k: number; big?: boolean })
       <div className={`relative overflow-hidden ${big ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[460px]' : 'aspect-[16/10]'}`}>
         <Image src={s.cover || '/3.webp'} alt="" fill sizes={big ? '(min-width:1024px) 60vw, 100vw' : '(min-width:1024px) 33vw, 100vw'} className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
         <span className={`absolute inset-0 origin-bottom scale-y-0 opacity-50 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.77,0,.175,1)] group-hover:scale-y-100 ${tints[k % tints.length]}`} />
-        <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy">{s.category}</span>
+        <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1 text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-navy">{s.category}</span>
       </div>
       <div className={`flex flex-1 flex-col border border-t-0 border-navy/10 p-7 ${big ? 'lg:justify-center lg:border-l-0 lg:border-t lg:p-12' : ''}`}>
         <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-blue">

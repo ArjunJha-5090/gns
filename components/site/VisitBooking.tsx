@@ -96,7 +96,7 @@ export default function VisitBooking({ visit, closed, classes }: { visit: Visit;
           </div>
           <div className="grid grid-cols-7 gap-1.5 text-center" role="group" aria-label={t('visit.pickDay')}>
             {(lang === 'hi' ? ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'] : ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']).map((d) => (
-              <span key={d} className="pb-2 text-[11px] font-semibold uppercase tracking-wider text-ink">{d}</span>
+              <span key={d} className="pb-2 text-[12px] sm:text-[11px] font-semibold uppercase tracking-wider text-ink">{d}</span>
             ))}
             {view?.days.map((d, k) =>
               d ? (

@@ -31,7 +31,7 @@ export default function Timeline({ items }: { items: TL['milestones'] }) {
       {items.map((m, k) => {
         const left = k % 2 === 0;
         return (
-          <li key={m.year + m.title} className="relative grid pb-20 pl-16 md:grid-cols-2 md:gap-20 md:pb-32 md:pl-0">
+          <li key={m.year + m.title} className="relative grid pb-14 sm:pb-20 pl-16 md:grid-cols-2 md:gap-20 md:pb-32 md:pl-0">
             {/* dot */}
             <motion.span
               aria-hidden

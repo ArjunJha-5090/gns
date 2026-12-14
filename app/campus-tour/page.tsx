@@ -22,7 +22,7 @@ export default function CampusTourPage() {
           ['leaf', 'text-blue'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <CampusMap campus={campus} />
       </section>
     </>

@@ -47,7 +47,7 @@ export default function NewsEventsPage() {
             </p>
           </div>
           <div className="flex flex-1 flex-col p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">{e.type}</p>
+            <p className="text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">{e.type}</p>
             <h3 className="mt-3 text-[1.3rem] font-semibold leading-snug text-navy">{e.title}</h3>
             <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink">{e.desc}</p>
             <AddToCalendar className="mt-6" event={{ title: e.title, date: e.date, desc: e.desc, location: settings.address }} />
@@ -83,7 +83,7 @@ export default function NewsEventsPage() {
           ['bowtie', 'text-yellow'],
         ]}
       />
-      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1400px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         {upcoming.length > 0 && (
           <>
             <h2 className="mb-10 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Upcoming</h2>

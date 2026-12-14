@@ -41,7 +41,7 @@ export default function ResultsPage() {
         ))}
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-6 pb-28 sm:px-12">
+      <section className="mx-auto max-w-[1400px] px-6 pb-16 sm:pb-28 sm:px-12">
         {years.length === 0 ? (
           <div className="flex flex-col items-start gap-6 bg-mist p-10 md:p-16">
             <Trophy className="text-yellow" size={48} />

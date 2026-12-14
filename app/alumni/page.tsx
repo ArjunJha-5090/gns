@@ -28,7 +28,7 @@ export default function AlumniPage() {
           ['leaf', 'text-green'],
         ]}
       />
-      <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 sm:px-12 md:py-28 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <p className="eyebrow mb-5">A legacy of excellence</p>
           <h2 className="text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-navy sm:text-5xl">Once a Niketan, always a Niketan</h2>
@@ -46,7 +46,7 @@ export default function AlumniPage() {
       </section>
 
       {alumni.stories.length > 0 && (
-        <section aria-labelledby="stories" className="mx-auto max-w-[1400px] px-6 pb-24 sm:px-12">
+        <section aria-labelledby="stories" className="mx-auto max-w-[1400px] px-6 pb-16 sm:pb-24 sm:px-12">
           <h2 id="stories" className="mb-12 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Alumni stories</h2>
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {alumni.stories.map((s, i) => (
@@ -78,7 +78,7 @@ export default function AlumniPage() {
       )}
 
       <section className="frame">
-        <div className="bg-mist px-6 py-20 sm:px-12 md:py-28 lg:px-[8%]">
+        <div className="bg-mist px-6 py-14 sm:py-20 sm:px-12 md:py-28 lg:px-[8%]">
           <div className="mx-auto max-w-[900px]">
             <p className="eyebrow mb-5">Join the network</p>
             <h2 className="mb-4 text-[2.4rem] font-semibold tracking-[-0.03em] text-navy sm:text-5xl">Share your story</h2>

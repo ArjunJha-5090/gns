@@ -47,7 +47,7 @@ export default function CampusMap({ campus }: { campus: Campus }) {
                 {on && <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: hex[s.color] ?? hex.blue }} />}
               </span>
               <span
-                className={`pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy px-3 py-1 text-[11px] font-semibold text-white transition-opacity md:text-[12px] ${
+                className={`pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy px-3 py-1 text-[12px] sm:text-[11px] font-semibold text-white transition-opacity md:text-[12px] ${
                   on ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
                 }`}
               >
@@ -56,7 +56,7 @@ export default function CampusMap({ campus }: { campus: Campus }) {
             </button>
           );
         })}
-        <p className="absolute bottom-3 left-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy/60">Tap a building on the map</p>
+        <p className="absolute bottom-3 left-4 text-[12px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-navy/60">Tap a building on the map</p>
       </div>
 
       <div aria-live="polite">

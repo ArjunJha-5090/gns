@@ -12,6 +12,7 @@ import { useLang, usePick, LangToggle } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
 import menuJson from '@/content/menu.json';
 import type { Menu } from '@/lib/content';
+import BrandIcon from '@/components/BrandIcon';
 
 const look: { shape: ShapeName; color: string }[] = [
   { shape: 'bowtie', color: 'text-blue' },
@@ -79,7 +80,7 @@ export default function Navbar() {
         <Link
           href="/"
           aria-label="Gyan Niketan School — home"
-          className={`flex items-center gap-3 px-5 transition-all duration-500 sm:gap-4 md:px-8 ${scrolled ? 'py-2.5' : 'py-5 md:py-7'}`}
+          className={`flex min-w-0 items-center gap-2.5 pl-4 pr-2 transition-all duration-500 sm:gap-4 sm:px-5 md:px-8 ${scrolled ? 'py-2' : 'py-4 md:py-7'}`}
         >
           <Image
             src="/logo.png"
@@ -88,13 +89,13 @@ export default function Navbar() {
             height={64}
             loading="eager"
             className={`rounded-full bg-white object-contain p-1 shadow-md transition-all duration-500 ${
-              scrolled ? 'h-11 w-11' : 'h-12 w-12 md:h-16 md:w-16'
+              scrolled ? 'h-10 w-10 sm:h-11 sm:w-11' : 'h-11 w-11 sm:h-12 sm:w-12 md:h-16 md:w-16'
             }`}
           />
           <span
             className={`font-semibold leading-[1.15] transition-colors duration-500 ${
               scrolled || lightTop ? 'text-navy' : 'text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]'
-            } text-[15px] md:text-[19px]`}
+            } whitespace-nowrap text-[14px] sm:text-[15px] md:text-[19px]`}
           >
             Gyan Niketan
             <br />
@@ -104,7 +105,7 @@ export default function Navbar() {
 
         {/* Utility box */}
         <div
-          className={`flex items-center gap-1 bg-white px-3 transition-all duration-500 sm:px-5 md:gap-2 md:px-8 ${
+          className={`flex shrink-0 items-center gap-1 bg-white px-2 transition-all duration-500 sm:px-5 md:gap-2 md:px-8 ${
             scrolled ? '' : 'md:h-[92px] md:self-start'
           }`}
         >
@@ -130,7 +131,7 @@ export default function Navbar() {
               <span aria-hidden className="mx-2 h-5 w-px bg-ink/30" />
             </span>
           ))}
-          <LangToggle className="rounded-full bg-mist px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-blue hover:text-white" />
+          <LangToggle className="inline-flex h-10 items-center rounded-full bg-mist px-3 text-[13px] font-semibold text-ink transition-colors hover:bg-blue hover:text-white" />
           <a
             href={school.phoneHref}
             aria-label={`Call ${school.phone}`}
@@ -142,14 +143,15 @@ export default function Navbar() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="group inline-flex items-center gap-3 px-3 py-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:text-blue"
+            aria-label={t('util.menu')}
+            className="group inline-flex h-11 min-w-11 items-center justify-center gap-3 px-2.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:text-blue sm:px-3"
           >
             <span className="flex w-[22px] flex-col gap-[5px]" aria-hidden>
               <span className="h-[2px] w-full bg-current" />
               <span className="h-[2px] w-full bg-current transition-all group-hover:w-2/3" />
               <span className="h-[2px] w-full bg-current" />
             </span>
-            {t('util.menu')}
+            <span className="hidden sm:inline">{t('util.menu')}</span>
           </button>
         </div>
       </div>
@@ -294,7 +296,7 @@ export default function Navbar() {
                         aria-label={label}
                         className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-yellow hover:bg-yellow hover:text-navy"
                       >
-                        <i className={`fa-brands fa-${icon}`} />
+                        <BrandIcon name={icon} />
                       </a>
                     ))}
                   </div>

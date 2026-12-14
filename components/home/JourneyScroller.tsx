@@ -97,7 +97,7 @@ export default function JourneyScroller({ data }: { data: Home['journey'] }) {
       className="frame"
       style={pin ? { height: `calc(100vh + ${distance}px)` } : undefined}
     >
-      <div className={`relative overflow-hidden bg-blue ${pin ? 'sticky top-0 h-screen' : 'py-20'}`}>
+      <div className={`relative overflow-hidden bg-blue ${pin ? 'sticky top-0 h-screen' : 'py-14 sm:py-20'}`}>
         <motion.div style={{ rotate: spin }} className="pointer-events-none absolute -bottom-40 -left-40 h-[420px] w-[420px] text-white/10" aria-hidden>
           <Shape name="quarters" className="h-full w-full" />
         </motion.div>

@@ -25,7 +25,7 @@ export default function NoticesPage() {
           ['ring', 'text-coral'],
         ]}
       />
-      <section className="mx-auto max-w-[1100px] px-6 py-20 sm:px-12 md:py-28">
+      <section className="mx-auto max-w-[1100px] px-6 py-14 sm:py-20 sm:px-12 md:py-28">
         <div className="mb-12 flex flex-col gap-6 border-b border-navy/10 pb-10 sm:flex-row sm:items-start sm:justify-between">
           <p className="max-w-md text-[17px] leading-relaxed text-ink">Never miss a circular — turn on alerts and we’ll notify this device when a new notice is posted.</p>
           <NotifyButton />
