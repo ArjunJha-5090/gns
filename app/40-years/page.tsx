@@ -4,11 +4,13 @@ import Timeline from '@/components/site/Timeline';
 import MemoryWall from '@/components/site/MemoryWall';
 import { L, T } from '@/components/i18n/LangProvider';
 import { timeline } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: '40 Years of Gyan Niketan (1986–2026) — Gyan Niketan School, Patna',
   description: 'Four decades of Gyan Niketan School, Patna: our story from 1986 to today, and a memory wall from alumni, parents and teachers.',
-};
+  path: '/40-years',
+});
 
 export default function FortyYearsPage() {
   return (

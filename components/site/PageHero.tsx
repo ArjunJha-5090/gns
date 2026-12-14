@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { useLang, usePick } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
+import JsonLd from '@/components/site/JsonLd';
+import { siteUrl } from '@/lib/site-url';
 
 type Props = {
   title: string;
@@ -40,6 +43,7 @@ export default function PageHero({
   const pick = usePick();
   const heading = titleKey ? t(titleKey) : pick(title, titleHi);
   const light = fg === 'text-white';
+  const path = usePathname() || '/';
   return (
     <section className="frame pt-[88px] md:pt-[120px]">
       <div className={`relative isolate overflow-hidden px-6 pb-14 sm:pb-20 pt-16 sm:px-12 md:pb-28 md:pt-24 lg:px-[8%] ${bg} ${fg}`}>
@@ -63,6 +67,16 @@ export default function PageHero({
             <Shape name={shapes[1][0]} className="h-full w-full" />
           </motion.div>
         )}
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+              { '@type': 'ListItem', position: 2, name: heading, item: `${siteUrl}${path.endsWith('/') ? path : `${path}/`}` },
+            ],
+          }}
+        />
         <nav aria-label="Breadcrumb" className={`mb-8 flex items-center gap-2 text-[13px] font-medium ${light ? 'text-white' : 'text-navy'}`}>
           <Link href="/" className="hover:underline">{t('common.home')}</Link>
           <ChevronRight size={14} />

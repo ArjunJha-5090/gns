@@ -10,11 +10,13 @@ import Reveal from '@/components/Reveal';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { admissions, faqs, fees, formatDate, settings } from '@/lib/content';
 import { school } from '@/lib/site-data';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: `Admissions ${settings.admissions.session} — Gyan Niketan School, Patna`,
   description: `Admissions ${settings.admissions.session} at Gyan Niketan School, Patna — ${admissions.classesOpen}. Process, documents, age eligibility, fees and enquiry form.`,
-};
+  path: '/admissions',
+});
 
 const stepStyle: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-blue', fg: 'text-white', shape: 'chevrons', sc: 'text-yellow' },

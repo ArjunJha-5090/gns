@@ -5,11 +5,13 @@ import AddToCalendar from '@/components/site/AddToCalendar';
 import Reveal from '@/components/Reveal';
 import { calendar, formatDate, settings } from '@/lib/content';
 import { icsDataUrl, isFullDate } from '@/lib/calendar';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: `Academic Calendar ${calendar.session} — Gyan Niketan School`,
-  description: `Assessments, holidays and celebrations for the ${calendar.session} session at Gyan Niketan School, Patna.`,
-};
+export const metadata: Metadata = seo({
+  title: `Academic Calendar ${calendar.session} — Gyan Niketan School, Patna`,
+  description: `Academic calendar ${calendar.session} of Gyan Niketan School, Patna: term dates, assessments and exams, holidays, vacations and school celebrations.`,
+  path: '/calendar',
+});
 
 const catStyle: Record<string, string> = {
   Academic: 'bg-blue',

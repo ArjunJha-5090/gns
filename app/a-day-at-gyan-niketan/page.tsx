@@ -3,11 +3,13 @@ import Link from 'next/link';
 import PageHero from '@/components/site/PageHero';
 import DayStory from '@/components/site/DayStory';
 import { dayInLife } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'A Day at Gyan Niketan — Gyan Niketan School, Patna',
   description: dayInLife.intro,
-};
+  path: '/a-day-at-gyan-niketan',
+});
 
 export default function DayPage() {
   return (

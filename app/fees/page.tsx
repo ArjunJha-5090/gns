@@ -7,11 +7,13 @@ import { fees, transport } from '@/lib/content';
 import { school } from '@/lib/site-data';
 import FeeCalculator from '@/components/site/FeeCalculator';
 import { T } from '@/components/i18n/LangProvider';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: `Fees & Transport ${fees.session} — Gyan Niketan School, Patna`,
-  description: `Annual fee structure for ${fees.session} and school bus routes at Gyan Niketan School, Patna.`,
-};
+  description: `Fee structure for ${fees.session} at Gyan Niketan School, Patna, class by class from Nursery to Class XII, plus school bus routes, stops and transport charges.`,
+  path: '/fees',
+});
 
 const styles: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-yellow', fg: 'text-navy', shape: 'circle', sc: 'text-pink' },

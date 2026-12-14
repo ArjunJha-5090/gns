@@ -6,11 +6,13 @@ import EnquiryForm from '@/components/site/EnquiryForm';
 import Reveal from '@/components/Reveal';
 import Shape from '@/components/Shape';
 import { alumni } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Alumni (GYANOBA) — Gyan Niketan School',
+export const metadata: Metadata = seo({
+  title: 'Alumni (GYANOBA) — Gyan Niketan School, Patna',
   description: alumni.intro,
-};
+  path: '/alumni',
+});
 
 const bgs = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-navy', 'bg-yellow text-navy', 'bg-purple text-white'];
 

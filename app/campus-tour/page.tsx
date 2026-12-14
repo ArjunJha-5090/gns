@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/site/PageHero';
 import CampusMap from '@/components/site/CampusMap';
 import { campus } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Campus Tour — Gyan Niketan School, Patna',
-  description: campus.intro,
-};
+  description: 'Take a virtual tour of the Gyan Niketan School campus in Patna: classrooms, science labs, STEM lab, library, sports ground, hostel and auditorium.',
+  path: '/campus-tour',
+});
 
 export default function CampusTourPage() {
   return (

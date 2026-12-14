@@ -11,6 +11,7 @@ import { L, LangSwitch } from '@/components/i18n/LangProvider';
 import { allStories, getStory, readingTime, toCard } from '@/lib/stories';
 import { formatDate } from '@/lib/dates';
 import { siteUrl } from '@/lib/site-data';
+import { seo } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -22,11 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getStory(slug);
   if (!s) return {};
-  return {
+  return seo({
     title: `${s.title} — GNS Stories`,
     description: s.excerpt,
-    openGraph: { type: 'article', title: s.title, description: s.excerpt, images: s.cover ? [{ url: s.cover }] : undefined, publishedTime: s.date },
-  };
+    path: `/stories/${s.slug}`,
+    image: s.cover || undefined,
+    type: 'article',
+    publishedTime: s.date,
+  });
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {

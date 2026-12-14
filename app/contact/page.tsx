@@ -5,11 +5,13 @@ import EnquiryForm from '@/components/site/EnquiryForm';
 import Reveal from '@/components/Reveal';
 import { settings } from '@/lib/content';
 import { school } from '@/lib/site-data';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Contact Us — Gyan Niketan School, Patna',
-  description: `Address, phone, email and office hours of ${settings.name}, Patna — or send us a message.`,
-};
+  description: `Contact ${settings.name}, Patna for admissions, fees and general enquiries: address at Gola Road (Danapur Cantt.), phone ${settings.phone}, email and office hours.`,
+  path: '/contact',
+});
 
 export default function ContactPage() {
   const items = [

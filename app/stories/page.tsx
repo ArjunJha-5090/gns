@@ -3,11 +3,16 @@ import { Rss } from 'lucide-react';
 import PageHero from '@/components/site/PageHero';
 import StoryCards from '@/components/site/StoryCards';
 import { allStories, toCard } from '@/lib/stories';
+import { seo } from '@/lib/seo';
 
+const base = seo({
+  title: 'GNS Stories — News and Campus Life at Gyan Niketan School, Patna',
+  description: 'Stories from Gyan Niketan School, Patna: events, achievements, student projects, trips and practical advice for parents choosing a CBSE school.',
+  path: '/stories',
+});
 export const metadata: Metadata = {
-  title: 'GNS Stories — News, Learning and Life at Gyan Niketan School, Patna',
-  description: 'Stories from Gyan Niketan School, Patna: events, achievements, projects, trips and advice for parents.',
-  alternates: { types: { 'application/rss+xml': '/stories/rss.xml' } },
+  ...base,
+  alternates: { ...base.alternates, types: { 'application/rss+xml': '/stories/rss.xml' } },
 };
 
 export default function StoriesPage() {

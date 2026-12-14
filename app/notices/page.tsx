@@ -4,11 +4,13 @@ import PageHero from '@/components/site/PageHero';
 import NoticeBoard from '@/components/site/NoticeBoard';
 import { notices } from '@/lib/content';
 import { NotifyButton } from '@/components/site/NoticeWatcher';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Notice Board — Gyan Niketan School, Patna',
   description: 'Circulars, announcements and important updates for parents and students of Gyan Niketan School, Patna.',
-};
+  path: '/notices',
+});
 
 export default function NoticesPage() {
   return (

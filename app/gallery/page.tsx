@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/site/PageHero';
 import GalleryAlbums from '@/components/site/GalleryAlbums';
 import { gallery, settings } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Gallery — Gyan Niketan School, Patna',
   description: 'Photo albums and videos of campus life, events, activities and achievements at Gyan Niketan School, Patna.',
-};
+  path: '/gallery',
+});
 
 export default function GalleryPage() {
   return (

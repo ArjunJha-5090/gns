@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   trailingSlash: true,
+  // The Vercel address serves the same pages as the real domain; send people and search engines to the domain.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'gns-iota.vercel.app' }],
+        destination: 'https://www.gyanniketan.in/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

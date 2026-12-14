@@ -6,11 +6,13 @@ import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/Reveal';
 import Shape from '@/components/Shape';
 import { results } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Results & Achievers — Gyan Niketan School, Patna',
   description: results.intro,
-};
+  path: '/results',
+});
 
 const cardBg = ['bg-blue text-white', 'bg-pink text-navy', 'bg-green text-navy', 'bg-yellow text-navy', 'bg-purple text-white', 'bg-coral text-navy-deep'];
 

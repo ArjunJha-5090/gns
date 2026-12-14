@@ -4,11 +4,13 @@ import FaqList from '@/components/site/FaqList';
 import JsonLd from '@/components/site/JsonLd';
 import EnquiryForm from '@/components/site/EnquiryForm';
 import { faqs } from '@/lib/content';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'FAQs — Gyan Niketan School, Patna',
   description: 'Answers to common questions about admissions, academics, timings, hostel, transport and fees at Gyan Niketan School.',
-};
+  path: '/faq',
+});
 
 export default function FaqPage() {
   return (

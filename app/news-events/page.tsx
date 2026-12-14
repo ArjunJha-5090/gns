@@ -7,11 +7,13 @@ import JsonLd from '@/components/site/JsonLd';
 import Reveal from '@/components/Reveal';
 import { events, dateParts, settings } from '@/lib/content';
 import { siteUrl } from '@/lib/site-data';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'News & Events — Gyan Niketan School',
-  description: 'The latest news, announcements and upcoming events at Gyan Niketan School, Patna.',
-};
+export const metadata: Metadata = seo({
+  title: 'News & Events — Gyan Niketan School, Patna',
+  description: 'The latest news, announcements and upcoming events at Gyan Niketan School, Patna: annual day, sports meet, exhibitions, celebrations and more.',
+  path: '/news-events',
+});
 
 const typeStyle: Record<string, { bg: string; fg: string; shape: ShapeName }> = {
   Event: { bg: 'bg-purple', fg: 'text-white', shape: 'quarters' },

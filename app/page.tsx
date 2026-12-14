@@ -25,6 +25,17 @@ import { NotifyButton } from '@/components/site/NoticeWatcher';
 import { L } from '@/components/i18n/LangProvider';
 import NoticeBoard from '@/components/site/NoticeBoard';
 import { T } from '@/components/i18n/LangProvider';
+import type { Metadata } from 'next';
+import { seo } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  ...seo({
+    title: `Gyan Niketan School Patna | CBSE School | Admissions ${settings.admissions.session}`,
+    description: `CBSE-affiliated school in Patna for Nursery to Class XII since 1986, with hostel, smart classrooms, STEM lab and 2,600+ library books.${settings.admissions.open ? ` Admissions ${settings.admissions.session} open.` : ''}`,
+    path: '/',
+  }),
+  title: { absolute: `Gyan Niketan School Patna | CBSE School | Admissions ${settings.admissions.session}` },
+};
 
 const typeStyle: Record<string, { bg: string; fg: string; shape: ShapeName }> = {
   Event: { bg: 'bg-purple', fg: 'text-white', shape: 'quarters' },

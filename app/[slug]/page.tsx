@@ -5,6 +5,7 @@ import Blocks from '@/components/site/Blocks';
 import type { ShapeName } from '@/components/Shape';
 import { getPage, pageSlugs } from '@/lib/pages';
 import { LangSwitch } from '@/components/i18n/LangProvider';
+import { seo } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPage(slug);
   if (!p) return {};
-  return { title: p.seoTitle || `${p.title} — Gyan Niketan School, Patna`, description: p.seoDescription || p.hero?.intro };
+  return seo({ title: p.seoTitle || `${p.title} — Gyan Niketan School, Patna`, description: p.seoDescription || p.hero?.intro, path: `/${p.slug}` });
 }
 
 const heroStyle: Record<string, { bg: string; fg: string; shapes: [ShapeName, string][] }> = {

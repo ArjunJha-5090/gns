@@ -4,11 +4,13 @@ import PageHero from '@/components/site/PageHero';
 import VisitBooking from '@/components/site/VisitBooking';
 import { admissions, calendar, settings, visit } from '@/lib/content';
 import { school } from '@/lib/site-data';
+import { seo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
   title: 'Book a Campus Visit — Gyan Niketan School, Patna',
   description: 'Pick a day and time to tour Gyan Niketan School, Patna — classrooms, labs, library and playground — and meet the admissions team.',
-};
+  path: '/visit',
+});
 
 /** Every date covered by a holiday on the academic calendar. */
 function holidayDates() {
