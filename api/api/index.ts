@@ -29,6 +29,22 @@ function settingsReport(err: unknown) {
       hasEnd: raw.includes('END PRIVATE KEY'),
       // A complete 2048-bit service-account key has about 1620 base64 characters.
       base64Characters: body.length,
+      // Kinds of characters in the pasted value (counts only, never the characters themselves),
+      // to spot a copy/paste that swapped characters for look-alikes.
+      characterKinds: {
+        letters: (raw.match(/[A-Za-z]/g) ?? []).length,
+        digits: (raw.match(/[0-9]/g) ?? []).length,
+        plusSlashEquals: (raw.match(/[+/=]/g) ?? []).length,
+        dashes: (raw.match(/-/g) ?? []).length,
+        backslashes: (raw.match(/\\/g) ?? []).length,
+        lineBreaks: (raw.match(/\n/g) ?? []).length,
+        spaces: (raw.match(/ /g) ?? []).length,
+        quotes: (raw.match(/['"]/g) ?? []).length,
+        nonAscii: (raw.match(/[^\x00-\x7f]/g) ?? []).length,
+        // Unicode code points of any non-ASCII characters (e.g. U+2022 is a "•" mask dot).
+        nonAsciiKinds: [...new Set(raw.match(/[^\x00-\x7f]/g) ?? [])].slice(0, 8)
+          .map((c) => `U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`),
+      },
     },
   };
 }
