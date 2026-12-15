@@ -11,6 +11,25 @@ import type {
 import { conflict, unauthorized } from './errors.js';
 
 /**
+ * Rebuilds a PEM private key from however it was pasted into the host's settings: with or
+ * without surrounding quotes, with literal "\\n" or real line breaks, \\r, or stray spaces.
+ */
+export function normalizePrivateKey(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const s = raw
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .replace(/\\r/g, '')
+    .replace(/\\n/g, '\n')
+    .replace(/\r/g, '');
+  const m = /-----BEGIN ([A-Z ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
+  if (!m) return s;
+  const body = (m[2] ?? '').replace(/[^A-Za-z0-9+/=]/g, '');
+  const lines = body.match(/.{1,64}/g) ?? [];
+  return `-----BEGIN ${m[1]}-----\n${lines.join('\n')}\n-----END ${m[1]}-----\n`;
+}
+
+/**
  * Credentials come ONLY from environment variables (Vercel project settings)
  * or Application Default Credentials. Never from a file in the repo.
  */
@@ -20,7 +39,7 @@ export function initFirebaseApp(env: NodeJS.ProcessEnv = process.env): App {
 
   const projectId = env.FIREBASE_PROJECT_ID;
   const clientEmail = env.FIREBASE_CLIENT_EMAIL;
-  const privateKey = env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
+  const privateKey = normalizePrivateKey(env.FIREBASE_PRIVATE_KEY);
   const storageBucket = env.FIREBASE_STORAGE_BUCKET ?? (projectId ? `${projectId}.firebasestorage.app` : undefined);
 
   // Local demo against the Firebase emulators: no credentials needed (or allowed).
