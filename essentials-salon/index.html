@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essentials Salon — Hair, Skin, Nails &amp; Bridal | by Deepti Ventures</title>
+<meta name="description" content="Essentials Salon by Deepti Ventures: haircuts, colour, keratin, facials, signature treatments by Deepti Sharma, nails, massage and bridal packages.">
+<meta name="theme-color" content="#1a1310">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announce">Hair · Skin · Nails · Bridal &nbsp;·&nbsp; <a href="#book">Book your appointment</a></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Essentials Salon home">
+    <span class="brand-name">Essentials</span>
+    <span class="brand-sub">Salon · by Deepti Ventures</span>
+  </a>
+  <nav class="links" id="links">
+    <a href="#top" class="active">Home</a>
+    <a href="#services">Services</a>
+    <a href="#menu">Price Menu</a>
+    <a href="#packages">Packages</a>
+    <a href="#signature">Signature</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-gold btn-sm nav-book" href="#book">Book Now</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-roledescription="carousel">
+  <div class="sparkles" aria-hidden="true"></div>
+  <svg class="strands" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3dcae"/><stop offset=".5" stop-color="#c9a46a"/><stop offset="1" stop-color="#7a5a32"/>
+      </linearGradient>
+    </defs>
+    <g id="strandGroup" fill="none" stroke="url(#gold)" stroke-linecap="round"></g>
+  </svg>
+
+  <div class="slides">
+    <article class="slide is-active" data-slide="0">
+      <div class="slide-copy">
+        <p class="crumb">Home <span>/</span> Hair &amp; Beauty</p>
+        <h1>Your beauty.<br>Your moment.</h1>
+        <p class="lead">Hair, skin and bridal care by a team that takes its time — so you leave looking like the best version of yourself.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#book">Book Now</a>
+          <a class="btn btn-ghost" href="#menu">View Price Menu</a>
+        </div>
+      </div>
+      <div class="slide-art">
+        <div class="portrait" style="--img:url('images/hero-1.jpg')"><span class="ph">Essentials</span></div>
+        <div class="glass card-float c1"><small>Most loved</small><strong>Keratin Treatment</strong><em>from ₹4,799</em></div>
+        <div class="glass card-float c2"><small>Glow</small><strong>HydraFacial</strong><em>₹4,199</em></div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="1">
+      <div class="slide-copy">
+        <p class="crumb">Services <span>/</span> Hair</p>
+        <h2 class="h1">Colour, cut<br>&amp; shine.</h2>
+        <p class="lead">Smart Bond global colour, soft highlights, keratin and smoothening — finished with a blow dry that lasts.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#book">Book Hair</a>
+          <a class="btn btn-ghost" href="#menu" data-open-tab="Hair">Hair Prices</a>
+        </div>
+      </div>
+      <div class="slide-art">
+        <div class="portrait" style="--img:url('images/hero-2.jpg')"><span class="ph">Hair</span></div>
+        <div class="glass booking-card">
+          <small>Quick booking</small>
+          <label>Service<select id="qbService"><option>Haircut &amp; Styling</option><option>Hair Colour</option><option>Keratin / Smoothening</option><option>Hair Spa</option></select></label>
+          <label>Day<select id="qbDay"><option>Today</option><option>Tomorrow</option><option>This weekend</option></select></label>
+          <a class="btn btn-gold btn-sm" href="#book" id="qbGo">Book Now</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="2">
+      <div class="slide-copy">
+        <p class="crumb">Packages <span>/</span> Bridal</p>
+        <h2 class="h1">Made for<br>the big day.</h2>
+        <p class="lead">Engagement, pre-bridal and our Royal Bridal Signature — facials, spa, nails, hair and makeup planned across your weeks.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#packages">See Packages</a>
+          <a class="btn btn-ghost" href="#book">Plan a Consultation</a>
+        </div>
+      </div>
+      <div class="slide-art">
+        <div class="portrait" style="--img:url('images/hero-3.jpg')"><span class="ph">Bridal</span></div>
+        <div class="glass card-float c1"><small>Signature</small><strong>Royal Bridal</strong><em>₹53,999</em></div>
+        <div class="glass card-float c2"><small>Pre-bridal</small><strong>Radiance</strong><em>₹25,199</em></div>
+      </div>
+    </article>
+  </div>
+
+  <button class="arrow prev" aria-label="Previous slide">‹</button>
+  <button class="arrow next" aria-label="Next slide">›</button>
+  <div class="dots" role="tablist"></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services cream" id="services">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2 class="section-title">The Services</h2>
+    <p class="section-lead">Every visit starts with a conversation about your hair, your skin and how much time you have.</p>
+    <div class="cards" id="serviceCards">
+      <article class="svc" style="--img:url('images/svc-hair.jpg')">
+        <div class="svc-img"><span>✂</span></div>
+        <h3>Haircut &amp; Styling</h3>
+        <p>Style changes, blunt, layered U and V cuts, blow dries, curls and ironing.</p>
+        <div class="svc-foot"><span>from ₹99</span><a href="#menu" data-open-tab="Hair" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+      <article class="svc" style="--img:url('images/svc-colour.jpg')">
+        <div class="svc-img"><span>◐</span></div>
+        <h3>Hair Colour</h3>
+        <p>Smart Bond global colour, highlights per foil and root touch-ups.</p>
+        <div class="svc-foot"><span>from ₹399</span><a href="#menu" data-open-tab="Hair" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+      <article class="svc" style="--img:url('images/svc-keratin.jpg')">
+        <div class="svc-img"><span>〰</span></div>
+        <h3>Keratin &amp; Spa</h3>
+        <p>Keratin, smoothening and spas from L’Oréal, Matrix and Lipidium.</p>
+        <div class="svc-foot"><span>from ₹899</span><a href="#menu" data-open-tab="Hair" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+      <article class="svc" style="--img:url('images/svc-skin.jpg')">
+        <div class="svc-img"><span>❀</span></div>
+        <h3>Facials &amp; Skin</h3>
+        <p>O3+, HydraFacial, Korean and signature facials, peels, cleanups and D-tan.</p>
+        <div class="svc-foot"><span>from ₹599</span><a href="#menu" data-open-tab="Skin" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+      <article class="svc" style="--img:url('images/svc-nails.jpg')">
+        <div class="svc-img"><span>✧</span></div>
+        <h3>Manicure &amp; Pedicure</h3>
+        <p>Classic, aroma, Korean and paraffin rituals, plus heel-peel pedicure.</p>
+        <div class="svc-foot"><span>from ₹599</span><a href="#menu" data-open-tab="Nail" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+      <article class="svc" style="--img:url('images/svc-massage.jpg')">
+        <div class="svc-img"><span>☾</span></div>
+        <h3>Massage &amp; Body Spa</h3>
+        <p>Oil, aroma, Ayurveda and hot-stone massages; hot-oil head massage.</p>
+        <div class="svc-foot"><span>from ₹199</span><a href="#menu" data-open-tab="Massage" class="btn btn-gold btn-xs">View</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="signature dark" id="signature">
+  <div class="wrap sig-grid">
+    <div class="sig-art" style="--img:url('images/deepti.jpg')"><span class="ph">D</span></div>
+    <div>
+      <p class="eyebrow">Signature by Deepti Sharma</p>
+      <h2 class="section-title light">Treatments you<br>won’t find elsewhere.</h2>
+      <p class="section-lead light">Two facials designed and performed by our founder — one to lift and firm, one to work deep into tired skin.</p>
+      <ul class="sig-list">
+        <li><span>Essential Anti-Ageing Facial</span><b>₹4,199</b></li>
+        <li><span>Signature Deep Tissue Facial</span><b>₹3,599</b></li>
+        <li><span>Skin Peeling</span><b>₹4,199</b></li>
+        <li><span>Under-Eye Dark Circle Treatment</span><b>₹2,399</b></li>
+      </ul>
+      <p class="fine">Per sitting.</p>
+      <a class="btn btn-gold" href="#book">Book a Signature Facial</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu cream" id="menu">
+  <div class="wrap">
+    <p class="eyebrow">Price Menu</p>
+    <h2 class="section-title">Every service, every price</h2>
+    <div class="menu-tools">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <label class="search"><span class="sr">Search services</span><input id="search" type="search" placeholder="Search e.g. keratin, pedicure…"></label>
+    </div>
+    <div id="menuBody" class="menu-body"></div>
+    <p class="fine center">All prices in Indian Rupees.</p>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages dark" id="packages">
+  <div class="wrap">
+    <p class="eyebrow">Packages</p>
+    <h2 class="section-title light">Curated packages</h2>
+    <div class="pkg-grid" id="pkgGrid"></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book cream" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <p class="eyebrow">Appointments</p>
+      <h2 class="section-title">Book your moment</h2>
+      <p class="section-lead">Tell us what you’d like and when. Your request opens in WhatsApp so we can confirm the time with you.</p>
+      <ul class="contact-list" id="contact">
+        <li><b>Call / WhatsApp</b><a data-phone href="#">—</a></li>
+        <li><b>Visit</b><span data-address>—</span></li>
+        <li><b>Hours</b><span data-hours>—</span></li>
+        <li><b>Instagram</b><a data-insta href="#" target="_blank" rel="noopener">—</a></li>
+      </ul>
+    </div>
+    <form class="book-form" id="bookForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Service<select name="service" id="bookService"></select></label>
+      <div class="row2">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+      </div>
+      <label>Anything we should know?<textarea name="note" rows="3"></textarea></label>
+      <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer dark">
+  <div class="wrap foot-grid">
+    <div>
+      <span class="brand-name">Essentials</span>
+      <span class="brand-sub">Salon · by Deepti Ventures</span>
+    </div>
+    <nav><a href="#services">Services</a><a href="#menu">Price Menu</a><a href="#packages">Packages</a><a href="#book">Book</a></nav>
+    <p class="fine">© <span id="yr"></span> Essentials Salon by Deepti Ventures</p>
+  </div>
+</footer>
+
+<a class="float-book" href="#book">Book Now</a>
+
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
