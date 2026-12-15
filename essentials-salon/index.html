@@ -12,6 +12,79 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="mHairBack" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#3b2619"/><stop offset=".55" stop-color="#5a3c27"/><stop offset="1" stop-color="#2a1a11"/>
+  </linearGradient>
+  <linearGradient id="mHairFront" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#8a6342"/><stop offset=".35" stop-color="#5e3f29"/><stop offset=".7" stop-color="#9b7550"/><stop offset="1" stop-color="#4a3020"/>
+  </linearGradient>
+  <linearGradient id="mGoldHi" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#f6e2b8" stop-opacity="0"/><stop offset=".3" stop-color="#f1d9a8"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="mSkin" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#c99a7c"/><stop offset=".45" stop-color="#ecc7ab"/><stop offset="1" stop-color="#d4a789"/>
+  </linearGradient>
+  <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#d9ae90"/><stop offset="1" stop-color="#b7876a"/>
+  </linearGradient>
+  <radialGradient id="mBlush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e09a8a" stop-opacity=".45"/><stop offset="1" stop-color="#e09a8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8675e"/><stop offset="1" stop-color="#94463f"/></linearGradient>
+  <linearGradient id="mDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d16"/><stop offset="1" stop-color="#140e0b"/></linearGradient>
+ </defs>
+ <symbol id="muse" viewBox="0 0 400 600">
+  <!-- back hair -->
+  <path fill="url(#mHairBack)" d="M200,64C108,64 66,148 76,250C84,334 56,404 66,482C74,540 54,580 44,600L356,600C346,580 326,540 334,482C344,404 316,334 324,250C334,148 292,64 200,64Z"/>
+  <!-- neck & shoulders -->
+  <path fill="url(#mBody)" d="M56,600C66,486 118,430 170,404L172,316L228,316L230,404C282,430 334,486 344,600Z"/>
+  <path fill="#a8775c" opacity=".55" d="M172,316L228,316L229,360C212,372 188,372 171,360Z"/>
+  <path fill="#8c624a" opacity=".35" d="M150,430C175,445 225,445 250,430C230,452 170,452 150,430Z"/>
+  <!-- dress -->
+  <path fill="url(#mDress)" d="M70,600C80,540 104,500 132,486C160,520 240,520 268,486C296,500 320,540 330,600Z"/>
+  <!-- face -->
+  <path fill="url(#mSkin)" d="M200,146C246,146 270,184 268,232C266,282 240,324 200,336C160,324 134,282 132,232C130,184 154,146 200,146Z"/>
+  <ellipse cx="160" cy="276" rx="22" ry="14" fill="url(#mBlush)"/>
+  <ellipse cx="240" cy="276" rx="22" ry="14" fill="url(#mBlush)"/>
+  <!-- brows -->
+  <g fill="none" stroke="#4a3022" stroke-linecap="round">
+   <path stroke-width="3.2" d="M158,222Q176,210 194,217"/>
+   <path stroke-width="3.2" d="M206,217Q224,210 242,222"/>
+  </g>
+  <!-- eyes (soft, downcast) -->
+  <g fill="none" stroke="#2c1b12" stroke-linecap="round">
+   <path stroke-width="2.6" d="M162,244Q178,253 194,244"/>
+   <path stroke-width="2.6" d="M206,244Q222,253 238,244"/>
+   <path stroke-width="1.4" d="M166,248l-4,6M172,250l-2,7M179,251l-1,7M186,250l1,6M214,250l-1,6M221,251l1,7M228,250l2,7M234,248l4,6"/>
+  </g>
+  <path fill="#c9a46a" opacity=".25" d="M160,240Q178,232 196,240Q178,244 160,240ZM204,240Q222,232 240,240Q222,244 204,240Z"/>
+  <!-- nose -->
+  <path fill="none" stroke="#a87458" stroke-width="2" stroke-linecap="round" d="M203,252C206,268 210,280 205,286C201,289 196,288 193,285"/>
+  <!-- lips -->
+  <path fill="url(#mLip)" d="M180,303C189,296 196,297 200,300C204,297 211,296 220,303C210,308 190,308 180,303Z"/>
+  <path fill="url(#mLip)" d="M182,304C191,317 209,317 218,304C208,308 192,308 182,304Z"/>
+  <path fill="#fff" opacity=".25" d="M194,310Q200,313 206,310Q200,311 194,310Z"/>
+  <!-- crown & side part -->
+  <path fill="url(#mHairFront)" d="M200,64C140,64 116,108 114,170C134,136 168,118 208,120C240,122 264,140 286,180C286,110 258,64 200,64Z"/>
+  <path fill="url(#mHairFront)" d="M214,92C182,116 160,150 148,196C170,160 196,140 236,134C226,122 220,108 214,92Z"/>
+  <!-- front locks -->
+  <path fill="url(#mHairFront)" d="M150,136C108,178 116,262 126,322C136,392 108,452 94,522C86,562 90,590 98,600L152,600C142,560 152,520 162,470C174,410 152,350 148,290C144,230 152,188 178,148Z"/>
+  <path fill="url(#mHairFront)" d="M252,140C294,182 286,262 278,324C270,394 298,454 312,524C320,564 316,590 308,600L250,600C260,560 248,520 240,470C228,410 254,350 258,290C262,230 254,190 226,150Z"/>
+  <!-- gold highlight strands -->
+  <g fill="none" stroke="url(#mGoldHi)" stroke-linecap="round" opacity=".9">
+   <path stroke-width="2" d="M146,150C118,200 128,270 136,330C144,400 118,470 108,560"/>
+   <path stroke-width="1.2" d="M156,160C132,210 138,280 146,340C152,400 130,470 124,590"/>
+   <path stroke-width="1.6" d="M256,154C282,204 276,272 268,332C262,400 288,470 298,560"/>
+   <path stroke-width="1" d="M246,164C266,214 264,282 256,340C250,410 272,480 280,590"/>
+   <path stroke-width="1.6" d="M200,72C160,80 136,110 126,160"/>
+   <path stroke-width="1.4" d="M212,96C192,120 170,150 156,190"/>
+   <path stroke-width="1.2" d="M210,70C250,80 272,120 280,170"/>
+  </g>
+  <!-- earring glint -->
+  <circle cx="262" cy="292" r="3.5" fill="#f1d9a8"/>
+  <circle cx="262" cy="292" r="9" fill="#f1d9a8" opacity=".18"/>
+ </symbol>
+</svg>
 
 <div class="announce">Hair · Skin · Nails · Bridal &nbsp;·&nbsp; <a href="#book">Book your appointment</a></div>
 
@@ -56,7 +129,7 @@
         </div>
       </div>
       <div class="slide-art">
-        <div class="portrait" style="--img:url('images/hero-1.jpg')"><span class="ph">Essentials</span></div>
+        <div class="portrait" style="--img:url('images/hero-1.jpg')"><svg class="muse" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#muse"/></svg></div>
         <div class="glass card-float c1"><small>Most loved</small><strong>Keratin Treatment</strong><em>from ₹4,799</em></div>
         <div class="glass card-float c2"><small>Glow</small><strong>HydraFacial</strong><em>₹4,199</em></div>
       </div>
@@ -73,7 +146,7 @@
         </div>
       </div>
       <div class="slide-art">
-        <div class="portrait" style="--img:url('images/hero-2.jpg')"><span class="ph">Hair</span></div>
+        <div class="portrait" style="--img:url('images/hero-2.jpg')"><svg class="muse" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#muse"/></svg></div>
         <div class="glass booking-card">
           <small>Quick booking</small>
           <label>Service<select id="qbService"><option>Haircut &amp; Styling</option><option>Hair Colour</option><option>Keratin / Smoothening</option><option>Hair Spa</option></select></label>
@@ -94,7 +167,7 @@
         </div>
       </div>
       <div class="slide-art">
-        <div class="portrait" style="--img:url('images/hero-3.jpg')"><span class="ph">Bridal</span></div>
+        <div class="portrait" style="--img:url('images/hero-3.jpg')"><svg class="muse" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#muse"/></svg></div>
         <div class="glass card-float c1"><small>Signature</small><strong>Royal Bridal</strong><em>₹53,999</em></div>
         <div class="glass card-float c2"><small>Pre-bridal</small><strong>Radiance</strong><em>₹25,199</em></div>
       </div>

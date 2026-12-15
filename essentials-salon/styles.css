@@ -245,3 +245,9 @@ mark{background:rgba(201,164,106,.35);color:inherit;border-radius:3px}
 .search{display:block}
 .menu-tools>*{min-width:0;max-width:100%}
 .foot-grid nav{flex-wrap:wrap;gap:14px 26px}.foot-grid nav a{white-space:nowrap}
+
+/* illustrated portrait (shown until a real photo is added) */
+.muse{position:absolute;left:0;right:0;bottom:0;width:100%;height:94%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.portrait[data-loaded] .muse{display:none}
+.slide[data-slide="1"] .muse{filter:drop-shadow(0 20px 30px rgba(0,0,0,.45)) sepia(.25) saturate(1.2) hue-rotate(-8deg)}
+.slide[data-slide="2"] .muse{filter:drop-shadow(0 20px 30px rgba(0,0,0,.45)) brightness(1.08) sepia(.15)}
