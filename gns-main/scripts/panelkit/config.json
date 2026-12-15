@@ -1,0 +1,141 @@
+{
+  "siteId": "gyan-niketan",
+  "types": {
+    "notices": {
+      "kind": "collection",
+      "file": "content/notices.json",
+      "idField": "id"
+    },
+    "events": {
+      "kind": "collection",
+      "file": "content/events.json",
+      "idField": "id"
+    },
+    "calendar": {
+      "kind": "single",
+      "file": "content/calendar.json"
+    },
+    "admissions": {
+      "kind": "single",
+      "file": "content/admissions.json"
+    },
+    "fees": {
+      "kind": "single",
+      "file": "content/fees.json"
+    },
+    "transport": {
+      "kind": "single",
+      "file": "content/transport.json"
+    },
+    "faqs": {
+      "kind": "collection",
+      "file": "content/faqs.json"
+    },
+    "results": {
+      "kind": "single",
+      "file": "content/results.json"
+    },
+    "gallery": {
+      "kind": "single",
+      "file": "content/gallery.json"
+    },
+    "alumni": {
+      "kind": "single",
+      "file": "content/alumni.json"
+    },
+    "campus": {
+      "kind": "single",
+      "file": "content/campus.json"
+    },
+    "dayinlife": {
+      "kind": "single",
+      "file": "content/dayinlife.json"
+    },
+    "home": {
+      "kind": "single",
+      "file": "content/home.json"
+    },
+    "menu": {
+      "kind": "single",
+      "file": "content/menu.json"
+    },
+    "timeline": {
+      "kind": "single",
+      "file": "content/timeline.json"
+    },
+    "reviews": {
+      "kind": "single",
+      "file": "content/reviews.json"
+    },
+    "visit": {
+      "kind": "single",
+      "file": "content/visit.json"
+    },
+    "settings": {
+      "kind": "single",
+      "file": "content/settings.json"
+    },
+    "pages": {
+      "kind": "collection",
+      "dir": "content/pages",
+      "slugField": "slug",
+      "keepSlug": true,
+      "reserved": [
+        "admin",
+        "40-years",
+        "visit",
+        "stories",
+        "notices.json",
+        "admissions",
+        "alumni",
+        "calendar",
+        "campus-tour",
+        "contact",
+        "faq",
+        "fees",
+        "gallery",
+        "news-events",
+        "notices",
+        "results",
+        "a-day-at-gyan-niketan",
+        "uploads",
+        "images",
+        "sitemap",
+        "robots",
+        "manifest",
+        "sw"
+      ]
+    },
+    "stories": {
+      "kind": "collection",
+      "dir": "content/stories",
+      "slugField": "slug",
+      "keepSlug": false,
+      "reserved": [
+        "admin",
+        "40-years",
+        "visit",
+        "stories",
+        "notices.json",
+        "admissions",
+        "alumni",
+        "calendar",
+        "campus-tour",
+        "contact",
+        "faq",
+        "fees",
+        "gallery",
+        "news-events",
+        "notices",
+        "results",
+        "a-day-at-gyan-niketan",
+        "uploads",
+        "images",
+        "sitemap",
+        "robots",
+        "manifest",
+        "sw"
+      ]
+    }
+  }
+}

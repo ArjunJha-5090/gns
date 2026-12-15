@@ -1,0 +1,29 @@
+[
+  {
+    "origin": [
+      "https://www.gyanniketan.in",
+      "https://gyanniketan.in",
+      "https://gyan-niketan-school-eight.vercel.app",
+      "https://gnsp-bc1d4.web.app",
+      "http://localhost:5173"
+    ],
+    "method": [
+      "PUT"
+    ],
+    "responseHeader": [
+      "Content-Type",
+      "x-goog-content-length-range"
+    ],
+    "maxAgeSeconds": 3600
+  },
+  {
+    "origin": [
+      "*"
+    ],
+    "method": [
+      "GET",
+      "HEAD"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]
