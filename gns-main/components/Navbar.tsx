@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
+import { X, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { school } from '@/lib/site-data';
 import { useLang, usePick, LangToggle } from '@/components/i18n/LangProvider';
@@ -13,7 +13,7 @@ import type { Key } from '@/lib/i18n';
 import menuJson from '@/content/menu.json';
 import type { Menu } from '@/lib/content';
 import BrandIcon from '@/components/BrandIcon';
-import { applyLink, ADMISSIONS_OPEN, ADMISSION_SESSION } from '@/lib/apply';
+import { applyLink } from '@/lib/apply';
 
 const look: { shape: ShapeName; color: string }[] = [
   { shape: 'bowtie', color: 'text-blue' },
@@ -72,22 +72,6 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 ${open ? 'z-[130]' : 'z-50'}`}>
-      {/* Flashing admissions bar across the very top of the page; folds away once you scroll */}
-      {ADMISSIONS_OPEN && (
-        <a
-          {...applyLink}
-          aria-hidden={scrolled || undefined}
-          tabIndex={scrolled ? -1 : undefined}
-          className={`adm-flash flex items-center justify-center gap-2 overflow-hidden text-[12.5px] font-bold uppercase tracking-[0.08em] transition-all duration-500 md:gap-3 md:text-[13px] md:tracking-[0.16em] ${
-            scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-9 opacity-100 md:h-10'
-          }`}
-        >
-          <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
-          {t('adm.flash')} {ADMISSION_SESSION}
-          <span className="underline underline-offset-2">{t('util.apply')}</span>
-          <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
-        </a>
-      )}
       <div
         className={`flex items-stretch justify-between transition-all duration-500 ${
           scrolled ? 'bg-white shadow-[0_10px_40px_-18px_rgba(0,39,99,0.45)]' : 'bg-transparent md:px-[15px] md:pt-[15px]'
