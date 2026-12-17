@@ -72,6 +72,22 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 ${open ? 'z-[130]' : 'z-50'}`}>
+      {/* Flashing admissions bar across the very top of the page; folds away once you scroll */}
+      {ADMISSIONS_OPEN && (
+        <a
+          {...applyLink}
+          aria-hidden={scrolled || undefined}
+          tabIndex={scrolled ? -1 : undefined}
+          className={`adm-flash flex items-center justify-center gap-2 overflow-hidden text-[12.5px] font-bold uppercase tracking-[0.08em] transition-all duration-500 md:gap-3 md:text-[13px] md:tracking-[0.16em] ${
+            scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-9 opacity-100 md:h-10'
+          }`}
+        >
+          <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
+          {t('adm.flash')} {ADMISSION_SESSION}
+          <span className="underline underline-offset-2">{t('util.apply')}</span>
+          <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
+        </a>
+      )}
       <div
         className={`flex items-stretch justify-between transition-all duration-500 ${
           scrolled ? 'bg-white shadow-[0_10px_40px_-18px_rgba(0,39,99,0.45)]' : 'bg-transparent md:px-[15px] md:pt-[15px]'
@@ -110,16 +126,6 @@ export default function Navbar() {
             scrolled ? '' : 'md:h-[92px] md:self-start'
           }`}
         >
-          {ADMISSIONS_OPEN && (
-            <a
-              {...applyLink}
-              className="adm-flash mr-1 hidden items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] lg:inline-flex"
-            >
-              <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
-              {t('adm.flash')} {ADMISSION_SESSION}
-              <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
-            </a>
-          )}
           <Link
             href="/mandatory-disclosure"
             className="cbse-flash mr-1 hidden items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] md:inline-flex"
@@ -166,23 +172,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
-      {/* Phones: flashing admissions ribbon under the bar, folds away once you scroll */}
-      {ADMISSIONS_OPEN && (
-        <a
-          {...applyLink}
-          aria-hidden={scrolled || undefined}
-          tabIndex={scrolled ? -1 : undefined}
-          className={`adm-flash flex items-center justify-center gap-2 overflow-hidden text-[12.5px] font-bold uppercase tracking-[0.08em] transition-all duration-500 lg:hidden ${
-            scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-9 opacity-100'
-          }`}
-        >
-          <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
-          {t('adm.flash')} {ADMISSION_SESSION}
-          <span className="underline underline-offset-2">{t('util.apply')}</span>
-          <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
-        </a>
-      )}
 
       {/* Full-screen menu */}
       <AnimatePresence>

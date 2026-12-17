@@ -149,6 +149,8 @@ export default function RootLayout({
                 <SmoothScroll />
                 <ScrollProgress />
                 <Navbar />
+                {/* Room for the flashing admissions bar at the top of the header */}
+                {settings.admissions?.open !== false && <div aria-hidden className="h-9 md:h-10" />}
               </>
             }
             after={
