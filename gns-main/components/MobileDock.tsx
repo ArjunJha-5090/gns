@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { Bot, PenSquare, Phone } from 'lucide-react';
 import BrandIcon from '@/components/BrandIcon';
 import { T } from '@/components/i18n/LangProvider';
+import { applyLink } from '@/lib/apply';
 
 /**
  * Phones only: a bottom bar with the four things parents reach for most.
@@ -29,12 +29,12 @@ export default function MobileDock({ phoneHref, whatsapp }: { phoneHref: string;
             <T k="dock.whatsapp" />
           </a>
         )}
-        <Link href="/admissions" className={`${item} relative`}>
-          <span className="-mt-0.5 flex h-7 w-12 items-center justify-center rounded-full bg-yellow">
+        <a {...applyLink} className={`${item} relative`}>
+          <span className="-mt-0.5 flex h-7 w-12 items-center justify-center rounded-full bg-yellow adm-pulse">
             <PenSquare size={16} strokeWidth={2.2} aria-hidden />
           </span>
           <T k="tab.apply" />
-        </Link>
+        </a>
         <button type="button" onClick={() => window.dispatchEvent(new Event('gyanis:open'))} className={item}>
           <span className="relative">
             <Bot size={21} strokeWidth={2} aria-hidden className="text-blue" />

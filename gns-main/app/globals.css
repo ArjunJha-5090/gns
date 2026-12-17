@@ -2106,6 +2106,23 @@ html.lenis, html.lenis body { height: auto; }
   .cbse-flash .cbse-dot { animation: none; }
 }
 
+/* Admissions-open flash (header pill, phone ribbon) and the pulsing Apply icon in the phone dock */
+@keyframes adm-flash {
+  0%, 100% { background-color: var(--color-green); color: #ffffff; }
+  50% { background-color: var(--color-yellow); color: var(--color-navy); }
+}
+@keyframes adm-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 197, 72, 0.9); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 197, 72, 0); }
+}
+.adm-flash { animation: adm-flash 1.2s ease-in-out infinite; }
+.adm-flash .adm-dot { animation: cbse-dot 0.6s steps(2, jump-none) infinite; }
+.adm-pulse { animation: adm-pulse 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .adm-flash { animation: none; background-color: var(--color-green); color: #ffffff; }
+  .adm-flash .adm-dot, .adm-pulse { animation: none; }
+}
+
 /* Phones: turn a stack of cards into one swipeable row, with the next card peeking in.
    Bleeds to the screen edges; --swipe-pad should match the section's side padding. */
 @media (max-width: 639.98px) {

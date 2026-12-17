@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Megaphone, X } from 'lucide-react';
 import settings from '@/content/settings.json';
+import { applyLink, isApplyButton } from '@/lib/apply';
 
 /** Floating announcement (edited in /admin → Settings). Dismissal is remembered per message. */
 export default function AnnouncementBar() {
@@ -64,9 +65,15 @@ export default function AnnouncementBar() {
           <p className="flex min-w-0 flex-1 items-center gap-2 text-[13px] leading-snug sm:block sm:text-[14px]">
             <span className="min-w-0 truncate sm:whitespace-normal">{a.text}</span>{' '}
             {a.link && (
-              <Link href={a.link} onClick={close} className="inline-flex shrink-0 items-center gap-1 py-2 font-semibold text-yellow hover:underline sm:py-0.5">
-                {a.linkLabel || 'Learn more'} <ArrowRight size={14} />
-              </Link>
+              isApplyButton(a.linkLabel, a.link) ? (
+                <a {...applyLink} onClick={close} className="inline-flex shrink-0 items-center gap-1 py-2 font-semibold text-yellow hover:underline sm:py-0.5">
+                  {a.linkLabel} <ArrowRight size={14} />
+                </a>
+              ) : (
+                <Link href={a.link} onClick={close} className="inline-flex shrink-0 items-center gap-1 py-2 font-semibold text-yellow hover:underline sm:py-0.5">
+                  {a.linkLabel || 'Learn more'} <ArrowRight size={14} />
+                </Link>
+              )
             )}
           </p>
           <button onClick={close} aria-label="Dismiss announcement" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10">

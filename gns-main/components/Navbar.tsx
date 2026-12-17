@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
+import { X, ArrowRight, ArrowUpRight, UserRound, CreditCard, Phone, Mail, MapPin } from 'lucide-react';
 import Shape, { type ShapeName } from '@/components/Shape';
 import { school } from '@/lib/site-data';
 import { useLang, usePick, LangToggle } from '@/components/i18n/LangProvider';
@@ -13,6 +13,7 @@ import type { Key } from '@/lib/i18n';
 import menuJson from '@/content/menu.json';
 import type { Menu } from '@/lib/content';
 import BrandIcon from '@/components/BrandIcon';
+import { applyLink, ADMISSIONS_OPEN, ADMISSION_SESSION } from '@/lib/apply';
 
 const look: { shape: ShapeName; color: string }[] = [
   { shape: 'bowtie', color: 'text-blue' },
@@ -109,6 +110,16 @@ export default function Navbar() {
             scrolled ? '' : 'md:h-[92px] md:self-start'
           }`}
         >
+          {ADMISSIONS_OPEN && (
+            <a
+              {...applyLink}
+              className="adm-flash mr-1 hidden items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] lg:inline-flex"
+            >
+              <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
+              {t('adm.flash')} {ADMISSION_SESSION}
+              <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
+            </a>
+          )}
           <Link
             href="/mandatory-disclosure"
             className="cbse-flash mr-1 hidden items-center gap-2 rounded-full px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] md:inline-flex"
@@ -155,6 +166,23 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Phones: flashing admissions ribbon under the bar, folds away once you scroll */}
+      {ADMISSIONS_OPEN && (
+        <a
+          {...applyLink}
+          aria-hidden={scrolled || undefined}
+          tabIndex={scrolled ? -1 : undefined}
+          className={`adm-flash flex items-center justify-center gap-2 overflow-hidden text-[12.5px] font-bold uppercase tracking-[0.08em] transition-all duration-500 lg:hidden ${
+            scrolled ? 'pointer-events-none h-0 opacity-0' : 'h-9 opacity-100'
+          }`}
+        >
+          <span aria-hidden className="adm-dot h-2 w-2 rounded-full bg-current" />
+          {t('adm.flash')} {ADMISSION_SESSION}
+          <span className="underline underline-offset-2">{t('util.apply')}</span>
+          <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
+        </a>
+      )}
 
       {/* Full-screen menu */}
       <AnimatePresence>
@@ -249,7 +277,7 @@ export default function Navbar() {
                   className="space-y-8 border-t border-white/15 pt-10 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
                 >
                   <div className="flex flex-wrap gap-3">
-                    <Link href="/admissions" className="btn-primary">{t('util.apply')}</Link>
+                    <a {...applyLink} className="btn-primary">{t('util.apply')}</a>
                     <LangToggle className="rounded-full border-2 border-white/40 px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:border-yellow hover:text-yellow" />
                   </div>
                   <ul className="space-y-3">

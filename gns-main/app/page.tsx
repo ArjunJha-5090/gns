@@ -27,6 +27,7 @@ import NoticeBoard from '@/components/site/NoticeBoard';
 import { T } from '@/components/i18n/LangProvider';
 import type { Metadata } from 'next';
 import { seo } from '@/lib/seo';
+import { applyLink } from '@/lib/apply';
 
 export const metadata: Metadata = {
   ...seo({
@@ -263,9 +264,9 @@ export default function Home() {
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Magnetic>
-                  <Link href="/admissions" className="btn-primary !border-navy !bg-navy !text-white hover:!border-blue hover:!bg-blue">
+                  <a {...applyLink} className="btn-primary !border-navy !bg-navy !text-white hover:!border-blue hover:!bg-blue">
                     <T k="common.apply" />
-                  </Link>
+                  </a>
                 </Magnetic>
                 <Magnetic>
                   <Link href="/visit" className="btn-outline !border-navy">

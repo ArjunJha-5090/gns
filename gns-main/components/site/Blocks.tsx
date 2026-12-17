@@ -26,6 +26,8 @@ const cycle: { bg: string; fg: string; shape: ShapeName; sc: string }[] = [
   { bg: 'bg-coral', fg: 'text-navy-deep', shape: 'ring', sc: 'text-yellow' },
 ];
 
+import { applyLink, isApplyButton } from '@/lib/apply';
+
 const isExternal = (h: string) => /^(https?:|mailto:|tel:)/.test(h);
 
 function Btn({ b, i, dark }: { b: Button; i: number; dark?: boolean }) {
@@ -40,6 +42,7 @@ function Btn({ b, i, dark }: { b: Button; i: number; dark?: boolean }) {
       : dark === false
         ? 'btn-outline !border-white !text-white hover:!bg-white hover:!text-navy'
         : 'btn-outline !border-navy';
+  if (isApplyButton(b.label, b.href)) return <a {...applyLink} className={cls}>{b.label}</a>;
   return isExternal(b.href) ? (
     <a href={b.href} className={cls} {...(b.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{b.label}</a>
   ) : (

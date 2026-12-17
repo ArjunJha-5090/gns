@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { T } from '@/components/i18n/LangProvider';
+import { applyLink } from '@/lib/apply';
 
 /** Fixed vertical quick-action tabs on the right edge (desktop). */
 export default function SideTabs() {
@@ -14,12 +15,12 @@ export default function SideTabs() {
       >
         <T k="tab.visit" />
       </Link>
-      <Link
-        href="/admissions"
+      <a
+        {...applyLink}
         className="side-tab pointer-events-auto flex items-center justify-center bg-pink px-3.5 py-6 text-[12px] font-semibold uppercase tracking-[0.22em] text-navy transition-all duration-300 hover:pr-6 hover:bg-yellow"
       >
         <T k="tab.apply" />
-      </Link>
+      </a>
     </nav>
   );
 }

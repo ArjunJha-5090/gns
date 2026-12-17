@@ -8,6 +8,7 @@ import { footerPages } from '@/lib/pages';
 import { T } from '@/components/i18n/LangProvider';
 import type { Key } from '@/lib/i18n';
 import BrandIcon from '@/components/BrandIcon';
+import { APPLY_URL } from '@/lib/apply';
 
 const useful: { k: Key; href: string }[] = [
   { k: 'nav.admissionsHub', href: '/admissions' },
@@ -135,7 +136,7 @@ export default function Footer() {
               <ul className="mb-9 space-y-4">
                 {[
                   { name: 'Visit', k: 'tab.visit' as Key, href: '/contact', icon: MapPin },
-                  { name: 'Apply', k: 'tab.apply' as Key, href: '/admissions', icon: PenSquare },
+                  { name: 'Apply', k: 'tab.apply' as Key, href: APPLY_URL, icon: PenSquare, ext: APPLY_URL.startsWith('http') },
                   { name: 'ERP Login', k: 'util.erp' as Key, href: school.erpUrl, icon: UserRound, ext: true },
                 ].map((l) => (
                   <li key={l.name}>
