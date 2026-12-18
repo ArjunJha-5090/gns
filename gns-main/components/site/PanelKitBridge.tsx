@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import menuJson from '@/content/menu.json';
 
 /**
  * Click-to-edit connector for the PanelKit live editor (served at /gyanadmin on this same site).
@@ -33,6 +34,26 @@ const ROUTES: Record<string, string[]> = {
   '/visit': ['visit', 'admissions', 'calendar'],
   '/stories': ['stories'],
 };
+
+type MenuLink = { label?: string; href?: string; children?: MenuLink[] };
+
+/**
+ * Every page in the site menu, grouped like the menu, so the editor can list them. In edit
+ * mode a click on the header opens "Edit menu", so the site's own menu can't be used to move
+ * between pages; this list is how editors get around.
+ */
+function sitePages(): { path: string; label: string; group?: string }[] {
+  const pages: { path: string; label: string; group?: string }[] = [{ path: '/', label: 'Home' }];
+  for (const g of (menuJson as { groups?: MenuLink[] }).groups ?? []) {
+    const items = g.children?.length ? g.children : [g];
+    for (const c of items) {
+      if (c.href?.startsWith('/') && !c.href.startsWith('//')) {
+        pages.push({ path: c.href, label: c.label || c.href, group: g.children?.length ? g.label : undefined });
+      }
+    }
+  }
+  return pages;
+}
 
 function pageContent(pathname: string): { types: string[]; entryId?: string } {
   const p = pathname.replace(/\/+$/, '') || '/';
@@ -128,7 +149,13 @@ export default function PanelKitBridge() {
     document.addEventListener('mousemove', onMove, true);
     document.addEventListener('click', onClick, true);
     window.addEventListener('message', onMessage);
-    send({ type: 'hello', path: pathname, title: document.title, types: [...new Set([...types, 'menu', 'settings'])] });
+    send({
+      type: 'hello',
+      path: pathname,
+      title: document.title,
+      types: [...new Set([...types, 'menu', 'settings'])],
+      pages: sitePages(),
+    });
 
     return () => {
       document.removeEventListener('mousemove', onMove, true);
